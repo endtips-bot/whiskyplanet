@@ -10,362 +10,835 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp-dynamic-subset.min.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ui:#000;--soft:#ffffff14;--ink:#fff;--mute:#b4b4ba;--go:#4da3ff;--line:#ffffff33;--f:"Montserrat","Pretendard","Malgun Gothic",sans-serif}
+:root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#000;color:var(--ink);font:400 16px/1.5 var(--f);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,488px) minmax(0,1fr);justify-items:center}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0}
 button:focus-visible,input:focus-visible,canvas:focus-visible{outline:1px solid var(--go);outline-offset:3px}
-h1,h2{font-weight:300;line-height:1.25;margin:0;word-break:keep-all;text-wrap:balance}
-p,ul,dl,dd{margin:0;padding:0;word-break:keep-all}
+h1,h2{line-height:1.25;margin:0;word-break:keep-all;text-wrap:balance}
+p,ul{margin:0;padding:0;word-break:keep-all}
 svg{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.mini,.mini *{stroke-linecap:butt}.mini text{font-family:var(--f)}.mini{stroke:none}
+.mini,.mini *{stroke-linecap:butt}
+.mini text{font-family:var(--f)}
+.mini{stroke:none}
 #phone{grid-column:2;width:100%;height:100dvh;background:#000;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .ad{display:none}
 @media(max-width:600px){body{display:block}}
-@media(min-width:1100px){.ad{display:grid;place-content:center;text-align:center;align-self:center;width:min(272px,calc(100% - 48px));aspect-ratio:272/325;border:1px solid var(--line);color:var(--mute);font-size:14px}.ad.l{grid-column:1;grid-row:1}.ad.r{grid-column:3;grid-row:1}#phone{border:solid var(--line);border-width:0 1px}}
+@media(min-width:1100px){.ad{display:grid;place-content:center;text-align:center;align-self:center;width:min(272px,calc(100% - 48px));aspect-ratio:272/325;color:var(--mute);font-size:14px}.ad.l{grid-column:1;grid-row:1}.ad.r{grid-column:3;grid-row:1}#phone{border-width:0 1px}}
 #view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
-.scr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.scr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
 .pad{padding:20px;display:grid;gap:20px;align-content:start}
 .mute{color:var(--mute);font-size:14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-/* 하단 메뉴 */
-nav{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:6px 16px max(12px,env(safe-area-inset-bottom,0px));background:#000}
-nav button{display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);min-height:56px;align-content:end}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{display:grid;justify-items:center;color:var(--mute)}
 nav svg{width:24px;height:24px}
-nav [aria-current]{color:#fff;font-weight:600}
-nav [data-tab=add]{color:#fff}
-/* 지도 위쪽 */
+nav [aria-current]{font-weight:600}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px 0}
-.logo{font-size:21px;font-weight:300;line-height:1.25;white-space:nowrap}.logo small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
-.bar>button{font-size:14px;color:var(--mute)}
-.acts{display:flex;gap:14px;align-items:center}.ic{width:44px;display:grid;place-items:center}.ic svg{width:23px;height:23px}
-.dim{display:flex;gap:14px}.dim button{font-size:14px;color:var(--mute);min-width:30px;position:relative}
+.logo{line-height:1.25;white-space:nowrap}
+.logo small{font-weight:400;color:var(--mute)}
+.acts{display:flex;align-items:center}
+.ic{width:44px;display:grid;place-items:center}
+.ic svg{width:23px;height:23px}
+.dim{display:flex}
+.dim button{color:var(--mute)}
 .dim [aria-pressed=true],.regs [aria-pressed=true]{color:#fff;font-weight:600}
 .dim [aria-pressed=true]::after,.regs [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#fff}
-.find{position:relative;padding:2px 20px 0;z-index:3}.find input{padding-left:32px}.find>svg{position:absolute;left:20px;top:16px;width:20px;height:20px}
-input{font:inherit;width:100%;min-height:50px;border:0;border-bottom:1px solid #ffffff80;border-radius:0;padding:0;color:#fff;background:none}input::placeholder{color:var(--mute);opacity:1}
-#hits{position:absolute;left:20px;right:20px;top:54px;background:#000;border:1px solid var(--line);max-height:300px;overflow:auto;padding:0 14px}#hits:empty{display:none}#hits p{padding:14px 0}
+.find{position:relative;z-index:3}
+.find>svg{position:absolute}
+input{font:inherit;width:100%;min-height:50px;border-bottom:1px solid #ffffff80;color:#fff}
+input::placeholder{color:var(--mute);opacity:1}
+#hits{position:absolute;left:20px;right:20px;max-height:300px;overflow:auto;padding:0 14px}
+#hits:empty{display:none}
+#hits p{padding:14px 0}
 .regs{display:flex;gap:20px;overflow-x:auto;padding:2px 20px;scrollbar-width:none;flex:none}
 .regs button{flex:none;font-size:14px;color:#d6d6da;display:flex;align-items:center;position:relative}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;flex:none}
 .sky{flex:1;min-height:0;position:relative;background:#000;overflow:hidden}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.sky>.dim{position:absolute;right:16px;top:4px}.sky>.dim button{color:#fff}
+.sky>.dim{position:absolute;right:16px;top:4px}
+.sky>.dim button{color:#fff}
 .cap{position:absolute;left:16px;right:16px;bottom:10px;display:flex;justify-content:space-between;gap:10px;font-size:13px;pointer-events:none}
-/* 조금만 더 */
-.need{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.need .one{display:flex;align-items:center;flex:1}
-.need .pick{flex:1;display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:8px 0 0 12px}
-.need b{display:block;font-size:15px;font-weight:600;line-height:1.35}.need small{display:block;font-size:14px;font-weight:300;line-height:1.35;white-space:nowrap}
-.need .nx,#move{width:44px;display:grid;place-items:center;flex:none}.need .nx svg,#move svg{width:20px;height:20px}
-.flatneed{padding:16px 20px 8px}
-/* 상세 */
-.sheet{position:absolute;inset:auto 0 0;background:#000;border-top:1px solid var(--line);padding:18px 20px;display:grid;gap:14px;z-index:3}
-.sheet h2{font-size:30px}.x{width:44px;align-self:start;margin:-6px -12px 0 0;display:grid;place-items:center}.x svg{width:22px;height:22px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:6px 12px;border-radius:6px;background:#2a2a2a;color:#e4e4e4;font-size:14px}.feel{display:grid;gap:8px}.feel div{display:grid;grid-template-columns:84px 1fr 52px;gap:10px;align-items:center;font-size:14px}.feel span:first-child{font-weight:600}.feel span:last-child{text-align:right;font-weight:300}
-.feel i{display:block;height:1px;background:var(--line)}.feel i u{display:block;height:3px;margin-top:-1px;background:linear-gradient(90deg,#1d4e9e,#b5dbff)}
-.data{display:grid;gap:4px;font-size:14px;padding:12px 0 0 12px}.data div{display:flex;gap:8px}.data dt{font-weight:600;flex:none}.data dd{font-weight:300}
-.go,.alt{min-height:54px;width:100%;border-radius:27px;font-size:16px;font-weight:500}
-.go{border:1px solid #4da3ff;background:radial-gradient(90% 150% at 50% 165%,#4da3ff 0,#1d4e9e 38%,#0a1a36 78%,#03060d 100%);color:#fff}.go:disabled{background:none;border-color:var(--line);color:var(--mute);cursor:default}
-.alt{border:1px solid var(--line)}
-/* 등록 */
-.top{padding:12px 20px 16px}.top h1{font-size:28px}.top.root{padding-top:26px}
-.back{display:inline-flex;align-items:center;font-size:14px;color:var(--mute)}
+.need{display:flex;justify-content:space-between;gap:16px}
+.need b{display:block;font-weight:600;line-height:1.35}
+.need small{display:block;line-height:1.35;white-space:nowrap}
+#move{width:44px;display:grid;place-items:center;flex:none}
+#move svg{width:20px;height:20px}
+.sheet{position:absolute;border-top:1px solid var(--line);display:grid;z-index:3}
+.x{width:44px;align-self:start;margin:-6px -12px 0 0;display:grid;place-items:center}
+.x svg{width:22px;height:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:6px 12px;border-radius:6px;background:#2a2a2a;color:#e4e4e4;font-size:14px}
+.go,.alt{min-height:54px;width:100%;font-size:16px}
+.go:disabled{border-color:var(--line);cursor:default}
+.top{padding:12px 20px 16px}
+.back{font-size:14px;color:var(--mute)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.steps button{color:var(--mute);border-bottom:1px solid transparent;margin-bottom:-1px}.steps [aria-current]{border-color:#fff;color:#fff;font-weight:600}
-.grp h2{font-size:14px;font-weight:600;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.yn button{border:1px solid var(--line);border-radius:22px;padding:0 16px;font-size:15px}.chips small{font-size:13px;opacity:.85}
-.chips [data-s="1"]{border-color:#4da3ff;background:#0b1f3a}.chips [data-s="2"],.yn [aria-pressed=true]{border-color:#4da3ff;background:#4da3ff;color:#03101f;font-weight:600}
-.yn{display:flex;gap:8px}
+.steps button{color:var(--mute);border-bottom:1px solid transparent;margin-bottom:-1px}
+.steps [aria-current]{color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:15px}
+.chips small{font-size:13px;opacity:.85}
+.chips [data-s="2"]{font-weight:600}
 .dock{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
 .mini{width:100%;aspect-ratio:1/1;display:block}
-.big{font-weight:300;font-size:25px;line-height:1.35;word-break:keep-all}
-.body{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.body button{min-height:58px;padding:4px;border-radius:10px;background:#202020;font-size:13px;line-height:1.3;word-break:keep-all}.body [aria-pressed=true]{background:var(--go);color:#03101f;font-weight:600}.ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mute)}
-.newb{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border-radius:12px;background:#202020;text-align:left}.newb svg{width:24px;flex:none;color:var(--go);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.newb b{display:block;font-weight:600;overflow-wrap:anywhere}.newb small{color:var(--mute);font-size:13px}#like:empty{display:none}
+.big{line-height:1.35;word-break:keep-all}
+.body{display:grid;grid-template-columns:repeat(5,1fr)}
+.body button{font-size:13px;line-height:1.3;word-break:keep-all}
+.body [aria-pressed=true]{font-weight:600}
+.ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mute)}
+.newb{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.newb svg{width:24px;flex:none;color:var(--go);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.newb b{display:block;font-weight:600;overflow-wrap:anywhere}
+.newb small{color:var(--mute);font-size:13px}
+#like:empty{display:none}
 .list{list-style:none;display:grid}
-.list button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line)}
-.list b{font-weight:500;display:block}.list small{color:var(--mute);font-size:13px;white-space:nowrap}
-.sub{font-size:20px}
-/* 3D: 창 전체를 우주로 */
-.full .ad{display:none}.full #phone{grid-column:1/-1;border:0}
+.list button{width:100%;text-align:left;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.list b{font-weight:500;display:block}
+.list small{color:var(--mute);font-size:13px}
+.full .ad{display:none}
+.full #phone{grid-column:1/-1;border:0}
 .full #view,.full .sky{position:absolute;inset:0;background:#000}
-.hud{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none}.hud button,.hud .find,.hud .regs{pointer-events:auto}
-.full .bar{padding-top:max(12px,env(safe-area-inset-top,0px))}.full .find{max-width:460px}
-.full nav{position:absolute;left:0;right:0;bottom:0;z-index:4;background:none}
-.foot{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding:18px 20px calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000d 34%,#000)}.foot button{pointer-events:auto}
-.full .sheet{bottom:0;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-@media(min-width:900px){.full .bar{padding:22px 32px 0}.full .regs{padding:2px 32px;width:max-content;max-width:100%}.full .find{padding:12px 32px 4px}.full .find>svg{left:47px}
-.full .logo{font-size:26px}.full nav{left:50%;right:auto;width:360px;transform:translateX(-50%);padding-bottom:22px}
-.foot{padding:44px 32px 26px;background:none}.need .one{flex:0 1 310px}.flatneed .one{flex:1}
-.full .sheet{left:auto;right:32px;bottom:32px;width:380px;border:1px solid var(--line);padding:22px}}
-/* 테슬라 HMI를 참고한 계기판 스타일: 검정, #202020 면, #e8e8e8 글자, 호박색 하나 */
-:root{--ink:#e8e8e8;--mute:#9b9b9b;--soft:#202020;--line:#303030;--go:#4da3ff;--f:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;--n:"Zen Dots","Pretendard",sans-serif}
+.hud{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none}
+.hud button,.hud .find,.hud .regs{pointer-events:auto}
+.full .bar{padding-top:max(12px,env(safe-area-inset-top,0px))}
+.full .find{max-width:460px}
+.full nav{position:absolute;bottom:0;z-index:4}
+.foot{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;background:linear-gradient(#0000,#000d 34%,#000)}
+.foot button{pointer-events:auto}
+.full .sheet{bottom:0}
+@media(min-width:900px){.full .bar{padding:22px 32px 0}.full .regs{padding:2px 32px;width:max-content;max-width:100%}.full .find{padding:12px 32px 4px}.full .find>svg{left:47px}.full nav{transform:translateX(-50%)}.full .sheet{left:auto;right:32px;bottom:32px}}
+:root{--ink:#e8e8e8;--mute:#9b9b9b;--line:#303030;--go:#4da3ff;--f:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;--n:"Zen Dots","Pretendard",sans-serif}
 h1,h2{font-weight:600}
 .num{font-family:var(--n);font-weight:400;line-height:1;letter-spacing:-.02em}
-.pg{display:block;height:3px;border-radius:2px;background:#3a3a3a;text-decoration:none}.pg::before{content:"";display:block;height:100%;width:var(--v);border-radius:2px;background:var(--go);box-shadow:0 0 10px #4da3ff90}
-.logo{font-family:var(--n);font-size:17px;font-weight:400;letter-spacing:.02em}.logo small{font-family:var(--f);font-size:13px;margin-top:3px}
-/* 글꼴의 T는 세 갈래라서 깔끔한 T를 직접 그린다 */
+.pg{display:block;height:3px;border-radius:2px;background:#3a3a3a;text-decoration:none}
+.pg::before{content:"";display:block;height:100%;width:var(--v);border-radius:2px;background:var(--go);box-shadow:0 0 10px #4da3ff90}
+.logo{font-family:var(--n);font-size:17px;font-weight:400;letter-spacing:.02em}
+.logo small{font-family:var(--f);margin-top:3px}
 .logo .lt{display:inline-block;width:.84em;height:.72em;margin-left:.02em;fill:currentColor;stroke:none;vertical-align:baseline}
 .ic{border-radius:10px;background:#1b1b1b}
-.dim{gap:0;background:#1b1b1b;border-radius:10px;padding:3px}.dim button{min-width:50px;min-height:38px;border-radius:8px}.dim [aria-pressed=true]{background:#3a3a3a}.dim [aria-pressed=true]::after{content:none}
+.dim{gap:0;background:#1b1b1b}
+.dim [aria-pressed=true]{background:#3a3a3a}
+.dim [aria-pressed=true]::after{content:none}
 .regs [aria-pressed=true]::after{height:2px;background:var(--go);border-radius:1px}
-input{background:#202020;border:0;border-radius:10px;padding:0 16px}.find{padding:10px 20px 4px}.find input{padding-left:46px}.find input:focus-visible{outline-offset:-1px}.find>svg{left:35px;top:0;bottom:0;margin:auto 0;translate:0 3px}#hits{background:#1b1b1b;border:0;border-radius:12px;top:calc(100% + 4px)}
-.bar>button{color:var(--ink)}
-/* 하단 메뉴: 어두운 판에서 고른 칸만 검게 파인다 */
+input{background:#202020;border:0;border-radius:10px;padding:0 16px}
+.find{padding:10px 20px 4px}
+.find input{padding-left:46px}
+.find input:focus-visible{outline-offset:-1px}
+.find>svg{left:35px;top:0;bottom:0;margin:auto 0;translate:0 3px}
+#hits{border:0;border-radius:12px;top:calc(100% + 4px)}
 nav{margin:0 16px 14px;padding:4px;gap:4px;background:#1b1b1b;border-radius:16px;align-items:stretch}
-nav button{min-height:56px;align-content:center;gap:3px;border-radius:12px;font-size:12px;font-weight:500}nav [aria-current]{background:#000;color:#fff}
-nav [data-tab=add]{color:var(--go);font-weight:600}nav svg{stroke-width:1.6}
+nav button{min-height:56px;align-content:center;gap:3px;border-radius:12px;font-size:12px;font-weight:500}
+nav [aria-current]{background:#000;color:#fff}
+nav [data-tab=add]{color:var(--go);font-weight:600}
+nav svg{stroke-width:1.6}
 .full nav{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;padding:4px;background:#1b1b1bf5}
-/* 조금만 더: 충전 화면처럼 */
 .foot{padding:16px 20px calc(96px + env(safe-area-inset-bottom,0px))}
-.need{align-items:center}.need .one{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 4px}
-.need .pick{padding:0;gap:16px;min-height:48px}.need .num{font-size:30px;white-space:nowrap}.need .num i{font-style:normal;font-size:14px;color:var(--mute);margin-left:3px}
-.need .pg{grid-column:1/-1}.need b{font-size:15px}.need small{font-weight:400;font-size:13px;color:var(--mute)}
+.need b{font-size:15px}
+.need small{font-weight:400;font-size:13px;color:var(--mute)}
 .flatneed{padding:14px 20px 16px}
-.sheet,.full .sheet{background:#141414;border:0;border-radius:18px;padding:20px;inset:auto 12px 12px;gap:16px}.full .sheet{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.sheet h2{font-size:23px}.near b{display:block;margin-bottom:3px;color:var(--ink);font-weight:600}.stat{display:grid;gap:10px}.stat p{display:flex;align-items:baseline;gap:8px}.stat .num{font-size:42px}.stat .cap2{justify-content:space-between;font-size:13px;color:var(--mute)}.stat .cap2 b{color:var(--ink);font-weight:600}
-.feel span:first-child{font-weight:500}.feel span:last-child{font-weight:400;color:var(--mute)}.feel i{background:#3a3a3a}.feel i u{height:3px;border-radius:2px;background:#e8e8e8}
-.go,.alt{border:0;border-radius:12px;font-weight:600}.go{background:#e8e8e8;color:#0a0a0a}.go:disabled{background:#202020;color:#8a8a8a}.alt{background:#202020}
-.top h1{font-size:26px}.big{font-weight:600;font-size:22px}
+.sheet,.full .sheet{background:#141414;border:0;border-radius:18px;padding:20px;inset:auto 12px 12px;gap:16px}
+.full .sheet{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:23px}
+.go,.alt{border:0;border-radius:12px;font-weight:600}
+.go{background:#e8e8e8;color:#0a0a0a}
+.go:disabled{background:#202020;color:#8a8a8a}
+.alt{background:#202020}
+.big{font-weight:600;font-size:22px}
 .steps [aria-current]{border-color:var(--go);border-width:2px}
-.chips button,.yn button{border:1px solid #202020;background:#202020;border-radius:10px;padding:0 15px}
-.chips [data-s="1"]{border-color:var(--go);background:#0b1f3a;color:#b5dbff}.chips [data-s="2"],.yn [aria-pressed=true]{border-color:var(--go);background:var(--go);color:#03101f}
-.mini{border-radius:14px}
+.chips button{border:1px solid #202020;background:#202020;padding:0 15px}
+.chips [data-s="1"]{border-color:var(--go);background:#0b1f3a;color:#b5dbff}
+.chips [data-s="2"]{border-color:var(--go);background:var(--go);color:#03101f}
 @media(min-width:1100px){.ad{border:0;border-radius:16px;background:#111}#phone{border:0}}
-@media(min-width:900px){.full .logo{font-size:20px}.full nav{left:50%;right:auto;width:380px;padding:4px;bottom:22px}.foot{padding:40px 32px 26px}.need .one{flex:0 1 310px}.full .sheet{inset:auto 32px 32px auto;width:380px;padding:24px}}
-.full{-webkit-user-select:none;user-select:none}.full input{-webkit-user-select:text;user-select:text}
+@media(min-width:900px){.full .logo{font-size:20px}.full nav{left:50%;right:auto;width:380px;padding:4px;bottom:22px}.foot{padding:40px 32px 26px}.full .sheet{inset:auto 32px 32px auto;width:380px;padding:24px}}
+.full{-webkit-user-select:none;user-select:none}
+.full input{-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* 등록과 MY: 얇은 선, 네모 필터, 큰 숫자, 빛나는 가는 막대 */
-.info{display:flex;align-items:center;gap:8px;min-height:68px;margin:0 20px;padding:8px 0;border-bottom:1px solid var(--line);position:relative;z-index:2}.info h1{font-size:18px;flex:1}
-.who{flex:1;display:flex;align-items:center;gap:10px}.who h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.av{flex:none;width:34px;height:34px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;color:#b8b8b8}.av svg{width:22px;height:22px}
-.info .nick{flex:none;border:0;border-radius:10px;background:#1b1b1b;font-size:13px;font-weight:500;padding:0 12px}
-#nn{background:none;border-radius:0;border-bottom:1px solid #4a4a4a;padding:0;font-size:18px;outline:0}#nn:focus{border-color:var(--go);box-shadow:0 1px 0 var(--go)}.seek{position:relative}.seek input{background:none;border-radius:0;border-bottom:1px solid #4a4a4a;padding:0 40px 0 0;font-size:18px;min-height:52px;outline:0}.seek input:focus{border-color:var(--go);box-shadow:0 1px 0 var(--go)}.seek svg{position:absolute;right:4px;top:15px;width:22px;height:22px;pointer-events:none}
-.pads{display:flex;flex-wrap:wrap;gap:8px;padding:3px 0}:lang(ja) .pads button{font-size:12.5px!important;padding:0 6px!important}.pads button{flex:none;padding:0 12px;white-space:nowrap;letter-spacing:-.02em;border-radius:8px;background:#1b1b1b;font-size:14px;font-weight:500;color:#b8b8b8}.pads [aria-pressed=true]{background:#3a3a3a;color:#fff;box-shadow:inset 0 -2px var(--go)}
+.info{display:flex;align-items:center;gap:8px;min-height:68px;margin:0 20px;padding:8px 0;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.info h1{font-size:18px;flex:1}
+.who{flex:1;display:flex;align-items:center;gap:10px}
+.who h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;color:#b8b8b8}
+.av svg{width:22px;height:22px}
+#nn{background:none;border-radius:0;border-bottom:1px solid #4a4a4a;padding:0;font-size:18px;outline:0}
+#nn:focus{border-color:var(--go);box-shadow:0 1px 0 var(--go)}
+.seek{position:relative}
+.seek input{border-bottom:1px solid #4a4a4a;outline:0}
+.seek svg{position:absolute;width:22px;height:22px;pointer-events:none}
+.pads{display:flex;flex-wrap:wrap;gap:8px;padding:3px 0}
+:lang(ja) .pads button{font-size:12.5px!important;padding:0 6px!important}
+.pads button{flex:none;padding:0 12px;white-space:nowrap;letter-spacing:-.02em;border-radius:8px;background:#1b1b1b;font-size:14px;font-weight:500;color:#b8b8b8}
+.pads [aria-pressed=true]{background:#3a3a3a;color:#fff;box-shadow:inset 0 -2px var(--go)}
 .sec,.grp h2{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
-#rows{display:grid;gap:0}.newb{padding:10px 0;min-height:68px;border-radius:0;background:none;border-bottom:1px solid var(--line);margin-bottom:22px}.newb>svg:first-child{width:22px;height:22px}.newb>span{flex:1}
-.list button{min-height:68px;padding:10px 0;justify-content:flex-start;gap:14px;border-color:#242424}.nm{flex:1}.list b{overflow-wrap:anywhere}.list small{white-space:normal;display:block}.list em{font-style:normal;color:#8cc4ff;margin-left:8px}
+#rows{display:grid;gap:0}
+.newb{padding:10px 0;min-height:68px;border-radius:0;background:none;border-bottom:1px solid var(--line);margin-bottom:22px}
+.newb>svg:first-child{width:22px;height:22px}
+.newb>span{flex:1}
+.list button{min-height:68px;padding:10px 0;justify-content:flex-start;gap:14px;border-color:#242424}
+.nm{flex:1}
+.list b{overflow-wrap:anywhere}
+.list small{white-space:normal;display:block}
+.list em{font-style:normal;color:#8cc4ff;margin-left:8px}
 .newb .ch,.ch{flex:none;width:18px;height:18px;color:#6e6e6e;stroke:currentColor;stroke-width:1.500}
-.ct{font-family:var(--n);font-size:14px;color:var(--ink)}.ct i{font:400 12px var(--f);color:var(--mute);margin-left:3px}.ed{font-size:13px;color:var(--mute)}
-.meter{display:grid;gap:12px;padding:8px 0 4px}.meter p{display:flex;align-items:baseline;gap:10px}.meter .num{font-size:64px}.meter .cap2{justify-content:space-between;font-size:13px;color:var(--mute)}
-.knob{position:relative}.knob::after{content:"";position:absolute;left:var(--v);top:50%;width:11px;height:11px;margin:-5.500px 0 0 -5.500px;border-radius:50%;background:#fff;box-shadow:0 0 10px #4da3ff}
-.mini{border:1px solid #242424;border-radius:12px;background:#050505}#gnb button:focus-visible{outline-offset:-2px}
-.body{gap:0;position:relative}.body::before,.body::after{content:"";position:absolute;left:10%;top:17px;height:3px;border-radius:2px;width:80%;background:#3a3a3a}.body::after{width:calc(var(--b)*.8);background:var(--go);box-shadow:0 0 10px #4da3ff90}
-.body button{position:relative;z-index:1;min-height:72px;padding:36px 2px 0;background:none;border-radius:8px;color:var(--mute);display:flex;justify-content:center;align-items:flex-start;text-align:center}.body button::before{content:"";position:absolute;left:50%;top:14px;width:9px;height:9px;margin-left:-4.500px;border-radius:50%;background:#6e6e6e}
-.body [aria-pressed=true]{background:none;color:#fff}.body [aria-pressed=true]::before{top:9px;width:19px;height:19px;margin-left:-9.500px;background:#fff;box-shadow:0 0 14px #4da3ff}
-.top h1{font-size:22px}.chips button{border-radius:8px}
-
-/* 언어 */
-.lg{position:relative;flex:none}.lg>button{width:48px;min-height:44px;border-radius:10px;background:#1b1b1b;font-size:13px;font-weight:500;color:var(--ink)}
-.lm{position:absolute;right:0;top:50px;z-index:6;display:grid;width:158px;padding:4px;background:#1b1b1b;border-radius:12px;box-shadow:0 8px 30px #000}
-.lm button{display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;text-align:left}.lm small{font-size:12px;color:var(--mute)}.lm [aria-pressed=true]{background:#3a3a3a}
+.ct{font-family:var(--n);font-size:14px;color:var(--ink)}
+.ct i{font:400 12px var(--f);color:var(--mute);margin-left:3px}
+.ed{font-size:13px;color:var(--mute)}
+.meter{display:grid;gap:12px;padding:8px 0 4px}
+.meter p{display:flex;align-items:baseline;gap:10px}
+.meter .num{font-size:64px}
+.meter .cap2{justify-content:space-between;font-size:13px;color:var(--mute)}
+.knob{position:relative}
+.knob::after{content:"";position:absolute;left:var(--v);top:50%;width:11px;height:11px;margin:-5.500px 0 0 -5.500px;border-radius:50%;background:#fff;box-shadow:0 0 10px #4da3ff}
+.mini{border:1px solid #242424;border-radius:12px;background:#050505}
+#gnb button:focus-visible{outline-offset:-2px}
+.body{gap:0;position:relative}
+.body::before,.body::after{content:"";position:absolute;left:10%;top:17px;height:3px;border-radius:2px;width:80%;background:#3a3a3a}
+.body::after{width:calc(var(--b)*.8);background:var(--go);box-shadow:0 0 10px #4da3ff90}
+.body button{position:relative;z-index:1;min-height:72px;padding:36px 2px 0;background:none;border-radius:8px;color:var(--mute);display:flex;justify-content:center;align-items:flex-start;text-align:center}
+.body button::before{content:"";position:absolute;left:50%;top:14px;width:9px;height:9px;margin-left:-4.500px;border-radius:50%;background:#6e6e6e}
+.body [aria-pressed=true]{background:none;color:#fff}
+.body [aria-pressed=true]::before{top:9px;width:19px;height:19px;margin-left:-9.500px;background:#fff;box-shadow:0 0 14px #4da3ff}
+.top h1{font-size:22px}
+.chips button{border-radius:8px}
+.lg{position:relative;flex:none}
+.lg>button{width:48px;min-height:44px;border-radius:10px;background:#1b1b1b;font-size:13px;font-weight:500;color:var(--ink)}
+.lm{position:absolute;right:0;top:50px;z-index:6;display:grid;width:158px;padding:4px;border-radius:12px;box-shadow:0 8px 30px #000}
+.lm button{display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;text-align:left}
+.lm small{font-size:12px;color:var(--mute)}
+.lm [aria-pressed=true]{background:#3a3a3a}
 .lm button:lang(ja){font-family:"Pretendard JP","Yu Gothic",sans-serif}
-.nick{padding:0 12px;border:1px solid var(--line);border-radius:22px;font-size:14px;white-space:nowrap}
-.acts{gap:8px}.logo small{font-size:12px}
-.hud:has(.lm){z-index:5}.top{position:relative;z-index:2}
-html:lang(ja){--f:"Pretendard JP","Pretendard","Yu Gothic",sans-serif}html:lang(ja) :is(p,h1,h2){word-break:normal;line-break:strict;word-break:auto-phrase}
+.logo small{font-size:12px}
+.hud:has(.lm){z-index:5}
+.top{position:relative;z-index:2}
+html:lang(ja){--f:"Pretendard JP","Pretendard","Yu Gothic",sans-serif}
+html:lang(ja) :is(p,h1,h2){line-break:strict;word-break:auto-phrase}
 @media(min-width:900px){.foot{background:radial-gradient(440px 190px at 60px 100%,#000 25%,#000c 60%,#0000)}}
-@media(max-width:600px){.full .bar{padding-left:16px;padding-right:12px;gap:6px}.full .logo{font-size:clamp(11px,4vw,15px)}.full .acts{gap:6px}.full .dim [aria-pressed=true]{display:none}.full .dim{padding:0}.full .dim button{min-height:44px;min-width:44px;font-weight:500;color:var(--ink)}}
-.chat{position:absolute;left:32px;bottom:112px;z-index:3;width:288px;height:clamp(221px,calc(100dvh - 440px),348px);display:grid;grid-template-rows:auto 1fr auto;background:#121212e8;border-radius:16px;overflow:hidden}
-.chat header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0 16px;font-size:14px;font-weight:500}.chat header small{font-size:12px;font-weight:400;color:var(--mute);margin-left:6px}
-.chat .x{width:44px;min-height:40px;margin:0}.chat .x svg{width:18px;height:18px}
+@media(max-width:600px){.full .bar{padding-left:16px;padding-right:12px;gap:6px}.full .logo{font-size:clamp(11px,4vw,15px)}.full .dim [aria-pressed=true]{display:none}.full .dim{padding:0}.full .dim button{min-height:44px;min-width:44px;font-weight:500;color:var(--ink)}}
+.chat{position:absolute;left:32px;bottom:112px;z-index:3;width:288px;height:clamp(221px,calc(100dvh - 440px),348px);display:grid;grid-template-rows:auto 1fr auto;border-radius:16px;overflow:hidden}
+.chat header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0 16px;font-size:14px;font-weight:500}
+.chat header small{font-size:12px;font-weight:400;color:var(--mute);margin-left:6px}
+.chat .x{width:44px;min-height:40px;margin:0}
+.chat .x svg{width:18px;height:18px}
 #clog{overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 10px;margin:0;list-style:none;font-size:12.6px;line-height:1.5;scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}
-#clog li{padding:4px 0;overflow-wrap:anywhere}#clog b,.tick b{white-space:nowrap;font-weight:400;color:var(--mute);margin-right:7px;font-size:11.7px}#clog .mine b{color:var(--go)}
-.chat form{display:flex;gap:4px;padding:0 4px 0 16px;border-top:1px solid #2a2a2a}.chat form input{min-height:46px;border:0;background:none;padding:0;border-radius:0;font-size:12.6px;outline:0}.chat form button{width:44px;display:grid;place-items:center;color:var(--go)}.chat form svg{width:20px;height:20px}
+#clog li{padding:4px 0;overflow-wrap:anywhere}
+#clog b,.tick b{white-space:nowrap;font-weight:400;color:var(--mute);margin-right:7px;font-size:11.7px}
+#clog .mine b{color:var(--go)}
+.chat form{display:flex;gap:4px;padding:0 4px 0 16px;border-top:1px solid #2a2a2a}
+.chat form input{min-height:46px;border:0;background:none;padding:0;border-radius:0;font-size:12.6px;outline:0}
+.chat form button{width:44px;display:grid;place-items:center;color:var(--go)}
+.chat form svg{width:20px;height:20px}
 .chat form:focus-within{border-color:var(--go)}
-.tick{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-bottom:6px;padding:0 14px;background:#1b1b1be6;border-radius:12px;font-size:12.6px;text-align:left}.tick svg{flex:none;width:18px;height:18px;color:var(--mute)}.tick span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tick{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-bottom:6px;padding:0 14px;border-radius:12px;font-size:12.6px;text-align:left}
+.tick svg{flex:none;width:18px;height:18px;color:var(--mute)}
+.tick span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(min-width:900px){.tick{width:max-content;max-width:288px;margin-bottom:16px}}
-@media(max-width:899px){.chat{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:min(44dvh,360px);background:#141414;border-radius:18px}.chat form input{font-size:16px}}
-@media(max-width:899px){.need .num{font-size:25px}.need .pick{gap:12px}.need small{letter-spacing:-.02em}}
-/* 서비스 안내 말풍선 */
+@media(max-width:899px){.chat{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:min(44dvh,360px);border-radius:18px}.chat form input{font-size:16px}.need small{letter-spacing:-.02em}}
 .logo small{position:relative}
-.tip{position:absolute;left:16px;top:84px;z-index:7;width:min(360px,calc(100% - 32px));max-height:calc(100% - 174px);display:flex;flex-direction:column;background:#141414;border-radius:18px;box-shadow:0 12px 40px #000;overflow:hidden;outline:0}
-.tip .row{align-items:center;padding:10px 8px 6px 20px}.tip h2{font-size:18px;font-weight:600}.tip .x{margin:0;border-radius:12px}.tip .x:focus-visible{outline-offset:-6px}
-.tb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 14px;-webkit-mask:linear-gradient(#000 calc(100% - 14px),#0000);mask:linear-gradient(#000 calc(100% - 14px),#0000);scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}.tb,.tb :is(p,h3,b,span,li),.tip .go{font-size:13px;line-height:1.65}.tb{color:var(--mute)}.tb h3{font-weight:600;color:var(--go);margin:20px 0 10px}
-.tb ol,.tb ul{list-style:none;margin:0;padding:0;display:grid}.tb ol{gap:14px}.tb ol li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}.tb li>i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#202020}.tb li>i svg{width:22px;height:22px}.tb li b{display:block;font-weight:600;color:var(--ink)}.tb li span{display:block;color:var(--mute)}
-.gm{position:relative;height:132px;border-radius:12px;background:linear-gradient(#303030,#303030) 50% 50%/1px calc(100% - 76px) no-repeat,linear-gradient(#303030,#303030) 50% 50%/calc(100% - 156px) 1px no-repeat,#000}.gm p{position:absolute;color:var(--mute);text-align:center;white-space:nowrap}.gm p b{color:var(--ink);font-weight:600}.gm p:nth-of-type(1),.gm p:nth-of-type(2){left:50%;transform:translateX(-50%)}.gm p:nth-of-type(1){top:8px}.gm p:nth-of-type(2){bottom:8px}.gm p:nth-of-type(-n+2) b{margin-right:5px}.gm p:nth-of-type(n+3){top:50%;transform:translateY(-50%)}.gm p:nth-of-type(n+3) b{display:block}.gm p:nth-of-type(3){left:12px}.gm p:nth-of-type(4){right:12px}
-.gm svg{position:absolute;color:var(--go)}.gm .b1{width:11px;height:29px;left:57%;top:24%}.gm .b2{width:7px;height:18px;left:63%;top:32%}.gm .b3{width:7px;height:18px;left:38%;top:56%;color:var(--mute)}
-.tb ul{gap:4px;margin-top:14px}.tb ul li{position:relative;padding-left:12px}.tb ul li::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--go)}
+.tip{position:absolute;left:16px;top:84px;z-index:7;width:min(360px,calc(100% - 32px));max-height:calc(100% - 174px);display:flex;flex-direction:column;border-radius:18px;box-shadow:0 12px 40px #000;overflow:hidden;outline:0}
+.tip .row{align-items:center;padding:10px 8px 6px 20px}
+.tip h2{font-size:18px;font-weight:600}
+.tip .x{margin:0;border-radius:12px}
+.tip .x:focus-visible{outline-offset:-6px}
+.tb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 14px;-webkit-mask:linear-gradient(#000 calc(100% - 14px),#0000);mask:linear-gradient(#000 calc(100% - 14px),#0000);scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}
+.tb,.tb :is(p,h3,b,span,li),.tip .go{font-size:13px;line-height:1.65}
+.tb{color:var(--mute)}
+.tb h3{font-weight:600;color:var(--go);margin:20px 0 10px}
+.tb ol,.tb ul{list-style:none;margin:0;padding:0;display:grid}
+.tb ol{gap:14px}
+.tb ol li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}
+.tb li>i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px}
+.tb li>i svg{width:22px;height:22px}
+.tb li b{display:block;font-weight:600;color:var(--ink)}
+.tb li span{display:block;color:var(--mute)}
+.gm{position:relative;height:132px;border-radius:12px;background:linear-gradient(#303030,#303030) 50% 50%/1px calc(100% - 76px) no-repeat,linear-gradient(#303030,#303030) 50% 50%/calc(100% - 156px) 1px no-repeat,#000}
+.gm p{position:absolute;color:var(--mute);text-align:center;white-space:nowrap}
+.gm p b{color:var(--ink);font-weight:600}
+.gm p:nth-of-type(1),.gm p:nth-of-type(2){left:50%;transform:translateX(-50%)}
+.gm p:nth-of-type(1){top:8px}
+.gm p:nth-of-type(2){bottom:8px}
+.gm p:nth-of-type(-n+2) b{margin-right:5px}
+.gm p:nth-of-type(n+3){top:50%;transform:translateY(-50%)}
+.gm p:nth-of-type(n+3) b{display:block}
+.gm p:nth-of-type(3){left:12px}
+.gm p:nth-of-type(4){right:12px}
+.gm svg{position:absolute;color:var(--go)}
+.gm .b1{width:11px;height:29px;left:57%;top:24%}
+.gm .b2{width:7px;height:18px;left:63%;top:32%}
+.gm .b3{width:7px;height:18px;left:38%;top:56%;color:var(--mute)}
+.tb ul{gap:4px;margin-top:14px}
+.tb ul li{position:relative;padding-left:12px}
+.tb ul li::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--go)}
 .tip .go{flex:none;width:auto;margin:2px 20px 18px;min-height:48px;font-weight:600}
 @media(max-width:600px){:lang(en) .pads button{font-size:13px;padding:0 8px}:is(:lang(en),:lang(ja)) .pads{column-gap:6px}}
-.logo #home{position:relative;display:block;min-height:0;letter-spacing:inherit;line-height:inherit;white-space:nowrap}.logo #home::before{content:"";position:absolute;inset:-12px -6px -6px}
+.logo #home{position:relative;display:block;min-height:0;letter-spacing:inherit;line-height:inherit;white-space:nowrap}
+.logo #home::before{content:"";position:absolute;inset:-12px -6px -6px}
 .sky>.cap{left:0;right:0;bottom:0;padding:0 20px 10px;color:#3a3e46;font-size:12px;pointer-events:none}
-/* 검색 결과는 검색창과 같은 폭으로, 채팅창보다 위에 둔다 */
-#hits{scrollbar-width:thin;scrollbar-color:#4a4a4a #0000}.hud:has(.find){z-index:5}@media(min-width:900px){.full #hits{left:32px;right:32px}}
-/* 검색창 글자는 카테고리와 같은 14px. 휴대폰에서는 입력한 글자만 16px로 둔다(더 작으면 아이폰이 화면을 저절로 확대한다) */
-#mq,.seek input{font-size:14px}#mq::placeholder,.seek input::placeholder{font-size:14px;color:#9b9b9b}#mq{min-height:44px;padding-left:42px}.find>svg{width:18px;height:18px}@media(max-width:899px){#mq,.seek input{font-size:16px}}
-/* 기본 아이콘은 구글 머티리얼 심볼: 선이 아니라 면으로 그린다 */
-svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}.back{display:inline-flex;align-items:center;gap:6px}.back .mi{width:20px;height:20px;flex:none}
-/* 노트 화면 안내 */
-.how{background:#141414;border-radius:14px;padding:18px 16px;display:grid;gap:12px}.how h2{font-size:14px;font-weight:600;color:var(--ink)}
-.eg{font-size:13px;line-height:1.5;color:var(--mute);word-break:keep-all;margin-top:-6px}.tap{display:grid;gap:12px;list-style:none;padding:2px 0 0;margin:0}.tap li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}.tap span{font-size:13px;line-height:1.5;color:#b8b8b8;word-break:keep-all}.tap b{display:block;font-size:14px;font-weight:600;color:var(--ink)}.tap small{font-size:12px}.tap em{font-style:normal;font-size:14px;line-height:42px;text-align:center;white-space:nowrap;border-radius:8px;border:1px solid #2a2a2a;background:#202020;color:var(--ink)}:lang(ja) .eg,:lang(ja) .tap span{word-break:normal}.tap [data-s="1"]{border-color:var(--go);background:#0b1f3a;color:#b5dbff}.tap [data-s="2"]{border-color:var(--go);background:var(--go);color:#03101f;font-weight:600}
+#hits{scrollbar-width:thin;scrollbar-color:#4a4a4a #0000}
+.hud:has(.find){z-index:5}
+@media(min-width:900px){.full #hits{left:32px;right:32px}}
+#mq,.seek input{font-size:14px}
+#mq::placeholder,.seek input::placeholder{font-size:14px;color:#9b9b9b}
+#mq{min-height:44px;padding-left:42px}
+.find>svg{width:18px;height:18px}
+@media(max-width:899px){#mq,.seek input{font-size:16px}}
+svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}
+.back{display:inline-flex;align-items:center}
+.back .mi{width:20px;height:20px;flex:none}
+.how{background:#141414;border-radius:14px;padding:18px 16px;display:grid;gap:12px}
+.how h2{font-size:14px;font-weight:600;color:var(--ink)}
+.eg{font-size:13px;line-height:1.5;color:var(--mute);word-break:keep-all;margin-top:-6px}
+.tap{display:grid;gap:12px;list-style:none;padding:2px 0 0;margin:0}
+.tap li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.tap span{font-size:13px;line-height:1.5;color:#b8b8b8;word-break:keep-all}
+.tap b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.tap small{font-size:12px}
+.tap em{font-style:normal;font-size:14px;line-height:42px;text-align:center;white-space:nowrap;border-radius:8px;border:1px solid #2a2a2a;background:#202020;color:var(--ink)}
+:lang(ja) .eg,:lang(ja) .tap span{word-break:normal}
+.tap [data-s="1"]{border-color:var(--go);background:#0b1f3a;color:#b5dbff}
+.tap [data-s="2"]{border-color:var(--go);background:var(--go);color:#03101f;font-weight:600}
 .must{font-size:14px;color:#b5dbff}
-.back .mi{margin-left:-6px}.back{gap:4px}
-/* 채팅 시스템 메시지 */
-#clog .sys button{display:flex;align-items:flex-start;gap:7px;width:100%;min-height:0;padding:7px 10px;border-radius:9px;background:#0b1f3a80;color:#b5dbff;font-size:12px;line-height:1.5;text-align:left}#clog .sys b{display:block;color:#fff;font-size:12px;font-weight:600;margin:0;white-space:normal}#clog .sys svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--go)}.tick em{font-style:normal;color:#b5dbff}.tick em b{color:#fff;font-size:12.6px;font-weight:600;margin:0}
+.back .mi{margin-left:-6px}
+.back{gap:4px}
+#clog .sys button{display:flex;align-items:flex-start;gap:7px;width:100%;min-height:0;padding:7px 10px;border-radius:9px;background:#0b1f3a80;color:#b5dbff;font-size:12px;line-height:1.5;text-align:left}
+#clog .sys b{display:block;color:#fff;font-size:12px;font-weight:600;margin:0;white-space:normal}
+#clog .sys svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--go)}
+.tick em{font-style:normal;color:#b5dbff}
+.tick em b{color:#fff;font-size:12.6px;font-weight:600;margin:0}
 .chat form button:focus-visible{outline-offset:-7px;border-radius:14px}
-/* 지금 인기 있는 위스키 */
-.need{position:relative;align-items:center}.hot{position:relative;flex:1;min-width:0;display:grid;gap:3px;min-height:50px;padding-right:32px;text-align:left}.hot small{font-size:12px;font-weight:400;color:var(--go)}.hot .ud{position:absolute;right:4px;bottom:5px;width:20px;height:20px;color:var(--mute)}
-/* 멈추기 버튼은 순위 줄(높이 26px)의 가운데에 맞춘다 */
+.need{position:relative;align-items:center}
+.hot{position:relative;flex:1;min-width:0;display:grid;gap:3px;min-height:50px;padding-right:32px;text-align:left}
+.hot small{font-size:12px;font-weight:400;color:var(--go)}
+.hot .ud{position:absolute;right:4px;bottom:5px;width:20px;height:20px;color:var(--mute)}
 .need #move{align-self:end;height:44px;min-height:0;margin-bottom:-7px}
-.roll{position:relative;display:block;height:26px;overflow:hidden}.rl{position:absolute;inset:0;display:flex;align-items:center;gap:10px}.rl.in{animation:rin .45s ease both}.rl.out{animation:rout .45s ease both}@keyframes rin{from{transform:translateY(100%);opacity:0}}@keyframes rout{to{transform:translateY(-100%);opacity:0}}
-.hot b,.top10 b{display:block;flex:none;min-width:20px;font:400 15px/1.3 var(--n);color:var(--ink)}.hot span span,.top10 li span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;font-weight:500}
-.mv{flex:none;display:inline-flex;align-items:center;font-style:normal;font-size:12px;color:var(--mute)}.mv svg{width:18px;height:18px;margin-right:-2px}.mv.up,.mv.new{color:#ff8f70}.mv.down{color:var(--go)}.mv.new{font-size:10.5px;font-weight:600}
-.top10{position:absolute;left:0;right:0;bottom:0;z-index:6;pointer-events:auto;display:grid;grid-template-rows:auto minmax(0,1fr);max-height:min(480px,calc(100dvh - 210px));background:#141414;border-radius:16px;overflow:hidden}.top10 header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 6px 16px;font-size:14px;font-weight:600}.top10 header small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}.top10 .x{width:44px;min-height:40px;margin:0}.top10 .x svg{width:18px;height:18px}.top10 ol{list-style:none;margin:0;padding:0 6px 8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}.top10 li button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:9px;text-align:left}.top10 li button:hover{background:#242424}.top10 li b{width:26px}.top10 li:nth-child(-n+3) b{color:var(--go)}.top10 li span{flex:1}.foot:has(.top10){z-index:6;background:none}
+.roll{position:relative;display:block;height:26px;overflow:hidden}
+.rl{position:absolute;inset:0;display:flex;align-items:center;gap:10px}
+.rl.in{animation:rin .45s ease both}
+.rl.out{animation:rout .45s ease both}
+@keyframes rin{from{transform:translateY(100%);opacity:0}}
+@keyframes rout{to{transform:translateY(-100%);opacity:0}}
+.hot b,.top10 b{display:block;flex:none;min-width:20px;font:400 15px/1.3 var(--n);color:var(--ink)}
+.hot span span,.top10 li span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;font-weight:500}
+.mv{flex:none;display:inline-flex;align-items:center;font-style:normal;font-size:12px;color:var(--mute)}
+.mv svg{width:18px;height:18px;margin-right:-2px}
+.mv.up,.mv.new{color:#ff8f70}
+.mv.down{color:var(--go)}
+.mv.new{font-size:10.5px;font-weight:600}
+.top10{position:absolute;left:0;right:0;bottom:0;z-index:6;pointer-events:auto;display:grid;grid-template-rows:auto minmax(0,1fr);max-height:min(480px,calc(100dvh - 210px));border-radius:16px;overflow:hidden}
+.top10 header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 6px 16px;font-size:14px;font-weight:600}
+.top10 header small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.top10 .x{width:44px;min-height:40px;margin:0}
+.top10 .x svg{width:18px;height:18px}
+.top10 ol{list-style:none;margin:0;padding:0 6px 8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a3a #0000}
+.top10 li button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:9px;text-align:left}
+.top10 li b{width:26px}
+.top10 li:nth-child(-n+3) b{color:var(--go)}
+.top10 li span{flex:1}
+.foot:has(.top10){z-index:6;background:none}
 @media(min-width:900px){.full .hot{flex:0 0 288px}.full .top10{right:auto;width:288px}.chat{bottom:112px;height:clamp(221px,calc(100dvh - 440px),348px)}}
 @media(prefers-reduced-motion:reduce){.rl.in{animation:none}.rl.out{display:none}}
 .flatneed .top10{left:16px;right:16px;bottom:12px}
-/* 슬로건 */
-.logo small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.logo .slo{white-space:nowrap}
-/* 상단: 로고가 먼저 보이게 버튼의 상자를 없애고, 좁은 화면은 첫 줄 로고와 버튼, 둘째 줄 슬로건으로 나눈다 */
-.acts .ic,.acts #lang{background:none;border:0;min-width:44px;min-height:44px}.acts .ic:hover,.acts #lang:hover,.acts [aria-expanded=true]{color:var(--go)}
-@media(max-width:899px){.bar,.full .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:max(6px,env(safe-area-inset-top,0px)) 8px 0 20px}.logo{display:contents}.logo #home,.full .logo #home{font:400 clamp(15px,4.4vw,18px)/1.25 var(--n);letter-spacing:.02em;justify-self:start}
-.logo small{grid-column:1/-1;grid-row:2;margin:-3px 12px 4px 0}.acts,.full .acts{gap:0}
-.full .acts .dim{position:absolute;right:20px;top:calc(100% + 4px);padding:3px}.full .acts .dim button{min-width:46px;min-height:38px;font-size:13px;color:#fff;position:relative}.full .acts .dim button::before{content:"";position:absolute;inset:-6px 0}.full .acts .dim [aria-pressed=true]{display:block}.sky>.dim{right:20px}.sky>.dim button{min-width:46px;font-size:13px}}
-/* 3D/평면: 보이는 크기는 작게, 누르는 영역은 위아래로 넓게 */
+.logo small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.logo .slo{white-space:nowrap}
+.acts .ic,.acts #lang{background:none;border:0;min-width:44px;min-height:44px}
+.acts .ic:hover,.acts #lang:hover,.acts [aria-expanded=true]{color:var(--go)}
+@media(max-width:899px){.bar,.full .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:max(6px,env(safe-area-inset-top,0px)) 8px 0 20px}.logo{display:contents}.logo #home,.full .logo #home{font:400 clamp(15px,4.4vw,18px)/1.25 var(--n);letter-spacing:.02em;justify-self:start}.logo small{grid-column:1/-1;grid-row:2;margin:-3px 12px 4px 0}.full .acts .dim{position:absolute;right:20px;top:calc(100% + 4px)}.full .acts .dim button{color:#fff}.full .acts .dim [aria-pressed=true]{display:block}.sky>.dim{right:20px}}
 .dim button[aria-pressed=true],.sky>.dim button[aria-pressed=true],.full .acts .dim button[aria-pressed=true]{color:var(--go);background:#303030}
-.dim,.full .acts .dim{padding:2px;border-radius:8px}.dim button,.sky>.dim button,.full .acts .dim button{min-width:38px;min-height:28px;padding:0 8px;font-size:12px;border-radius:6px;position:relative}.dim button::before,.full .acts .dim button::before{content:"";position:absolute;inset:-8px 0}
-/* PC 3D 지도도 휴대폰처럼 지도 오른쪽 위에 둔다 */
+.dim,.full .acts .dim{padding:2px;border-radius:8px}
+.dim button,.sky>.dim button,.full .acts .dim button{min-width:38px;min-height:28px;padding:0 8px;font-size:12px;border-radius:6px;position:relative}
+.dim button::before,.full .acts .dim button::before{content:"";position:absolute;inset:-8px 0}
 @media(min-width:900px){.full .acts .dim{position:absolute;right:32px;top:118px}.full .acts .dim button{color:#fff}}
-/* 위쪽 버튼: 로고 줄 높이에 맞추고, 언어 글자는 본문 오른쪽 끝(검색창 끝)에 맞춘다 */
-.acts,.full .acts{gap:0}.acts .ic svg{width:22px;height:22px}.acts #lang{position:relative;width:auto;min-width:0;padding:0 0 0 10px;font-size:14px;font-weight:600;line-height:1;text-align:right}.acts #lang::before{content:"";position:absolute;inset:0 -10px 0 0}
+.acts,.full .acts{gap:0}
+.acts .ic svg{width:22px;height:22px}
+.acts #lang{position:relative;width:auto;min-width:0;padding:0 0 0 10px;font-size:14px;font-weight:600;line-height:1;text-align:right}
+.acts #lang::before{content:"";position:absolute;inset:0 -10px 0 0}
 @media(max-width:899px){.bar,.full .bar{padding-right:20px}}
 @media(min-width:900px){body:not(.full) .bar{padding-top:18px}.bar .acts{align-self:flex-start;margin-top:-12px}.full .bar .acts{margin-top:-11px}.sky>.dim{right:20px}}
 body:not(.full) .tip{max-height:calc(100% - 92px)}
 @media(max-width:899px){.tip{top:72px}.full .tip{max-height:calc(100% - 162px)}}
-/* PC에서는 화면 한가운데에 띄우고 뒤를 살짝 어둡게 한다 */
 @media(min-width:900px){.tip,.full .tip,body:not(.full) .tip{left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100% - 48px);box-shadow:0 0 0 200vmax #0009,0 12px 40px #000}}
 @media(min-width:900px) and (max-height:760px){.tb h3{margin:14px 0 7px}.tb ol{gap:9px}.gm{height:116px}.tb ul{margin-top:10px;gap:2px}}
-/* 로그인 */
-#auth{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#000c;overflow-y:auto}#auth[hidden]{display:none}
-.box{position:relative;width:min(360px,100%);padding:44px 24px 28px;background:#141414;border-radius:18px;text-align:center;outline:0}.box .x{position:absolute;right:8px;top:8px;margin:0;border-radius:12px}
+#auth{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#000c;overflow-y:auto}
+#auth[hidden]{display:none}
+.box{position:relative;width:min(360px,100%);padding:44px 24px 28px;border-radius:18px;text-align:center;outline:0}
+.box .x{position:absolute;right:8px;top:8px;margin:0;border-radius:12px}
 .pad.in{width:min(360px,100%);margin:auto;padding-top:56px;text-align:center}
-.wm{font:400 18px/1.3 var(--n)}.wm .lt{height:.72em;width:auto;fill:currentColor;stroke:none;display:inline-block;vertical-align:baseline;margin-left:.04em}.cnt{display:grid;gap:4px;margin-top:28px;font-size:14px}.cnt .num{font-size:38px;line-height:1.15}.why{text-wrap:balance;margin-top:18px;font-size:13px;line-height:1.65;color:var(--mute)}
-.oa{display:grid;gap:10px;margin-top:26px}.oa button{position:relative;min-height:50px;padding:0 48px;border-radius:12px;background:#fff;color:#1f1f1f;font-size:14px;font-weight:600}.oa button+button{background:#fee500;color:#000000d9}.oa svg{fill:#000;stroke:none;position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px}.oa button:focus-visible{outline:2px solid var(--go);outline-offset:3px}
-.acc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}.acc .nm{display:grid;gap:3px}.acc small{color:var(--mute);font-size:13px}
-.box h2{font-size:18px;font-weight:600}.box h2+.why{margin-top:8px}#nf{display:grid;margin-top:22px;text-align:left}#nk{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#000;color:var(--ink);font:500 16px var(--f);outline:0}#nk:focus{border-color:var(--go)}#nk[aria-invalid]{border-color:#ff8a7a}#nh{margin:8px 2px 0;font-size:13px;line-height:1.5;color:var(--mute)}#nh.bad{color:#ff8a7a}#nf .go{width:100%;margin-top:18px;min-height:50px;font-size:14px;font-weight:600}
-.info .who{min-width:0}.info h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cin::placeholder{text-overflow:ellipsis}
-.info .ic{flex:none}.info .ic svg{width:22px;height:22px}
-.set :is(button,.rw){display:flex;align-items:center;gap:10px;min-height:60px;padding:0;border-bottom:1px solid #242424;font-size:15px}.set .nm{flex:none;font-weight:500}.set .val{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 기록 화면 히어로와 배너 */
+.wm{font:400 18px/1.3 var(--n)}
+.wm .lt{height:.72em;width:auto;fill:currentColor;stroke:none;display:inline-block;vertical-align:baseline;margin-left:.04em}
+.cnt{display:grid;gap:4px;margin-top:28px;font-size:14px}
+.cnt .num{font-size:38px;line-height:1.15}
+.why{text-wrap:balance;margin-top:18px;font-size:13px;line-height:1.65;color:var(--mute)}
+.oa{display:grid;gap:10px;margin-top:26px}
+.oa button{position:relative;min-height:50px;padding:0 48px;border-radius:12px;background:#fff;color:#1f1f1f;font-size:14px;font-weight:600}
+.oa button+button{background:#fee500;color:#000000d9}
+.oa svg{fill:#000;stroke:none;position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px}
+.oa button:focus-visible{outline:2px solid var(--go);outline-offset:3px}
+.box h2{font-size:18px;font-weight:600}
+.box h2+.why{margin-top:8px}
+#nf{display:grid;margin-top:22px;text-align:left}
+#nk{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#000;color:var(--ink);font:500 16px var(--f);outline:0}
+#nk:focus{border-color:var(--go)}
+#nk[aria-invalid]{border-color:#ff8a7a}
+#nh{margin:8px 2px 0;font-size:13px;line-height:1.5;color:var(--mute)}
+#nh.bad{color:#ff8a7a}
+#nf .go{width:100%;margin-top:18px;min-height:50px;font-size:14px;font-weight:600}
+.info .who{min-width:0}
+.info h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cin::placeholder{text-overflow:ellipsis}
+.info .ic{flex:none}
+.info .ic svg{width:22px;height:22px}
+.set :is(button,.rw){display:flex;align-items:center;gap:10px;min-height:60px;padding:0;border-bottom:1px solid #242424;font-size:15px}
+.set .nm{flex:none;font-weight:500}
+.set .val{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero{position:relative;padding:34px 20px 46px;margin-bottom:-14px;overflow:hidden;-webkit-mask:linear-gradient(#000 calc(100% - 38px),#0000);mask:linear-gradient(#000 calc(100% - 38px),#0000);background:radial-gradient(1px 1px at 12% 22%,#fff,#0000),radial-gradient(1.5px 1.5px at 78% 18%,#cfe5ff,#0000),radial-gradient(1px 1px at 62% 46%,#fff9,#0000),radial-gradient(1px 1px at 91% 58%,#fff,#0000),radial-gradient(1px 1px at 34% 12%,#fff8,#0000),radial-gradient(1.5px 1.5px at 70% 74%,#fff7,#0000),#000}
 .hero::after{content:"";position:absolute;left:-30%;right:-30%;top:calc(100% - 38px);aspect-ratio:2.6;border-radius:50%;background:#000;box-shadow:0 -1px 1px #8cc4ff99,0 -8px 26px #4da3ff66,0 -20px 70px #1c5fb566}
-.hero>*{position:relative;z-index:1}.hero h1{font-size:26px;font-weight:600;line-height:1.35;letter-spacing:-.02em}.hero p{margin-top:10px;font-size:14px;line-height:1.6;color:#b9c4d2}
-.hero+.pad{padding-top:6px}.car{min-width:0}#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:16px}#car::-webkit-scrollbar{display:none}
-.bn{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;height:136px;padding:0 0 0 20px;border-radius:16px;overflow:hidden;text-align:left;background:radial-gradient(150px 120px at 84% 60%,#1f4f86,#0000),#141414}.bn>span{flex:1;min-width:0;display:grid;gap:3px}.bn small{font-size:12px;font-weight:600;color:var(--go)}.bn b{font-size:17px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.bn em{font-style:normal;font-size:13px;color:#b9c4d2}.bn i{font-style:normal;display:flex;align-items:center;gap:2px;margin-top:7px;font-size:13px;font-weight:500}.bn i .ch{width:16px;height:16px;color:inherit}.bn canvas{flex:none;width:104px;height:120px}.bn:focus-visible{outline-offset:-3px}
-.adb{background:#141414;border:1px dashed #3a3a3a}.adb small{color:var(--mute)}.adb b{color:#b8b8b8}
-.dots{display:flex;justify-content:center;margin-bottom:-14px}.dots button{width:28px;min-height:28px;display:grid;place-items:center}.dots button::before{content:"";width:6px;height:6px;border-radius:3px;background:#4a4a4a;transition:width .2s}.dots [aria-current]::before{width:18px;background:#fff}
-.pickh{font-size:18px;font-weight:600;margin:12px 0 -14px}.pads .plus{display:inline-flex;align-items:center;gap:3px;background:#4da3ff24;color:#8cc4ff;box-shadow:inset 0 0 0 1px #4da3ff80;font-weight:600}.plus .mi{width:16px;height:16px;flex:none;margin-left:-3px}
-@media(max-width:600px){:lang(ko) .pads{gap:8px 6px}:lang(ko) .pads button{font-size:13px;padding:0 8px}}.none{padding:14px 0 4px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-/* 목록 정렬과 필터 */
-.lh{display:flex;align-items:center;gap:4px;margin-bottom:2px}.lh .sec{flex:1;min-width:0;margin:0;white-space:nowrap}.lh button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 6px;font-size:13px;font-weight:500;color:#b8b8b8;white-space:nowrap}.lh button:last-child{margin-right:-6px}.lh .mi{width:18px;height:18px;flex:none}.lh .on,.lh .on b{color:var(--go)}.lh b{font-weight:600}
-.nomatch{padding:28px 0;text-align:center;font-size:14px;color:var(--mute)}.nomatch button{min-height:44px;margin-top:6px;padding:0 16px;font-size:14px;font-weight:600;color:var(--go)}
-#auth.sheet{place-items:end center;padding:24px 0 0}.sheet .box{width:100%;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;text-align:left;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.sheet .box{animation:none}}
-.opt{margin-top:14px}.opt button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0;border-bottom:1px solid #242424;font-size:15px;color:#b8b8b8;text-align:left}.opt button:last-child{border:0}.opt [aria-pressed=true]{color:#fff;font-weight:600}.opt .mi{width:20px;height:20px;color:var(--go)}
-.fg{margin-top:20px}.fg h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{min-width:0;min-height:44px;padding:0 4px;border-radius:8px;background:#202020;font-size:14px;font-weight:500;color:#b8b8b8}.seg [aria-pressed=true]{background:#3a3a3a;color:#fff;box-shadow:inset 0 -2px var(--go)}
-.fb{display:flex;gap:10px;margin-top:28px}.fb button{min-height:50px;font-size:14px;font-weight:600}.fb button:first-child{flex:none;padding:0 20px;border-radius:12px;background:#202020;color:#d0d0d0}.fb .go{flex:1;margin:0;width:auto}
-.seek input{min-height:50px;padding:0 48px 0 16px;border:1px solid #333;border-radius:12px;background:#1b1b1b}.seek input:focus{border-color:var(--go);box-shadow:none}.seek svg{right:15px;top:14px}.pickh{margin-bottom:-10px}
-/* PC 바깥 배경: 거의 블랙, 아주 옅은 그라데이션과 작은 별 몇 개 */
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:26px;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.hero p{margin-top:10px;font-size:14px;line-height:1.6;color:#b9c4d2}
+.hero+.pad{padding-top:6px}
+.car{min-width:0}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:16px}
+#car::-webkit-scrollbar{display:none}
+.bn{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;height:136px;padding:0 0 0 20px;border-radius:16px;overflow:hidden;text-align:left;background:radial-gradient(150px 120px at 84% 60%,#1f4f86,#0000),#141414}
+.bn>span{flex:1;min-width:0;display:grid;gap:3px}
+.bn small{font-size:12px;font-weight:600;color:var(--go)}
+.bn b{font-size:17px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.bn em{font-style:normal;font-size:13px;color:#b9c4d2}
+.bn i{font-style:normal;display:flex;align-items:center;gap:2px;margin-top:7px;font-size:13px;font-weight:500}
+.bn i .ch{width:16px;height:16px;color:inherit}
+.bn canvas{flex:none;width:104px;height:120px}
+.bn:focus-visible{outline-offset:-3px}
+.adb{background:#141414;border:1px dashed #3a3a3a}
+.adb small{color:var(--mute)}
+.adb b{color:#b8b8b8}
+.dots{display:flex;justify-content:center;margin-bottom:-14px}
+.dots button{width:28px;min-height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:6px;height:6px;border-radius:3px;background:#4a4a4a;transition:width .2s}
+.dots [aria-current]::before{width:18px;background:#fff}
+.pickh{font-size:18px;font-weight:600;margin:12px 0 -14px}
+.pads .plus{display:inline-flex;align-items:center;gap:3px;background:#4da3ff24;color:#8cc4ff;box-shadow:inset 0 0 0 1px #4da3ff80;font-weight:600}
+.plus .mi{width:16px;height:16px;flex:none;margin-left:-3px}
+@media(max-width:600px){:lang(ko) .pads{gap:8px 6px}:lang(ko) .pads button{font-size:13px;padding:0 8px}}
+.none{padding:14px 0 4px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.lh{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.lh .sec{flex:1;min-width:0;margin:0;white-space:nowrap}
+.lh button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 6px;font-size:13px;font-weight:500;color:#b8b8b8;white-space:nowrap}
+.lh button:last-child{margin-right:-6px}
+.lh .mi{width:18px;height:18px;flex:none}
+.lh .on,.lh .on b{color:var(--go)}
+.lh b{font-weight:600}
+.nomatch{padding:28px 0;text-align:center;font-size:14px;color:var(--mute)}
+.nomatch button{min-height:44px;margin-top:6px;padding:0 16px;font-size:14px;font-weight:600;color:var(--go)}
+#auth.sheet{place-items:end center;padding:24px 0 0}
+.sheet .box{width:100%;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;text-align:left;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet .box{animation:none}}
+.opt{margin-top:14px}
+.opt button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0;border-bottom:1px solid #242424;font-size:15px;color:#b8b8b8;text-align:left}
+.opt button:last-child{border:0}
+.opt [aria-pressed=true]{color:#fff;font-weight:600}
+.opt .mi{width:20px;height:20px;color:var(--go)}
+.fg{margin-top:20px}
+.fg h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-width:0;min-height:44px;padding:0 4px;border-radius:8px;background:#202020;font-size:14px;font-weight:500;color:#b8b8b8}
+.seg [aria-pressed=true]{background:#3a3a3a;color:#fff;box-shadow:inset 0 -2px var(--go)}
+.fb{display:flex;gap:10px;margin-top:28px}
+.fb button{min-height:50px;font-size:14px;font-weight:600}
+.fb button:first-child{flex:none;padding:0 20px;border-radius:12px;background:#202020;color:#d0d0d0}
+.fb .go{flex:1;margin:0;width:auto}
+.seek input{min-height:50px;padding:0 48px 0 16px;border:1px solid #333;border-radius:12px;background:#1b1b1b}
+.seek input:focus{border-color:var(--go);box-shadow:none}
+.seek svg{right:15px;top:14px}
+.pickh{margin-bottom:-10px}
 @media(min-width:601px){body:not(.full){background:radial-gradient(circle at 5% 18%,rgba(215,228,255,0.35) .6px,transparent 1.3px),radial-gradient(circle at 13% 71%,rgba(215,228,255,0.25) .6px,transparent 1.3px),radial-gradient(circle at 21% 9%,rgba(215,228,255,0.3) .6px,transparent 1.3px),radial-gradient(circle at 27% 88%,rgba(215,228,255,0.35) .6px,transparent 1.3px),radial-gradient(circle at 31% 42%,rgba(215,228,255,0.2) .6px,transparent 1.3px),radial-gradient(circle at 70% 14%,rgba(215,228,255,0.25) .6px,transparent 1.3px),radial-gradient(circle at 74% 79%,rgba(215,228,255,0.35) .6px,transparent 1.3px),radial-gradient(circle at 83% 7%,rgba(215,228,255,0.3) .6px,transparent 1.3px),radial-gradient(circle at 90% 55%,rgba(215,228,255,0.2) .6px,transparent 1.3px),radial-gradient(circle at 96% 86%,rgba(215,228,255,0.3) .6px,transparent 1.3px),linear-gradient(20deg,#0c1019,#050609 45%,#050609 60%,#0b0f17) #050609}body:not(.full) #phone{box-shadow:0 0 0 1px #ffffff1c}.ad{background:#0e1015;box-shadow:inset 0 0 0 1px #ffffff14;color:#9aa0aa}}
-.regs{overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}.regs.drag,.regs.drag button{cursor:grabbing}
-/* 위스키 상세: 접으면 요약, 펼치면 지도를 덮고 안에서 스크롤 */
-.sheet.info2{display:flex;flex-direction:column;gap:0;padding-top:0}.info2:not(.more),.info2 .hd,.info2 .grab{touch-action:none}
-.info2 .grab{align-self:center;flex:none;width:88px;min-height:24px;display:grid;place-items:center}.info2 .grab::before{content:"";width:36px;height:4px;border-radius:2px;background:#4a4a4a}
-.info2 .hd{flex:none}.info2 .hd p{font-size:13px;margin-top:2px}.info2 .bd{display:grid;gap:8px;padding:14px 0 16px;min-height:0}
-.info2 .lead{text-wrap:balance;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all}.info2 .ag{font-size:14px;color:#c8c8c8}.info2 .ag small{margin-left:8px;font-size:12px;color:var(--mute)}.info2 .ag b{color:var(--go);font-weight:600}
-.info2 .say{font-size:14px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}.info2 .by{font-size:13px;color:var(--mute);margin-top:2px}.info2 .by em{font-style:normal;color:var(--go)}
-.peek{display:grid;gap:10px;margin-top:6px;padding:12px 14px;border-radius:12px;background:#202020;text-align:left}.peek em{display:flex;align-items:center;justify-content:space-between;font-style:normal;font-size:13px;color:var(--go)}.peek em .mi{width:20px;height:20px}
+.regs{overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}
+.regs.drag,.regs.drag button{cursor:grabbing}
+.sheet.info2{display:flex;flex-direction:column;gap:0;padding-top:0}
+.info2:not(.more),.info2 .hd,.info2 .grab{touch-action:none}
+.info2 .grab{align-self:center;flex:none;width:88px;min-height:24px;display:grid;place-items:center}
+.info2 .grab::before{content:"";width:36px;height:4px;border-radius:2px}
+.info2 .hd{flex:none}
+.info2 .hd p{font-size:13px;margin-top:2px}
+.info2 .bd{display:grid;gap:8px;padding:14px 0 16px;min-height:0}
+.info2 .lead{text-wrap:balance;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all}
+.info2 .ag{font-size:14px;color:#c8c8c8}
+.info2 .ag small{margin-left:8px;font-size:12px;color:var(--mute)}
+.info2 .ag b{color:var(--go);font-weight:600}
+.info2 .say{font-size:14px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.info2 .by{font-size:13px;color:var(--mute);margin-top:2px}
+.info2 .by em{font-style:normal;color:var(--go)}
+.peek{display:grid;gap:10px;margin-top:6px;padding:12px 14px;border-radius:12px;text-align:left}
+.peek em{display:flex;align-items:center;justify-content:space-between;font-style:normal;font-size:13px;color:var(--go)}
+.peek em .mi{width:20px;height:20px}
 .info2>.go{flex:none;width:100%}
-.info2.more{max-height:calc(100% - 164px)}.info2.more .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;gap:8px}.info2.more .bd::-webkit-scrollbar{display:none}
-.info2 h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 10px}.info2 h3 small,.grp h2 small{font-size:12px;font-weight:400;color:var(--mute)}.grp h2 small{margin-left:8px}
-.bars,.axs,.revs{display:grid;gap:10px;list-style:none;margin:0;padding:0;font-size:14px}.bars li{display:grid;grid-template-columns:104px 1fr 40px;gap:10px;align-items:center}.bars u,.axs u{position:relative;height:4px;border-radius:2px;background:#333;text-decoration:none}.bars u::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:2px;background:var(--go)}.bars i{font-style:normal;text-align:right;color:var(--mute);font-size:13px}
-.axs li{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}.axs span:last-child{text-align:right}.axs u::before{content:"";position:absolute;left:var(--v);top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go)}
-.revs{gap:0}.revs li{padding:12px 0;border-top:1px solid #262626}.revs li:first-child{border-top:0;padding-top:0}.next{display:flex;flex-wrap:wrap;gap:8px}.next button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#202020;font-size:14px}.cnt2{font-size:13px;margin-top:12px}
+.info2.more{max-height:calc(100% - 164px)}
+.info2.more .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;gap:8px}
+.info2.more .bd::-webkit-scrollbar{display:none}
+.info2 h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 10px}
+.info2 h3 small,.grp h2 small{font-size:12px;font-weight:400;color:var(--mute)}
+.grp h2 small{margin-left:8px}
+.bars,.axs,.revs{display:grid;gap:10px;list-style:none;margin:0;padding:0;font-size:14px}
+.bars li{display:grid;grid-template-columns:104px 1fr 40px;gap:10px;align-items:center}
+.bars u,.axs u{position:relative;height:4px;border-radius:2px;text-decoration:none}
+.bars u::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:2px;background:var(--go)}
+.bars i{font-style:normal;text-align:right;color:var(--mute);font-size:13px}
+.axs li{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}
+.axs span:last-child{text-align:right}
+.axs u::before{content:"";position:absolute;left:var(--v);top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go)}
+.revs{gap:0}
+.revs li{padding:12px 0;border-top:1px solid #262626}
+.revs li:first-child{border-top:0;padding-top:0}
+.next{display:flex;flex-wrap:wrap;gap:8px}
+.next button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:14px}
+.cnt2{font-size:13px;margin-top:12px}
 @media(min-width:900px){.full .info2.more{max-height:calc(100% - 196px)}}
-.chips.st{margin-bottom:10px}#rv{display:block;width:100%;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#141414;color:var(--ink);font:400 16px/1.5 var(--f);outline:0}#rv:focus{border-color:var(--go)}#rvh{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}#rvh i{font-style:normal}#rvh.bad span{color:#ff8a7a}
-/* 발견: 카드 목록 */
-.dsc header{padding-top:14px}.dsc h1{font-size:26px;font-weight:600}.dsc header p{margin-top:6px;font-size:14px;color:var(--mute)}
-.cards{display:grid;gap:10px;list-style:none;margin:0;padding:0}.cd{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px;border-radius:14px;background:#1b1b1b;color:var(--ink);text-decoration:none}.cd:focus-visible{outline:2px solid var(--go);outline-offset:2px}@media(hover:hover){.cd:hover{background:#242424}}
-.cd .tx{flex:1;min-width:0;display:grid;gap:5px}.cd b{font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}:lang(ja) .cd b:not([lang]){word-break:normal;line-break:strict}.cd small{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cd .out{flex:none;width:18px;height:18px;color:var(--mute)}
-.th{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#2a2a2a}.th img{display:block;width:100%;height:100%;object-fit:cover}.th i{position:absolute;right:5px;bottom:5px;padding:1px 5px;border-radius:4px;background:#000c;color:#fff;font:500 11px/1.5 var(--f)}
-.cd.big{display:block;padding:0;overflow:hidden}.big .th{display:block;width:100%;border-radius:0}.big .tx{padding:14px 16px 16px}.big b{font-size:16px}
-.soon{display:grid;justify-items:center;gap:8px;padding:56px 20px;border-radius:14px;background:#141414;text-align:center;font-size:14px}.soon .mi{width:32px;height:32px;color:var(--go);margin-bottom:4px}.soon b{font-size:16px;font-weight:600}.soon p{color:var(--mute);word-break:keep-all}
+.chips.st{margin-bottom:10px}
+#rv{display:block;width:100%;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#141414;color:var(--ink);font:400 16px/1.5 var(--f);outline:0}
+#rv:focus{border-color:var(--go)}
+#rvh{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--mute)}
+#rvh i{font-style:normal}
+#rvh.bad span{color:#ff8a7a}
+.dsc header{padding-top:14px}
+.dsc h1{font-size:26px;font-weight:600}
+.dsc header p{margin-top:6px;font-size:14px;color:var(--mute)}
+.cards{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.cd{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px;border-radius:14px;background:#1b1b1b;color:var(--ink);text-decoration:none}
+.cd:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+@media(hover:hover){.cd:hover{background:#242424}}
+.cd .tx{flex:1;min-width:0;display:grid;gap:5px}
+.cd b{font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:lang(ja) .cd b:not([lang]){word-break:normal;line-break:strict}
+.cd small{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd .out{flex:none;width:18px;height:18px;color:var(--mute)}
+.th{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#2a2a2a}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th i{position:absolute;right:5px;bottom:5px;padding:1px 5px;border-radius:4px;background:#000c;color:#fff;font:500 11px/1.5 var(--f)}
+.cd.big{display:block;padding:0;overflow:hidden}
+.big .th{display:block;width:100%;border-radius:0}
+.big .tx{padding:14px 16px 16px}
+.big b{font-size:16px}
+.soon{display:grid;justify-items:center;gap:8px;padding:56px 20px;border-radius:14px;background:#141414;text-align:center;font-size:14px}
+.soon .mi{width:32px;height:32px;color:var(--go);margin-bottom:4px}
+.soon b{font-size:16px;font-weight:600}
+.soon p{color:var(--mute);word-break:keep-all}
+.sheet:not(#auth),.full .sheet:not(#auth),.tip,.chat,.top10,.box,.lm,#hits{--line:#3a3a3a;background:#202020}
+.tb li>i,.peek,.next button,.sheet .tags span,.box .seg button,.box .fb button:first-child,.top10 li button:hover,.sheet .go:disabled,.box .go:disabled{background:#303030}
+.box .seg [aria-pressed=true]{background:#4a4a4a}
+.bars u,.axs u{background:#3a3a3a}
+.info2 .grab::before{background:#6e6e6e}
+.chat form{border-top-color:#3a3a3a}
+.tick{background:#202020f2}
 </style>
 </head>
-<body class="full"><!-- 첫 화면은 늘 3D 지도라서, 스크립트가 돌기 전에도 광고 자리가 보이지 않게 한다 -->
+<body class="full">
 <aside class="ad l">광고 배너 자리<br>(실제로는 광고가 있을 때만)</aside>
 <main id="phone"><div id="view"></div><nav id="gnb" aria-label="주 메뉴"></nav><div id="auth"></div></main>
 <aside class="ad r">광고 배너 자리<br>(실제로는 광고가 있을 때만)</aside>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
-// 언어: 한국어 문장을 열쇠로 쓰고 [영어, 일본어]를 찾는다. 없으면 한국어가 그대로 나온다
 const LANGS={en:['ENG','English'],ja:['JPN','日本語'],ko:['KOR','한국어']};
 let LG='ko';try{const v=localStorage.getItem('wp-lang');if(LANGS[v])LG=v}catch{}
 const I18={
-'주 메뉴':['Main menu','メインメニュー'],'언어':['Language','言語'],
-
-'전체':['All','すべて'],'스페이사이드':['Speyside','スペイサイド'],'하이랜드':['Highland','ハイランド'],'아일라':['Islay','アイラ'],'그 외 스카치':['Other Scotch','その他スコッチ'],'버번':['Bourbon','バーボン'],'일본':['Japan','日本'],'한국·기타':['Korea & more','韓国・その他'],
-'평면':['2D','2D'],'많이 기록될수록 병이 커져요':['More notes, bigger bottle','記録が増えるほどボトルが大きくなります'],'예시 데이터':['Sample data','サンプルデータ'],'움직이기':['Play','動かす'],'멈추기':['Pause','止める'],
-'다음 위스키':['Next whisky','次のウイスキー'],'위스키 찾기':['Find a whisky','ウイスキーを探す'],'로그인':['Log in','ログイン'],'궁금한 위스키를 검색해보세요':['Search for a whisky','気になるウイスキーを検索'],
+'주 메뉴':['Main menu','メインメニュー'],
+'언어':['Language','言語'],
+'전체':['All','すべて'],
+'스페이사이드':['Speyside','スペイサイド'],
+'하이랜드':['Highland','ハイランド'],
+'아일라':['Islay','アイラ'],
+'그 외 스카치':['Other Scotch','その他スコッチ'],
+'버번':['Bourbon','バーボン'],
+'일본':['Japan','日本'],
+'한국·기타':['Korea & more','韓国・その他'],
+'평면':['2D','2D'],
+'많이 기록될수록 병이 커져요':['More notes, bigger bottle','記録が増えるほどボトルが大きくなります'],
+'예시 데이터':['Sample data','サンプルデータ'],
+'움직이기':['Play','動かす'],
+'멈추기':['Pause','止める'],
+'위스키 찾기':['Find a whisky','ウイスキーを探す'],
+'로그인':['Log in','ログイン'],
+'궁금한 위스키를 검색해보세요':['Search for a whisky','気になるウイスキーを検索'],
 '위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':['Flavour map of {n} whiskies. Use the arrow keys to rotate, or pick a whisky from search.','ウイスキー{n}種の味の地図。矢印キーで回転、検索からウイスキーを選べます。'],
-'광고':['AD','広告'],'광고 (예시)':['Ad (sample)','広告（サンプル）'],'닫기':['Close','閉じる'],'광고는 위스키의 위치와 크기에 영향을 주지 않아요.':['Ads never affect a whisky’s position or size.','広告はウイスキーの位置や大きさに影響しません。'],
-
-
-'모두의 평균 위치':['Average of all notes','みんなの平均位置'],'모두의 평균 위치 (초기)':['Average of all notes (early)','みんなの平均位置（初期）'],'의견이 갈려요':['Opinions differ','意見が分かれています'],'{n}명 더 모이면 지도에 올라가요':['{n} more to reach the map','あと{n}人で地図に載ります'],
-'명이 등록':['notes','人が登録'],'병 크기':['Bottle size','ボトルサイズ'],'미니어처':['Miniature','ミニチュア'],'하프':['Half','ハーフ'],'레귤러':['Regular','レギュラー'],'매그넘':['Magnum','マグナム'],'갤런':['Gallon','ガロン'],'{t}까지 {n}명':['{n} more to {t}','{t}まであと{n}人'],'가장 큰 병이에요':['Largest size','いちばん大きなボトルです'],'{n}명':['{n}','{n}人'],'이 위스키가 좋았다면':['If you liked this','このウイスキーが好きなら'],'내 노트 고치기':['Edit my note','自分のノートを直す'],'나도 등록하기':['Add my note','私も登録する'],
-'어떤 위스키를 마셨나요?':['Which whisky did you have?','どのウイスキーを飲みましたか？'],'위스키 이름':['Whisky name','ウイスキー名'],'명':['',''],'노트를 더하면 위치가 정확해져요':['Add your note to sharpen its spot','ノートが増えるほど位置が正確に'],'첫 노트의 위치':['From the first note','最初のノートの位置'],'단맛':['Sweet','甘い'],'새콤한 맛':['Tart','甘酸っぱい'],'고소한 맛':['Nutty','香ばしい'],'짠맛':['Salty','塩味'],'쌉쌀한 맛':['Bitter','ほろ苦い'],'매콤한 맛':['Spicy','スパイシー'],'아주 가벼움':['Very light','とても 軽い'],'가벼움':['Light','軽い'],'중간':['Medium','ふつう'],'묵직함':['Full','重い'],'아주 묵직함':['Very full','とても 重い'],'느껴진 맛':['Tastes you noticed','感じた味'],'입안에서 얼마나 묵직했나요?':['How heavy did it feel in your mouth?','口の中でどれくらい重く感じましたか？'],'물처럼':['Like water','水のよう'],'크림처럼':['Like cream','クリームのよう'],'향과 무게감을 골라야 등록할 수 있어요.':['Pick an aroma and the body before you add it.','香りと重さを選ぶと登録できます。'],'향이 섬세–스모키 위치를 정해요.':['Aroma sets the Delicate–Smoky position.','香りで繊細〜スモーキーの位置が決まります。'],'맛은 달콤–스파이시, 무게감은 라이트–리치 위치를 정해요.':['Taste sets Sweet–Spicy, and body sets Light–Rich.','味で甘い〜スパイシー、重さでライト〜リッチの位置が決まります。'],'피니시':['Finish','フィニッシュ'],'피니시는 어땠나요?':['How was the finish?','フィニッシュはどうでしたか？'],'피니시에 따라 위치가 조금 움직여요.':['The finish shifts the position slightly.','フィニッシュで位置が少し動きます。'],'위스키맵에 등록하기':['Add to the map','マップに登録'],'내 노트 그대로 지도에 올라갔어요.':['It’s on the map, right where your notes put it.','ノートの通りに地図に載りました。'],'위치는 향, 맛, 무게감, 피니시로 정해져요. 옮기려면 노트를 고쳐주세요.':['Aroma, taste, body and finish set the position. To move it, edit your notes.','位置は香り・味・重さ・フィニッシュで決まります。動かすにはノートを直してください。'],'노트 고치기':['Edit notes','ノートを直す'],'노트를 쓰면 바로 지도에 올라가요.':['It goes on the map as soon as you add your notes.','ノートを書くとすぐ地図に載ります。'],'새 위스키 등록하기':['Add a new whisky','新しいウイスキーを登録'],'목록에 없다면 처음으로 등록해보세요':['Not on the list? Be the first to add it','リストになければ最初の登録者になれます'],'산지 확인 중':['Region to be confirmed','産地を確認中'],'혹시 이 위스키인가요?':['Is it one of these?','もしかしてこちらですか？'],'목록으로':['Back to list','リストへ'],'예: 스프링뱅크10':['e.g. Springbank 10','例：スプリングバンク10年'],'숙성 연수가 있으면 이름 뒤에 함께 적어주세요.':['If it has an age, add it after the name.','熟成年数があれば名前の後に入れてください。'],'산지':['Region','産地'],'잘 모르겠어요':['Not sure','わからない'],'맛 노트 쓰기':['Write tasting notes','テイスティングノートを書く'],'이 위스키를 처음으로 등록했어요!':['You’re the first to add this whisky!','このウイスキーの最初の登録者です！'],'위스키 이름 찾기':['Search by name','名前で探す'],'내가 등록함':['Added by me','登録済み'],'“{q}” 새로 등록하기':['Add “{q}” as new','「{q}」を新しく登録'],'아직 없는 위스키예요. 등록에서 추가할 수 있어요.':['Not here yet. You can add it from the Add tab.','まだありません。「登録」から追加できます。'],
-'향':['Aroma','香り'],'맛':['Taste','味'],'어떤 향이 났나요?':['What did you smell?','どんな香りがしましたか？'],'어떤 맛이 느껴졌나요?':['What did you taste?','どんな味を感じましたか？'],'마신 뒤에 남은 느낌':['What stayed after the sip','飲んだあとに残った感じ'],
-'훈연':['Smoky','スモーク'],'산뜻':['Fresh','さわやか'],'달콤':['Sweet','甘い'],'진함':['Rich','濃厚'],
-'스모키':['Smoky','スモーキー'],'모닥불':['campfire','たき火'],'피트':['Peat','ピート'],'소독약':['medicinal','消毒液'],'바다·소금':['Sea salt','海・塩'],'꽃':['Floral','花'],'과일':['Fruit','果物'],'사과·배':['apple, pear','りんご・梨'],'시트러스':['Citrus','シトラス'],'풀·허브':['Grass, herbs','草・ハーブ'],'벌꿀':['Honey','はちみつ'],'바닐라':['Vanilla','バニラ'],'카라멜':['Caramel','キャラメル'],'셰리':['Sherry','シェリー'],'건과일':['Dried fruit','ドライフルーツ'],'초콜릿·커피':['Chocolate, coffee','チョコ・コーヒー'],'견과류':['Nuts','ナッツ'],'계피':['Cinnamon','シナモン'],'스파이스':['Spice','スパイス'],'오크':['Oak','オーク'],
-'긴 여운':['Long','長い'],'짧은 여운':['Short','短い'],'부드러운':['Smooth','なめらか'],'복합적인':['Complex','複雑'],'깔끔한':['Clean','すっきり'],'따뜻한':['Warm','温かい'],'드라이한':['Dry','ドライ'],
-'선택 안 함':['not selected','選択なし'],'느껴짐':['noticeable','感じる'],'강하게':['strong','強く'],'한 번 누르면 느껴짐, 두 번 누르면 강하게.':['Tap once for noticeable, twice for strong.','1回押すと「感じる」、2回押すと「強く」。'],'다음':['Next','次へ'],
-
-'많은 분과 비슷하게 느끼셨어요.':['Close to where most people put it.','多くの人と近い場所です。'],'평균보다 더 스모키하게 느끼셨어요.':['You found it smokier than average.','平均よりスモーキーに感じました。'],'평균보다 더 섬세하게 느끼셨어요.':['You found it more delicate than average.','平均より繊細に感じました。'],'평균보다 더 묵직하게 느끼셨어요.':['You found it richer than average.','平均よりリッチに感じました。'],'평균보다 더 가볍게 느끼셨어요.':['You found it lighter than average.','平均よりライトに感じました。'],
-'{n}번째로 등록했어요.':['You’re No. {n} to add this.','{n}番目の登録です。'],'노트를 고쳤어요.':['Your note is updated.','ノートを直しました。'],'내 점과 모두의 평균':['My point and the average','自分の点とみんなの平均'],'또 마실래요?':['Drink it again?','また飲みたい？'],'네':['Yes','はい'],'아니요':['No','いいえ'],'위스키맵에서 보기':['See it on the map','マップで見る'],'다른 위스키 등록하기':['Add another whisky','別のウイスキーを登録'],
-'위스키 {n}종':['{n} whiskies','ウイスキー{n}種'],'종 등록':['added','種を登録'],'지도의 위스키 {n}종':['{n} on the map','マップに{n}種'],'지도':['Map','マップ'],'기록':['Log','記録'],'별명 바꾸기':['Edit name','名前を変更'],'내 위스키맵':['My whisky map','私のウイスキーマップ'],'내가 찍은 점':['My points','自分の点'],'내가 등록한 위스키':['Whiskies I added','登録したウイスキー'],'고치기':['Edit','直す'],
-'라이트':['Light','ライト'],'리치':['Rich','リッチ'],'섬세':['Delicate','繊細'],'스파이시':['Spicy','スパイシー'],'스모키 · 훈연향':['Smoky','スモーキー'],'섬세 · 꽃, 과일향':['Delicate · floral, fruity','繊細 · 花、果物の香り'],'나':['Me','自分'],'모두의 평균':['Average','みんなの平均'],
-'광고 배너 자리':['Ad banner space','広告バナー枠'],'(실제로는 광고가 있을 때만)':['(shown only when there is an ad)','（広告があるときだけ表示）'],'위스키 플래닛 시안':['Whisky Planet mockup','WHISKY PLANET 試作'],'위스키 플래닛':['WHISKY PLANET','WHISKY PLANET'],'이용방법':['How it works','使い方'],'당신만의 위스키 세계를 발견하세요.':['Discover Your Whisky Universe.','Discover Your Whisky Universe.'],'세상의 모든 위스키와 당신의 취향을 연결하다.':['Connecting every whisky in the world with your taste.','世界中のウイスキーと、あなたの好みをつなぐ。']};
-Object.assign(I18,{'버번·미국':['American','バーボン・米国'],'많이 느낀 향과 맛':['Common notes','よく感じられる香りと味'],'채팅':['Chat','チャット'],'예시':['Sample','サンプル'],'온더락{n}':['On the Rocks {n}','オンザロック{n}'],'{n} 이름으로 이야기하기':['Chat as {n}','{n}として話す'],'보내기':['Send','送信'],'채팅 접기':['Hide chat','チャットを閉じる']});
-Object.assign(I18,{'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.':['Taste map of {n} whiskies. Use the arrow keys to move and the plus and minus keys to zoom.','ウイスキー{n}種の味マップ。矢印キーで移動、プラスとマイナスのキーで拡大・縮小できます。'],'지도 처음 각도로':['Reset map view','マップの向きを戻す'],});
-Object.assign(I18,{'향이 진할수록 더 눌러주세요':['Stronger aroma? Tap again','香りが強いほど多く押してください'],'맛이 진할수록 더 눌러주세요':['Stronger taste? Tap again','味が強いほど多く押してください'],
-'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':['Tap any aroma above that you noticed. Take peat, for example.','上から感じた香りを押してください。ピートを例にすると、こうなります。'],'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.':['Tap any taste above that you noticed. Take sweetness, for example.','上から感じた味を押してください。甘さを例にすると、こうなります。'],
-'1번 누르기':['Tap once','1回押す'],'2번 누르기':['Tap twice','2回押す'],'3번 누르기':['Tap three times','3回押す'],
-'피트 향이 은은하게 났어요.':['I noticed a little peat.','ピートの香りがほんのりした。'],'피트 향이 아주 진하게 났어요.':['The peat was very strong.','ピートの香りがとても強かった。'],'피트 향은 안 났어요. 선택이 지워져요.':['No peat. This clears your choice.','ピートは感じなかった。選択が消えます。'],
-'단맛이 은은하게 느껴졌어요.':['It was a little sweet.','ほんのり甘く感じた。'],'단맛이 아주 진하게 느껴졌어요.':['It was very sweet.','とても甘く感じた。'],'단맛은 안 느껴졌어요. 선택이 지워져요.':['Not sweet. This clears your choice.','甘さは感じなかった。選択が消えます。'],
-
-});
-Object.assign(I18,{'새로운 기록이 추가되었습니다.':['A new note was added.','新しい記録が追加されました。'],'첫 기록이 추가되었습니다.':['The first note was added.','最初の記録が追加されました。'],'지금 인기 있는 위스키':['Popular right now','いま人気のウイスキー'],'최근 7일 기록 순 · 예시':['Notes in the last 7 days · sample','直近7日の記録順・サンプル'],'순위 접기':['Close ranking','ランキングを閉じる'],'{n}계단 상승':['Up {n}','{n}ランク上昇'],'{n}계단 하락':['Down {n}','{n}ランク下降'],'순위 그대로':['No change','変動なし']});
-Object.assign(I18,{'함께 만드는 위스키 세계관':['Our shared whisky universe','みんなでつくるウイスキーの世界'],'위스키를 마시고 느낀 맛과 경험을 남겨주세요. 여러 사람의 위스키 기록이 모여 하나의 지도가 돼요.':['Share the taste and experience of a whisky you’ve had. Everyone’s notes form one map.','飲んで感じた味と体験を残してください。みんなの記録がひとつの地図になります。'],'이렇게 기록해요':['How to add a note','記録のしかた'],'마신 위스키 고르기':['Pick a whisky you’ve had','飲んだウイスキーを選ぶ'],'느낀 그대로 고르기':['Choose what you tasted','感じたまま選ぶ'],'향, 맛, 무게감, 피니시(여운)를 눌러주세요.':['Tap the aroma, taste, body and finish.','香り、味、重さ、余韻を選びます。'],'지도에서 확인하기':['See it on the map','マップで確かめる'],'내 맛과 모두의 평균을 비교해보세요.':['Compare with everyone’s average.','みんなの平均と比べられます。'],'지도는 이렇게 봐요':['How to read the map','マップの見かた'],'연기 향':['like a campfire','煙の香り'],'꽃, 과일 향':['flowers, fruit','花や果物の香り'],'가벼운 맛':['easy to sip','軽い味わい'],'묵직한 맛':['full-bodied','重い味わい'],'병이 클수록 기록이 많은 위스키예요.':['A bigger bottle means more notes.','大きいボトルほど記録が多いです。'],'가까이 있는 병끼리는 맛이 비슷해요.':['Bottles close together taste alike.','近くにあるボトルは味が似ています。'],'내 위스키 경험 기록하기':['Add a tasting note','テイスティングノートを記録する']});
-Object.assign(I18,{'위스키 기록이 모였어요':['whisky notes so far','件のウイスキー記録が集まりました'],'로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.':['Log in to put your note on the map and keep it safe.','ログインすると、記録をマップに載せて保存できます。'],'입력한 내용은 그대로 남아 있어요.':['What you entered is still here.','入力した内容はそのまま残っています。'],'Google로 계속하기':['Continue with Google','Googleで続ける'],'카카오로 계속하기':['Continue with Kakao','カカオで続ける'],'로그인 계정':['Account','ログイン中のアカウント'],'카카오':['Kakao','カカオ'],'로그아웃':['Log out','ログアウト'],'기록은 이 계정에 보관돼요.':['Your notes are kept in this account.','記録はこのアカウントに保存されます。']});
-Object.assign(I18,{'새 별명':['New name','新しい名前'],'채팅에 이 이름으로 나와요.':['This is the name people see in chat.','チャットにこの名前で表示されます。'],'2~12자, 글자와 숫자만 쓸 수 있어요.':['2–12 letters or numbers, no spaces.','2〜12文字、文字と数字だけ使えます。'],'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':['“On the Rocks” is reserved for guests.','「オンザロック」はゲスト用の名前なので使えません。'],'이미 다른 사람이 쓰는 별명이에요.':['Someone already uses this name.','すでに使われている名前です。'],'저장하기':['Save','保存する']});
-Object.assign(I18,{'설정':['Settings','設定'],'별명':['Name','名前']});
-Object.assign(I18,{'같은 위스키,<br>당신은 어떻게 느꼈나요?':['Same whisky.<br>What did you taste?','同じウイスキー、<br>あなたはどう感じた？'],'내 기록 하나가 모두의 위스키 지도를 움직여요.':['Your note moves the map we all share.','あなたの記録が、みんなの地図を動かします。'],'지금 인기 1위':['No. 1 right now','いま人気1位'],'마셔보셨나요?':['Have you tried it?','飲んだことはありますか？'],'당신은 어느 쪽인가요?':['Which side are you on?','あなたはどちら派？'],'내 맛 기록하기':['Add my note','味を記録する'],'광고':['Ad','広告'],'광고 배너 자리':['Ad banner space','広告バナー枠'],'광고가 있을 때만 나와요':['Shown only when there is an ad','広告があるときだけ表示'],'추천 배너':['Highlights','おすすめ'],'{n}번째 배너':['Banner {n}','{n}番目のバナー']});
-Object.assign(I18,{'마신 위스키를 골라주세요':['Pick the whisky you had','飲んだウイスキーを選んでください'],'직접 추가':['Add it','追加する'],'“{q}” 직접 추가하기':['Add “{q}”','「{q}」を追加する'],'찾는 위스키가 위에 없을 때 눌러주세요.':['Tap if your whisky isn’t above.','上に見つからないときに押してください。'],'“{q}” 검색 결과가 없어요.':['We couldn’t find “{q}”.','「{q}」が見つかりませんでした。'],'직접 추가하면 바로 맛을 기록할 수 있어요.':['Add it and start your note right away.','追加すると、すぐに味を記録できます。'],'목록에 없는 위스키 추가':['Add a whisky','ウイスキーを追加'],'목록에 없으면 직접 추가할 수 있어요.':['Not listed? You can add it.','なければ自分で追加できます。']});
-Object.assign(I18,{'정렬':["Sort by","並び替え"],'기록 많은 순':["Most notes","記録が多い順"],'지금 인기순':["Trending now","いま人気順"],'이름순':["Name","名前順"],'필터':["Filter","絞り込み"],'초기화':["Reset","リセット"],'위스키 {n}종 보기':["Show {n} whiskies","{n}種を見る"],'조건에 맞는 위스키가 없어요.':["No whiskies match.","条件に合うウイスキーがありません。"],'조건 지우기':["Clear filters","条件をクリア"],'내 기록':["My notes","自分の記録"],'기록한 것':["Noted","記録済み"],'아직 안 한 것':["Not yet","まだ"],'무게감':["Body","ボディ"]});
-Object.assign(I18,{'발견':['Discover','発見'],'위스키를 더 재미있게 만드는 이야기':['Stories that make whisky more fun','ウイスキーがもっと楽しくなる話'],'뉴스':['News','ニュース'],'유튜브':['YouTube','YouTube'],'위스키 뉴스':['Whisky news','ウイスキーニュース'],'위스키 유튜버':['Whisky YouTubers','ウイスキーYouTuber'],'더 보기':['More','もっと見る'],
-'첫 글을 준비하고 있어요':['Our first story is on its way','最初の記事を準備しています'],'위스키 플래닛이 직접 쓴 이야기를 이곳에 올릴게요.':['Stories written by Whisky Planet will appear here.','WHISKY PLANETが書いた記事をここに載せます。'],
-'난초에서 영감받은 대만 위스키, 카발란 란 국내 출시':['Kavalan’s orchid-inspired single malt arrives in Korea','蘭から着想した台湾のカバラン、韓国で発売'],'효모가 바뀌면 위스키 맛도 달라질까? 여섯 가지 효모 연구':['Would different yeast change whisky? A study of six','酵母が変わればウイスキーの味も変わる？6種の酵母の研究'],'나올 때마다 다 팔린 부나하벤12 캐스크 스트렝스, 2026년판 출시':['Bunnahabhain 12 Cask Strength 2026 lands in Korea','ブナハーブン12 カスクストレングス2026年版、韓国で発売'],'이름이 너무 스코틀랜드 같아서, 상표 등록을 거절당한 캐나다 위스키':['A Canadian whisky loses a trademark for sounding Scottish','名前がスコットランド風すぎて商標を断られたカナダのウイスキー'],'일본의 작은 증류소 나가하마, 싱글몰트로 한국에 온다':['Japan’s tiny Nagahama distillery comes to Korea','日本の小さな蒸溜所、長濱のシングルモルトが韓国へ'],'연말 모임 술도 취향 따라, 샴페인부터 일본 싱글몰트까지':['Year-end drinks get personal, from Champagne to Japanese malt','年末のお酒も好みで。シャンパンから日本のシングルモルトまで'],
-'싱글몰트':['Single malt','シングルモルト'],'블렌디드':['Blended','ブレンデッド'],'버번':['Bourbon','バーボン'],'테네시 위스키':['Tennessee whiskey','テネシーウイスキー'],'블렌디드 몰트':['Blended malt','ブレンデッドモルト'],
-'가벼운 편이에요.':['On the light side.','軽めの味わいです。'],'무게감은 중간이에요.':['Medium in weight.','中くらいの重さです。'],'묵직한 편이에요.':['On the rich side.','重めの味わいです。'],
-'10명 중 {n}명이 또 마시고 싶대요':['{n} in 10 would drink it again','10人中{n}人がまた飲みたいそうです'],'지금까지 {n}명이 기록했어요':['{n} notes so far','これまで{n}人が記録しました'],'{n}명이 기록했어요':['{n} notes','{n}人が記録しました'],
-'가볍게 느낌':['found it light','軽く感じた'],'묵직하게 느낌':['found it rich','重く感じた'],'섬세하게 느낌':['found it delicate','繊細に感じた'],'스모키하게 느낌':['found it smoky','スモーキーに感じた'],'달콤하게 느낌':['found it sweet','甘く感じた'],'스파이시하게 느낌':['found it spicy','スパイシーに感じた'],
-'내 한줄평':['My line','自分のひとこと'],'마셔본 사람들의 한줄평':['One-line reviews','飲んだ人のひとこと'],'첫 한줄평을 남겨주세요.':['Be the first to leave a line.','最初のひとことを残してください。'],'아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.':['No lines yet. Be the first to leave one.','まだひとことがありません。最初のひとことを残してください。'],
-'한줄평 {n}개와 자세히 보기':['Reviews ({n}) and details','ひとこと{n}件と詳しい情報'],'자세히 보기':['See details','詳しく見る'],'간단히 보기':['Show less','簡単に見る'],'나도 기록하기':['Add my note','私も記録する'],
-'선택':['Optional','任意'],'또 마실래요':['Yes, again','また飲みたい'],'한 번이면 충분해요':['Once is enough','一度で十分'],'한 줄로 남긴다면?':['Sum it up in one line','ひとことで言うと？'],
-'언제 마셨나요?':['When?','いつ飲んだ？'],'어떻게 마셨나요?':['How?','どう飲んだ？'],'무엇이 떠올랐나요?':['What came to mind?','何を思い出した？'],
-'예: 비 오는 날 천천히 마시기 좋았어요':['e.g. Lovely to sip slowly on a rainy day','例：雨の日にゆっくり飲むのによかった'],'예: 하이볼로 마시니 훨씬 부드러워요':['e.g. Much softer as a highball','例：ハイボールにするとずっとまろやか'],'예: 캠프파이어 옆에서 사과 먹는 느낌':['e.g. Like eating an apple by a campfire','例：焚き火のそばでりんごを食べる感じ'],
-'위스키 상세에 별명과 함께 보여요.':['Shown with your name on the whisky page.','ウイスキー詳細に名前と一緒に表示されます。'],'전화번호와 링크는 쓸 수 없어요.':['Phone numbers and links are not allowed.','電話番号とリンクは使えません。']});
+'광고':['Ad','広告'],
+'광고 (예시)':['Ad (sample)','広告（サンプル）'],
+'닫기':['Close','閉じる'],
+'광고는 위스키의 위치와 크기에 영향을 주지 않아요.':['Ads never affect a whisky’s position or size.','広告はウイスキーの位置や大きさに影響しません。'],
+'의견이 갈려요':['Opinions differ','意見が分かれています'],
+'미니어처':['Miniature','ミニチュア'],
+'하프':['Half','ハーフ'],
+'레귤러':['Regular','レギュラー'],
+'매그넘':['Magnum','マグナム'],
+'갤런':['Gallon','ガロン'],
+'{n}명':['{n}','{n}人'],
+'이 위스키가 좋았다면':['If you liked this','このウイスキーが好きなら'],
+'내 노트 고치기':['Edit my note','自分のノートを直す'],
+'위스키 이름':['Whisky name','ウイスキー名'],
+'명':['',''],
+'단맛':['Sweet','甘い'],
+'새콤한 맛':['Tart','甘酸っぱい'],
+'고소한 맛':['Nutty','香ばしい'],
+'짠맛':['Salty','塩味'],
+'쌉쌀한 맛':['Bitter','ほろ苦い'],
+'매콤한 맛':['Spicy','スパイシー'],
+'아주 가벼움':['Very light','とても 軽い'],
+'가벼움':['Light','軽い'],
+'중간':['Medium','ふつう'],
+'묵직함':['Full','重い'],
+'아주 묵직함':['Very full','とても 重い'],
+'느껴진 맛':['Tastes you noticed','感じた味'],
+'입안에서 얼마나 묵직했나요?':['How heavy did it feel in your mouth?','口の中でどれくらい重く感じましたか？'],
+'물처럼':['Like water','水のよう'],
+'크림처럼':['Like cream','クリームのよう'],
+'향과 무게감을 골라야 등록할 수 있어요.':['Pick an aroma and the body before you add it.','香りと重さを選ぶと登録できます。'],
+'피니시':['Finish','フィニッシュ'],
+'피니시는 어땠나요?':['How was the finish?','フィニッシュはどうでしたか？'],
+'위스키맵에 등록하기':['Add to the map','マップに登録'],
+'내 노트 그대로 지도에 올라갔어요.':['It’s on the map, right where your notes put it.','ノートの通りに地図に載りました。'],
+'위치는 향, 맛, 무게감, 피니시로 정해져요. 옮기려면 노트를 고쳐주세요.':['Aroma, taste, body and finish set the position. To move it, edit your notes.','位置は香り・味・重さ・フィニッシュで決まります。動かすにはノートを直してください。'],
+'노트 고치기':['Edit notes','ノートを直す'],
+'노트를 쓰면 바로 지도에 올라가요.':['It goes on the map as soon as you add your notes.','ノートを書くとすぐ地図に載ります。'],
+'산지 확인 중':['Region to be confirmed','産地を確認中'],
+'혹시 이 위스키인가요?':['Is it one of these?','もしかしてこちらですか？'],
+'목록으로':['Back to list','リストへ'],
+'예: 스프링뱅크10':['e.g. Springbank 10','例：スプリングバンク10年'],
+'숙성 연수가 있으면 이름 뒤에 함께 적어주세요.':['If it has an age, add it after the name.','熟成年数があれば名前の後に入れてください。'],
+'산지':['Region','産地'],
+'잘 모르겠어요':['Not sure','わからない'],
+'맛 노트 쓰기':['Write tasting notes','テイスティングノートを書く'],
+'이 위스키를 처음으로 등록했어요!':['You’re the first to add this whisky!','このウイスキーの最初の登録者です！'],
+'위스키 이름 찾기':['Search by name','名前で探す'],
+'내가 등록함':['Added by me','登録済み'],
+'아직 없는 위스키예요. 등록에서 추가할 수 있어요.':['Not here yet. You can add it from the Add tab.','まだありません。「登録」から追加できます。'],
+'향':['Aroma','香り'],
+'맛':['Taste','味'],
+'어떤 향이 났나요?':['What did you smell?','どんな香りがしましたか？'],
+'어떤 맛이 느껴졌나요?':['What did you taste?','どんな味を感じましたか？'],
+'마신 뒤에 남은 느낌':['What stayed after the sip','飲んだあとに残った感じ'],
+'훈연':['Smoky','スモーク'],
+'산뜻':['Fresh','さわやか'],
+'달콤':['Sweet','甘い'],
+'진함':['Rich','濃厚'],
+'스모키':['Smoky','スモーキー'],
+'모닥불':['campfire','たき火'],
+'피트':['Peat','ピート'],
+'소독약':['medicinal','消毒液'],
+'바다·소금':['Sea salt','海・塩'],
+'꽃':['Floral','花'],
+'과일':['Fruit','果物'],
+'사과·배':['apple, pear','りんご・梨'],
+'시트러스':['Citrus','シトラス'],
+'풀·허브':['Grass, herbs','草・ハーブ'],
+'벌꿀':['Honey','はちみつ'],
+'바닐라':['Vanilla','バニラ'],
+'카라멜':['Caramel','キャラメル'],
+'셰리':['Sherry','シェリー'],
+'건과일':['Dried fruit','ドライフルーツ'],
+'초콜릿·커피':['Chocolate, coffee','チョコ・コーヒー'],
+'견과류':['Nuts','ナッツ'],
+'계피':['Cinnamon','シナモン'],
+'스파이스':['Spice','スパイス'],
+'오크':['Oak','オーク'],
+'긴 여운':['Long','長い'],
+'짧은 여운':['Short','短い'],
+'부드러운':['Smooth','なめらか'],
+'복합적인':['Complex','複雑'],
+'깔끔한':['Clean','すっきり'],
+'따뜻한':['Warm','温かい'],
+'드라이한':['Dry','ドライ'],
+'선택 안 함':['not selected','選択なし'],
+'느껴짐':['noticeable','感じる'],
+'강하게':['strong','強く'],
+'다음':['Next','次へ'],
+'많은 분과 비슷하게 느끼셨어요.':['Close to where most people put it.','多くの人と近い場所です。'],
+'평균보다 더 스모키하게 느끼셨어요.':['You found it smokier than average.','平均よりスモーキーに感じました。'],
+'평균보다 더 섬세하게 느끼셨어요.':['You found it more delicate than average.','平均より繊細に感じました。'],
+'평균보다 더 묵직하게 느끼셨어요.':['You found it richer than average.','平均よりリッチに感じました。'],
+'평균보다 더 가볍게 느끼셨어요.':['You found it lighter than average.','平均よりライトに感じました。'],
+'{n}번째로 등록했어요.':['You’re No. {n} to add this.','{n}番目の登録です。'],
+'노트를 고쳤어요.':['Your note is updated.','ノートを直しました。'],
+'내 점과 모두의 평균':['My point and the average','自分の点とみんなの平均'],
+'또 마실래요?':['Drink it again?','また飲みたい？'],
+'네':['Yes','はい'],
+'위스키맵에서 보기':['See it on the map','マップで見る'],
+'다른 위스키 등록하기':['Add another whisky','別のウイスキーを登録'],
+'위스키 {n}종':['{n} whiskies','ウイスキー{n}種'],
+'종 등록':['added','種を登録'],
+'지도의 위스키 {n}종':['{n} on the map','マップに{n}種'],
+'지도':['Map','マップ'],
+'기록':['Log','記録'],
+'별명 바꾸기':['Edit name','名前を変更'],
+'내 위스키맵':['My whisky map','私のウイスキーマップ'],
+'내가 찍은 점':['My points','自分の点'],
+'내가 등록한 위스키':['Whiskies I added','登録したウイスキー'],
+'고치기':['Edit','直す'],
+'라이트':['Light','ライト'],
+'리치':['Rich','リッチ'],
+'섬세':['Delicate','繊細'],
+'스파이시':['Spicy','スパイシー'],
+'스모키 · 훈연향':['Smoky','スモーキー'],
+'섬세 · 꽃, 과일향':['Delicate · floral, fruity','繊細 · 花、果物の香り'],
+'나':['Me','自分'],
+'모두의 평균':['Average','みんなの平均'],
+'광고 배너 자리':['Ad banner space','広告バナー枠'],
+'(실제로는 광고가 있을 때만)':['(shown only when there is an ad)','（広告があるときだけ表示）'],
+'위스키 플래닛 시안':['Whisky Planet mockup','WHISKY PLANET 試作'],
+'위스키 플래닛':['WHISKY PLANET','WHISKY PLANET'],
+'이용방법':['How it works','使い方'],
+'당신만의 위스키 세계를 발견하세요.':['Discover Your Whisky Universe.','Discover Your Whisky Universe.'],
+'세상의 모든 위스키와 당신의 취향을 연결하다.':['Connecting every whisky in the world with your taste.','世界中のウイスキーと、あなたの好みをつなぐ。'],
+'버번·미국':['American','バーボン・米国'],
+'많이 느낀 향과 맛':['Common notes','よく感じられる香りと味'],
+'채팅':['Chat','チャット'],
+'예시':['Sample','サンプル'],
+'온더락{n}':['On the Rocks {n}','オンザロック{n}'],
+'{n} 이름으로 이야기하기':['Chat as {n}','{n}として話す'],
+'보내기':['Send','送信'],
+'채팅 접기':['Hide chat','チャットを閉じる'],
+'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.':['Taste map of {n} whiskies. Use the arrow keys to move and the plus and minus keys to zoom.','ウイスキー{n}種の味マップ。矢印キーで移動、プラスとマイナスのキーで拡大・縮小できます。'],
+'지도 처음 각도로':['Reset map view','マップの向きを戻す'],
+'향이 진할수록 더 눌러주세요':['Stronger aroma? Tap again','香りが強いほど多く押してください'],
+'맛이 진할수록 더 눌러주세요':['Stronger taste? Tap again','味が強いほど多く押してください'],
+'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':['Tap any aroma above that you noticed. Take peat, for example.','上から感じた香りを押してください。ピートを例にすると、こうなります。'],
+'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.':['Tap any taste above that you noticed. Take sweetness, for example.','上から感じた味を押してください。甘さを例にすると、こうなります。'],
+'1번 누르기':['Tap once','1回押す'],
+'2번 누르기':['Tap twice','2回押す'],
+'3번 누르기':['Tap three times','3回押す'],
+'피트 향이 은은하게 났어요.':['I noticed a little peat.','ピートの香りがほんのりした。'],
+'피트 향이 아주 진하게 났어요.':['The peat was very strong.','ピートの香りがとても強かった。'],
+'피트 향은 안 났어요. 선택이 지워져요.':['No peat. This clears your choice.','ピートは感じなかった。選択が消えます。'],
+'단맛이 은은하게 느껴졌어요.':['It was a little sweet.','ほんのり甘く感じた。'],
+'단맛이 아주 진하게 느껴졌어요.':['It was very sweet.','とても甘く感じた。'],
+'단맛은 안 느껴졌어요. 선택이 지워져요.':['Not sweet. This clears your choice.','甘さは感じなかった。選択が消えます。'],
+'새로운 기록이 추가되었습니다.':['A new note was added.','新しい記録が追加されました。'],
+'첫 기록이 추가되었습니다.':['The first note was added.','最初の記録が追加されました。'],
+'지금 인기 있는 위스키':['Popular right now','いま人気のウイスキー'],
+'최근 7일 기록 순 · 예시':['Notes in the last 7 days · sample','直近7日の記録順・サンプル'],
+'순위 접기':['Close ranking','ランキングを閉じる'],
+'{n}계단 상승':['Up {n}','{n}ランク上昇'],
+'{n}계단 하락':['Down {n}','{n}ランク下降'],
+'순위 그대로':['No change','変動なし'],
+'함께 만드는 위스키 세계관':['Our shared whisky universe','みんなでつくるウイスキーの世界'],
+'위스키를 마시고 느낀 맛과 경험을 남겨주세요. 여러 사람의 위스키 기록이 모여 하나의 지도가 돼요.':['Share the taste and experience of a whisky you’ve had. Everyone’s notes form one map.','飲んで感じた味と体験を残してください。みんなの記録がひとつの地図になります。'],
+'이렇게 기록해요':['How to add a note','記録のしかた'],
+'마신 위스키 고르기':['Pick a whisky you’ve had','飲んだウイスキーを選ぶ'],
+'느낀 그대로 고르기':['Choose what you tasted','感じたまま選ぶ'],
+'향, 맛, 무게감, 피니시(여운)를 눌러주세요.':['Tap the aroma, taste, body and finish.','香り、味、重さ、余韻を選びます。'],
+'지도에서 확인하기':['See it on the map','マップで確かめる'],
+'내 맛과 모두의 평균을 비교해보세요.':['Compare with everyone’s average.','みんなの平均と比べられます。'],
+'지도는 이렇게 봐요':['How to read the map','マップの見かた'],
+'연기 향':['like a campfire','煙の香り'],
+'꽃, 과일 향':['flowers, fruit','花や果物の香り'],
+'가벼운 맛':['easy to sip','軽い味わい'],
+'묵직한 맛':['full-bodied','重い味わい'],
+'병이 클수록 기록이 많은 위스키예요.':['A bigger bottle means more notes.','大きいボトルほど記録が多いです。'],
+'가까이 있는 병끼리는 맛이 비슷해요.':['Bottles close together taste alike.','近くにあるボトルは味が似ています。'],
+'내 위스키 경험 기록하기':['Add a tasting note','テイスティングノートを記録する'],
+'위스키 기록이 모였어요':['whisky notes so far','件のウイスキー記録が集まりました'],
+'로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.':['Log in to put your note on the map and keep it safe.','ログインすると、記録をマップに載せて保存できます。'],
+'입력한 내용은 그대로 남아 있어요.':['What you entered is still here.','入力した内容はそのまま残っています。'],
+'Google로 계속하기':['Continue with Google','Googleで続ける'],
+'카카오로 계속하기':['Continue with Kakao','カカオで続ける'],
+'로그인 계정':['Account','ログイン中のアカウント'],
+'카카오':['Kakao','カカオ'],
+'로그아웃':['Log out','ログアウト'],
+'새 별명':['New name','新しい名前'],
+'채팅에 이 이름으로 나와요.':['This is the name people see in chat.','チャットにこの名前で表示されます。'],
+'2~12자, 글자와 숫자만 쓸 수 있어요.':['2–12 letters or numbers, no spaces.','2〜12文字、文字と数字だけ使えます。'],
+'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':['“On the Rocks” is reserved for guests.','「オンザロック」はゲスト用の名前なので使えません。'],
+'이미 다른 사람이 쓰는 별명이에요.':['Someone already uses this name.','すでに使われている名前です。'],
+'저장하기':['Save','保存する'],
+'설정':['Settings','設定'],
+'별명':['Name','名前'],
+'같은 위스키,<br>당신은 어떻게 느꼈나요?':['Same whisky.<br>What did you taste?','同じウイスキー、<br>あなたはどう感じた？'],
+'내 기록 하나가 모두의 위스키 지도를 움직여요.':['Your note moves the map we all share.','あなたの記録が、みんなの地図を動かします。'],
+'지금 인기 1위':['No. 1 right now','いま人気1位'],
+'마셔보셨나요?':['Have you tried it?','飲んだことはありますか？'],
+'당신은 어느 쪽인가요?':['Which side are you on?','あなたはどちら派？'],
+'내 맛 기록하기':['Add my note','味を記録する'],
+'광고가 있을 때만 나와요':['Shown only when there is an ad','広告があるときだけ表示'],
+'추천 배너':['Highlights','おすすめ'],
+'{n}번째 배너':['Banner {n}','{n}番目のバナー'],
+'마신 위스키를 골라주세요':['Pick the whisky you had','飲んだウイスキーを選んでください'],
+'직접 추가':['Add it','追加する'],
+'“{q}” 직접 추가하기':['Add “{q}”','「{q}」を追加する'],
+'찾는 위스키가 위에 없을 때 눌러주세요.':['Tap if your whisky isn’t above.','上に見つからないときに押してください。'],
+'“{q}” 검색 결과가 없어요.':['We couldn’t find “{q}”.','「{q}」が見つかりませんでした。'],
+'직접 추가하면 바로 맛을 기록할 수 있어요.':['Add it and start your note right away.','追加すると、すぐに味を記録できます。'],
+'목록에 없는 위스키 추가':['Add a whisky','ウイスキーを追加'],
+'목록에 없으면 직접 추가할 수 있어요.':['Not listed? You can add it.','なければ自分で追加できます。'],
+'정렬':['Sort by','並び替え'],
+'기록 많은 순':['Most notes','記録が多い順'],
+'지금 인기순':['Trending now','いま人気順'],
+'이름순':['Name','名前順'],
+'필터':['Filter','絞り込み'],
+'초기화':['Reset','リセット'],
+'위스키 {n}종 보기':['Show {n} whiskies','{n}種を見る'],
+'조건에 맞는 위스키가 없어요.':['No whiskies match.','条件に合うウイスキーがありません。'],
+'조건 지우기':['Clear filters','条件をクリア'],
+'내 기록':['My notes','自分の記録'],
+'기록한 것':['Noted','記録済み'],
+'아직 안 한 것':['Not yet','まだ'],
+'무게감':['Body','ボディ'],
+'발견':['Discover','発見'],
+'위스키를 더 재미있게 만드는 이야기':['Stories that make whisky more fun','ウイスキーがもっと楽しくなる話'],
+'뉴스':['News','ニュース'],
+'유튜브':['YouTube','YouTube'],
+'위스키 뉴스':['Whisky news','ウイスキーニュース'],
+'위스키 유튜버':['Whisky YouTubers','ウイスキーYouTuber'],
+'더 보기':['More','もっと見る'],
+'첫 글을 준비하고 있어요':['Our first story is on its way','最初の記事を準備しています'],
+'위스키 플래닛이 직접 쓴 이야기를 이곳에 올릴게요.':['Stories written by Whisky Planet will appear here.','WHISKY PLANETが書いた記事をここに載せます。'],
+'난초에서 영감받은 대만 위스키, 카발란 란 국내 출시':['Kavalan’s orchid-inspired single malt arrives in Korea','蘭から着想した台湾のカバラン、韓国で発売'],
+'효모가 바뀌면 위스키 맛도 달라질까? 여섯 가지 효모 연구':['Would different yeast change whisky? A study of six','酵母が変わればウイスキーの味も変わる？6種の酵母の研究'],
+'나올 때마다 다 팔린 부나하벤12 캐스크 스트렝스, 2026년판 출시':['Bunnahabhain 12 Cask Strength 2026 lands in Korea','ブナハーブン12 カスクストレングス2026年版、韓国で発売'],
+'이름이 너무 스코틀랜드 같아서, 상표 등록을 거절당한 캐나다 위스키':['A Canadian whisky loses a trademark for sounding Scottish','名前がスコットランド風すぎて商標を断られたカナダのウイスキー'],
+'일본의 작은 증류소 나가하마, 싱글몰트로 한국에 온다':['Japan’s tiny Nagahama distillery comes to Korea','日本の小さな蒸溜所、長濱のシングルモルトが韓国へ'],
+'연말 모임 술도 취향 따라, 샴페인부터 일본 싱글몰트까지':['Year-end drinks get personal, from Champagne to Japanese malt','年末のお酒も好みで。シャンパンから日本のシングルモルトまで'],
+'싱글몰트':['Single malt','シングルモルト'],
+'블렌디드':['Blended','ブレンデッド'],
+'테네시 위스키':['Tennessee whiskey','テネシーウイスキー'],
+'블렌디드 몰트':['Blended malt','ブレンデッドモルト'],
+'가벼운 편이에요.':['On the light side.','軽めの味わいです。'],
+'무게감은 중간이에요.':['Medium in weight.','中くらいの重さです。'],
+'묵직한 편이에요.':['On the rich side.','重めの味わいです。'],
+'10명 중 {n}명이 또 마시고 싶대요':['{n} in 10 would drink it again','10人中{n}人がまた飲みたいそうです'],
+'지금까지 {n}명이 기록했어요':['{n} notes so far','これまで{n}人が記録しました'],
+'{n}명이 기록했어요':['{n} notes','{n}人が記録しました'],
+'가볍게 느낌':['found it light','軽く感じた'],
+'묵직하게 느낌':['found it rich','重く感じた'],
+'섬세하게 느낌':['found it delicate','繊細に感じた'],
+'스모키하게 느낌':['found it smoky','スモーキーに感じた'],
+'달콤하게 느낌':['found it sweet','甘く感じた'],
+'스파이시하게 느낌':['found it spicy','スパイシーに感じた'],
+'내 한줄평':['My line','自分のひとこと'],
+'마셔본 사람들의 한줄평':['One-line reviews','飲んだ人のひとこと'],
+'첫 한줄평을 남겨주세요.':['Be the first to leave a line.','最初のひとことを残してください。'],
+'아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.':['No lines yet. Be the first to leave one.','まだひとことがありません。最初のひとことを残してください。'],
+'한줄평 {n}개와 자세히 보기':['Reviews ({n}) and details','ひとこと{n}件と詳しい情報'],
+'자세히 보기':['See details','詳しく見る'],
+'간단히 보기':['Show less','簡単に見る'],
+'나도 기록하기':['Add my note','私も記録する'],
+'선택':['Optional','任意'],
+'또 마실래요':['Yes, again','また飲みたい'],
+'한 번이면 충분해요':['Once is enough','一度で十分'],
+'한 줄로 남긴다면?':['Sum it up in one line','ひとことで言うと？'],
+'언제 마셨나요?':['When?','いつ飲んだ？'],
+'어떻게 마셨나요?':['How?','どう飲んだ？'],
+'무엇이 떠올랐나요?':['What came to mind?','何を思い出した？'],
+'예: 비 오는 날 천천히 마시기 좋았어요':['e.g. Lovely to sip slowly on a rainy day','例：雨の日にゆっくり飲むのによかった'],
+'예: 하이볼로 마시니 훨씬 부드러워요':['e.g. Much softer as a highball','例：ハイボールにするとずっとまろやか'],
+'예: 캠프파이어 옆에서 사과 먹는 느낌':['e.g. Like eating an apple by a campfire','例：焚き火のそばでりんごを食べる感じ'],
+'위스키 상세에 별명과 함께 보여요.':['Shown with your name on the whisky page.','ウイスキー詳細に名前と一緒に表示されます。'],
+'전화번호와 링크는 쓸 수 없어요.':['Phone numbers and links are not allowed.','電話番号とリンクは使えません。']
+};
 const tr=(k,v)=>{const s=LG==='ko'?k:I18[k]?.[LG==='en'?0:1]??k;return v?s.replace(/\{(\w+)\}/g,(_,q)=>v[q]):s};
-// 위스키 이름 [영어, 일본어]
 const NM={'라프로익10':['Laphroaig 10','ラフロイグ10年'],'라가불린16':['Lagavulin 16','ラガヴーリン16年'],'탈리스커10':['Talisker 10','タリスカー10年'],'조니워커 블랙':['Johnnie Walker Black','ジョニーウォーカー ブラック'],'맥캘란12 셰리오크':['Macallan 12 Sherry Oak','マッカラン12年 シェリーオーク'],'메이커스 마크':['Maker’s Mark','メーカーズマーク'],'발베니12 더블우드':['Balvenie 12 DoubleWood','バルヴェニー12年 ダブルウッド'],'글렌모렌지 오리지널':['Glenmorangie Original','グレンモーレンジィ オリジナル'],'글렌피딕12':['Glenfiddich 12','グレンフィディック12年'],'산토리 가쿠빈':['Suntory Kakubin','サントリー角瓶'],'오반14':['Oban 14','オーバン14年'],'아란10':['Arran 10','アラン10年'],'제임슨':['Jameson','ジェムソン']};
 const wn=n=>LG==='ko'?n:NM[n]?.[LG==='en'?0:1]??n;
 const key=q=>q.replace(/[\s'’]/g,'').toLowerCase(),found=(w,k)=>[w.n,...(NM[w.n]||[])].some(t=>key(t).includes(k));
 const FF=()=>LG==='ja'?'"Pretendard JP",Pretendard,"Yu Gothic",sans-serif':'Pretendard,"Malgun Gothic",sans-serif';
 const REG={speyside:['스페이사이드','#ffd45e'],highland:['하이랜드','#b9e46a'],islay:['아일라','#ffffff'],scotch:['그 외 스카치','#7fe0e6'],bourbon:['버번·미국','#ff8f70'],japan:['일본','#ff7ac8'],other:['한국·기타','#d3bcff']};
-// 데일리샷(dailyshot.co) 상품 100종, 2026-12-24 확인. 등록 인원은 임시로 데일리샷 리뷰 수를 쓴다
-// 22종의 라이트–리치·섬세–스모키는 사용자가 준 Flavour Map(THE BAR 102)에서 읽었다. 나머지는 상품의 맛 단어 순서를 지키며 모서리까지 펼친 임시 위치다. 무게감 정보가 없어 라이트–리치는 단어로 짐작한 값이다
-// [이름, 영어 이름, 산지, 리뷰 수, 라이트-리치, 섬세-스모키, 달콤-스파이시, 느낌, 종류]
 const FEEL=["바닐라","벌꿀","꽃","시트러스","견과류","과일","오크","셰리","스모키","스파이스","건과일","초콜릿·커피","카라멜","풀·허브","피트","바다·소금","계피"],ZONE=["speyside","highland","islay","scotch","bourbon","other","japan"];
 const W=[
  ["산토리 가쿠빈","Suntory Kakubin",6,3695,-2.88,-2.51,2.15,[0,1,2,3],1],
@@ -470,23 +943,19 @@ const W=[
  ["틸링 스몰 배치","Teeling Small Batch",5,78,0.86,0.67,0.64,[0,9,5,6],6]
 ].map(([n,en,r,c,x,y,z,f,ty])=>{NM[n]??=[en,en];return{n,r:ZONE[r],c,x,y,z,s:n==='맥캘란12 셰리오크'?2.7:1,f:f.slice(0,4).map(i=>[FEEL[i]]),ty}});
 
-// 피니시는 향과 맛으로 정한 자리를 조금 옮긴다: [라이트-리치, 섬세-스모키, 달콤-스파이시]
 const FW={'긴 여운':[.6,0,0],'짧은 여운':[-.6,0,0],'부드러운':[0,-.6,-.4],'복합적인':[.6,0,0],'깔끔한':[-.6,-.3,0],'따뜻한':[.3,0,.8],'드라이한':[0,0,.6]};
 const nudge=(v,i)=>Math.max(-5,Math.min(5,v+Math.max(-1,Math.min(1,[...S.fin].reduce((a,f)=>a+FW[f][i],0)))));
-// 달콤 쪽과 스파이시 쪽에서 가장 센 점수끼리 더한다. 같은 쪽 맛을 더 골라도 특징이 흐려지지 않는다
 const calcZ=()=>{const a=Object.entries(S.taste).map(([w,k])=>TW[w][2][k-1]);return nudge(Math.max(0,...a)+Math.min(0,...a),2)};
-// 병 크기 5단계: [필요한 인원, 이름, 크기]
 const LV=[[1,'미니어처',.5],[100,'하프',.68],[300,'레귤러',.88],[1000,'매그넘',1.1],[2000,'갤런',1.34]];
 const lv=o=>LV.reduce((a,v,i)=>o.c>=v[0]?i:a,0);
 const by=n=>W.find(w=>w.n===n);
 const my={};
-// 향은 섬세-스모키, 맛은 달콤-스파이시, 무게감은 라이트-리치를 정한다. 숫자는 [느껴짐, 강하게] 점수
 const WORDS={smoky:['스모키','모닥불','smoke',[2.5,4.5]],peat:['피트','소독약','smoke',[3,4.8]],sea:['바다·소금','','smoke',[1,2]],flower:['꽃','','fresh',[-3,-4.5]],apple:['과일','사과·배','fresh',[-2.5,-4]],citrus:['시트러스','','fresh',[-2.5,-4]],herb:['풀·허브','','fresh',[-2,-3]],honey:['벌꿀','','sweet',[-2,-3]],vanilla:['바닐라','','sweet',[-1.5,-2.5]],caramel:['카라멜','','sweet',null],sherry:['셰리','','deep',null],dried:['건과일','','deep',null],choco:['초콜릿·커피','','deep',null],nuts:['견과류','','deep',null],cinn:['계피','','deep',null],spice:['스파이스','','deep',null],oak:['오크','','deep',null]};
 const TW={sweet:['단맛','',[-3,-4.5]],sour:['새콤한 맛','',[-1,-2]],nutty:['고소한 맛','',[-.5,-1]],salty:['짠맛','',[.5,1]],bitter:['쌉쌀한 맛','',[1.5,2.5]],hot:['매콤한 맛','',[3,4.5]]};
 const BODY=[['아주 가벼움',-4],['가벼움',-2],['중간',0],['묵직함',2],['아주 묵직함',4]];
 const GR={smoke:'훈연',fresh:'산뜻',sweet:'달콤',deep:'진함'}, FIN=['긴 여운','짧은 여운','부드러운','복합적인','깔끔한','따뜻한','드라이한'];
 
-const S={tab:'map',sub:null,part:'aroma',w:null,q:'',aroma:{},taste:{},body:null,fin:new Set,so:'c',fl:{},mf:'',mine:null,nn:'',nr:'',nw:null,open:null,fresh:null,last:'라프로익10',reg:null,d3:true,ni:0,order:0,tip:true};try{S.tip=!localStorage.getItem('wp-guide')}catch{}
+const S={tab:'map',sub:null,part:'aroma',w:null,q:'',aroma:{},taste:{},body:null,fin:new Set,so:'c',fl:{},mf:'',mine:null,nn:'',nr:'',nw:null,open:null,fresh:null,reg:null,d3:true,ni:0,order:0,tip:true};try{S.tip=!localStorage.getItem('wp-guide')}catch{}
 function calc(){
   const p=Object.entries(S.aroma);
   const v=p.map(([w,s])=>WORDS[w][3]?.[s-1]).filter(n=>n!=null);
@@ -494,18 +963,10 @@ function calc(){
   const cut=new Set(p.filter(([w])=>WORDS[w][2]!=='smoke'&&WORDS[w][3]).map(([w])=>w)).size*.5;
   return{x:nudge(BODY[S.body??2][1],0),y:nudge(sm.length?Math.max(...sm)-Math.min(1.5,cut):Math.min(0,...v),1),z:calcZ()};
 }
-// 노트를 함께 저장해 두고, 고칠 때 그대로 불러온다
 const setNote=m=>Object.assign(S,{aroma:{...m?.a},taste:{...m?.t},body:m?.b??null,fin:new Set(m?.f),rv:m?.r||'',ag:m?.ag||null,rp:null,re:false}),keepNote=()=>({...calc(),a:{...S.aroma},t:{...S.taste},b:S.body,f:[...S.fin],r:S.rv.trim(),ag:S.ag});
 for(const[n,a,t,b,f]of[['라프로익10',{peat:2,citrus:1},{salty:1,sweet:1},1,['긴 여운']],['발베니12 더블우드',{honey:2,vanilla:1},{sweet:2},3,['부드러운']],['글렌피딕12',{apple:1,flower:1},{sweet:1,sour:1},1,['깔끔한']]]){setNote({a,t,b,f});my[n]=keepNote()}setNote();
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let uid=0;
-function ground(w,h,small){
-  const id='g'+(++uid),cx=w/2,cy=h/2,t=small?13:14;
-  const ax=`<g fill="#fff" font-size="${t}" font-weight="600"><text x="${cx}" y="18" text-anchor="middle">${tr('스모키 · 훈연향')}</text><text x="${cx}" y="${h-(small?10:34)}" text-anchor="middle">${tr('섬세 · 꽃, 과일향')}</text><text x="10" y="${cy-8}">${tr('라이트')}</text><text x="${w-10}" y="${cy-8}" text-anchor="end">${tr('리치')}</text></g>`;
-  return `<defs><linearGradient id="${id}a"><stop offset="0" stop-color="#d9a441"/><stop offset=".45" stop-color="#b5651d"/><stop offset="1" stop-color="#4d1a0c"/></linearGradient><linearGradient id="${id}b" x2="0" y2="1"><stop offset="0" stop-color="#2f2b30" stop-opacity=".92"/><stop offset=".5" stop-color="#4a4147" stop-opacity=".25"/><stop offset=".62" stop-color="#4a4147" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id}a)"/><rect width="${w}" height="${h}" fill="url(#${id}b)"/><g fill="#fff" fill-opacity=".07"><path d="M0 ${h*.2}Q${w*.2} ${h*.06} ${w*.42} ${h*.17}T${w} ${h*.1}V0H0Z"/><path d="M0 ${h*.33}Q${w*.28} ${h*.18} ${w*.55} ${h*.3}T${w} ${h*.22}V0H0Z"/></g><path d="M${cx} 28V${h-(small?28:52)}M8 ${cy}H${w-8}" stroke="#fff" stroke-opacity=".45"/>${ax}`;
-}
-// MY와 등록 결과의 작은 지도: 검은 바탕, 얇은 눈금, 빛나는 점
 function dash(w,h){
   const cx=w/2,cy=30+(h-64)/2,X=i=>24+i*(w-48)/10,Y=i=>30+i*(h-64)/10;let g='';for(let i=0;i<11;i++)g+=`M${X(i)} 30V${h-34}M24 ${Y(i)}H${w-24}`;
   return `<defs><radialGradient id="dg"><stop offset="0" stop-color="#4da3ff" stop-opacity=".55"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></radialGradient></defs><path d="${g}" stroke="#191919"/><path d="M${cx} 30V${h-34}M24 ${cy}H${w-24}" stroke="#4a4a4a"/><g fill="#9b9b9b" font-size="12"><text x="${cx}" y="18" text-anchor="middle">${tr('스모키 · 훈연향')}</text><text x="${cx}" y="${h-14}" text-anchor="middle">${tr('섬세 · 꽃, 과일향')}</text><text x="24" y="${cy-8}">${tr('라이트')}</text><text x="${w-24}" y="${cy-8}" text-anchor="end">${tr('리치')}</text></g>`;
@@ -513,11 +974,8 @@ function dash(w,h){
 const pos=(p,w,h,b=20)=>[24+(p.x+5)/10*(w-48),30+(5-p.y)/10*(h-30-b-14)];
 
 
-// 3D: 라이브러리 없이 점을 직접 투영한다
 const C={yaw:-.035,pitch:.06,zoom:1,f:1,tf:1,ty:-.035,tp:.06,idle:true,raf:0,t:0,born:0,cov:-1,side:0,v:0,tv:0,uy:300,st:0,ads:[],sel:0,pick:null,hx:0,hit:[],mx:0,my:0,go:null,seen:null,tap:null,uh:300,vw:360,vh:400,bx:180,by:200};
-// 별: [방향 3개, 밝기, 반짝임 속도, 위상, 색]. 일부는 은하수 띠를 따라 모인다
 const STARS=(()=>{let k=7;const R=()=>(k=k*16807%2147483647)/2147483647,o=[];for(let i=0;i<1900;i++){let y=1-2*R(),a=R()*6.2832;if(i%5<2)y=Math.max(-.98,Math.min(.98,Math.sin(.42*Math.sin(a+.6))+(R()+R()+R()-1.5)*.24));const q=Math.sqrt(1-y*y),m=R()**10;o.push([Math.sin(a)*q,y,Math.cos(a)*q,.24+.76*m,.0007+R()*.0024,R()*6.28,m>.5?['#fff','#cfe0ff','#ffe6c4'][i%3]:i%4?'#fff':'#c4d6ff'])}return o})();
-// 멀리 있는 은하수와 지구는 처음 한 번만 그려 두고 계속 쓴다
 const DEEP=(()=>{const make=(w,h,body)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true});if(!g)return null;
   const sh=(t,x)=>{const q=g.createShader(t);g.shaderSource(q,x);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));return q},p=g.createProgram();
   g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 S;
@@ -529,7 +987,6 @@ void main(){vec2 u=gl_FragCoord.xy/S;${body}}`));g.linkProgram(p);g.useProgram(p
   try{return{
     haze:make(2048,1024,`float a=u.x*6.28318,t=(u.y-.5)*3.14159;vec3 d=vec3(sin(a)*cos(t),sin(t),cos(a)*cos(t));float b=t-.42*sin(-a+3.7416),w=exp(-b*b*9.),c=fb(d*3.2),k=fb(d*7.+c*2.);
 float dust=smoothstep(.42,.72,fb(d*5.+11.))*exp(-b*b*40.);vec3 q=mix(vec3(.16,.24,.44),vec3(.5,.36,.24),smoothstep(.35,.7,c))*w*pow(k*1.5,2.6)*(1.-.85*dust)*.11;q+=vec3(.05,.09,.2)*pow(fb(d*1.7+4.),3.)*.1;q*=smoothstep(1.5,1.,abs(t));float al=max(q.r,max(q.g,q.b));gl_FragColor=vec4(q,al);`),
-    // 푸른 지구의 가장자리. 배경이 어두운 만큼 은은하게 낮춘다
     orb:make(2400,900,`vec2 p=vec2(u.x-.5,u.y*.375);float R=.95;vec2 c=vec2(0.,.27-R),q=p-c;float l=length(q),d=l-R;float sun=exp(-pow((p.x+.13)*2.7,2.));vec3 o=vec3(0.);float al=0.;
 if(d<0.){vec3 N=vec3(q/R,sqrt(max(0.,1.-l*l/(R*R))));vec3 P=N*vec3(5.,5.,7.);float cl=smoothstep(.44,.74,fb(P*1.6+fb(P*3.)*1.4)),ln=smoothstep(.5,.56,fb(P*.8+3.));vec3 g=mix(vec3(.015,.07,.19),vec3(.09,.1,.08),ln*.7);g=mix(g,vec3(.78,.86,.96),cl*.9);
 float day=exp(d*30.)*(.16+.84*sun);o=g*day*1.15;o+=vec3(.12,.38,.95)*exp(d*70.)*(.2+.8*sun)*.95;al=1.;}
@@ -537,25 +994,18 @@ else{float k=.14+.86*sun;o=vec3(.16,.46,1.)*exp(-d*95.)*k+vec3(.08,.2,.55)*exp(-
 o+=vec3(.75,.9,1.)*exp(-abs(d)*620.)*(.12+.95*sun);al=max(al,clamp(exp(-abs(d)*620.)*(.12+.95*sun),0.,1.));float e=smoothstep(0.,.05,u.x)*smoothstep(1.,.95,u.x);gl_FragColor=vec4(min(o,1.)*.6,d<0.?al:al*.6);`),
     }}catch(e){console.warn(e);return{}}})();
 function space(g,w,h,cy,sy,cp,sp,uy,now){
-  const SR=Math.hypot(w,h)*.62,t=calm||!S.d3?C.now||0:C.now=now; // 평면 지도의 별은 멈춰 있다
+  const SR=Math.hypot(w,h)*.62,t=calm||!S.d3?C.now||0:C.now=now;
   if(DEEP.haze){const W2=SR*6.2832,H2=SR*3.1416;let x=((w/2-SR*C.yaw)%W2+W2)%W2-W2;g.imageSmoothingQuality='high';for(;x<w;x+=W2)g.drawImage(DEEP.haze,x,h/2-H2/2-SR*sp,W2,H2)}
   for(const[a,b,c,o,v,q,col]of STARS){const X=a*cy+c*sy,Z=-a*sy+c*cy,Y=b*cp-Z*sp;if(b*sp+Z*cp>.35)continue;const x=w/2+X*SR,y=h/2-Y*SR;if(x<-20||x>w+20||y<-20||y>h+20)continue;
-    // 두 박자가 겹쳐 불규칙하게 반짝인다
     const f=Math.sin(t*v+q)*.6+Math.sin(t*v*2.7+q*3)*.4,k=o*(.62+.5*f)+.05;if(k<.03)continue;g.fillStyle=col;g.globalAlpha=Math.min(1,k*1.15);const d=.8+o*1.3;
     if(o<.5)g.fillRect(x,y,d,d);else{g.beginPath();g.arc(x,y,d*.62,0,7);g.fill();const L=(5+o*13)*Math.max(.25,.55+.6*f);g.globalAlpha=Math.min(1,k)*.13;g.beginPath();g.arc(x,y,2.4+o*2.6,0,7);g.fill();g.globalAlpha=Math.min(1,k)*.75;g.beginPath();g.moveTo(x-L,y);g.lineTo(x,y-.55);g.lineTo(x+L,y);g.lineTo(x,y+.55);g.moveTo(x,y-L);g.lineTo(x+.55,y);g.lineTo(x,y+L);g.lineTo(x-.55,y);g.fill()}}
   g.globalAlpha=1;
-  // 가끔 지나가는 별똥별
   if(!calm&&S.d3){const n=Math.floor(t/8500),f=(t%8500)/900;if(f<1){const q=(n*.61803)%1,x=w*(.15+.7*q)+f*w*.2,y=h*(.08+.3*((n*.377)%1))+f*w*.075,l=Math.sin(f*3.14),m=g.createLinearGradient(x-80,y-30,x,y);m.addColorStop(0,'#fff0');m.addColorStop(1,`rgba(255,255,255,${.85*l})`);g.strokeStyle=m;g.lineWidth=1.4;g.beginPath();g.moveTo(x-80,y-30);g.lineTo(x,y);g.stroke()}}
   if(DEEP.orb){const m=w<900,W2=Math.max(w*1.35,h*1.15),H2=W2*.375,top=h*(m?.825:.895)+C.v*uy*.35-(C.pitch-.17)*h*.35;g.save();g.globalAlpha=C.f;g.translate(w*((m?.55:.5)-.08*Math.sin(C.yaw)),top);g.rotate(-.06);g.drawImage(DEEP.orb,-W2/2,-H2*.28,W2,H2);g.fillStyle='#000';g.fillRect(-W2/2,H2*.715,W2,h);g.restore()}
 }
-// 정면에서 시작해 한 바퀴에 약 6분으로 아주 천천히 돈다. 끄는 동안과 상세 창이 열린 동안은 멈춘다. 아주 느려서 동작 줄이기 기기에서도 돌고, 멈추기 단추로 끈다
 let calm=false;
 function near(o){return W.filter(w=>w!==o&&w.c>=1).map(w=>[Math.hypot(w.x-o.x,w.y-o.y,w.z-o.z),w]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1])}
-// 새로 등록된 위스키에 쓰는 기본 병 모양. 높이의 절반을 1로 본다
-// [목 반폭, 목 끝, 어깨 끝, 몸통 반폭, 바닥 반폭, 모서리, 마개 끝]
 const SHAPE=[[.12,-.5,-.2,.35,.35,.07,-.78],[.13,-.42,.02,.46,.42,.12,-.76],[.12,-.56,-.42,.33,.33,.05,-.8],[.12,-.5,.2,.44,.46,.12,-.78],[.15,-.4,-.22,.45,.45,.09,-.74],[.11,-.48,-.3,.33,.33,.06,-.78],[.12,-.44,-.2,.38,.38,.07,-.77]],SQ=new Set([5,6]);
-// 시안의 13종: 실제 상품 사진을 보고 병 비율, 유리색, 마개, 라벨 구성을 직접 그렸다. 문장·인물·동물 같은 상표 그림과 도수는 넣지 않는다
-// s: [목 반폭, 목 끝, 어깨 끝, 몸통 반폭, 바닥 반폭, 모서리, 마개 끝], top: 술 높이, k: 마개, l: 술, e: 빈 유리, sq: 사각, d: 라벨(좌표는 병 높이의 절반이 1000)
 const BT={
  '라프로익10':{s:[.12,-.45,-.17,.29,.29,.06,-.68],k:'#e6e6e2',l:[58,84,22],e:[.03,.2,.08],d(p){p.R(-83,768,'#f4f4f0');p.R(712,768,'#1e5a40');p.orn(-15,'#222');p.T('LAPHROAIG',105,100,'#111',p.S,700);p.T('ISLAY SINGLE MALT',205,40,'#222');p.T('SCOTCH WHISKY',255,40,'#222');p.A(10,400,150,'#111');p.L(520,'#8a8a86');p.L(560,'#8a8a86');p.L(600,'#8a8a86',.5)}},
  '라가불린16':{s:[.12,-.45,-.2,.27,.262,.05,-.68],k:'#1f3a35',l:[196,72,20],e:[.2,.14,.03],d(p){p.O(172,130,235,'#ecdfc0','#a8823f');p.orn(40,'#7a5a26');p.T('LAGAVULIN',190,34,'#3a2a18',p.C,700,210);p.T('DISTILLERY',235,26,'#3a2a18',p.C,600,190);p.L(275,'#a8823f',.35);p.R(436,868,'#ecdfc0');p.T('LAGAVULIN',505,80,'#2a2018',p.C,700);p.T('ISLAY SINGLE MALT',578,36,'#2a2018');p.T('SCOTCH WHISKY',622,36,'#2a2018');p.A(16,715,120,'#b5452c');p.L(805,'#8a7a58');p.L(832,'#8a7a58',.6)}},
@@ -571,7 +1021,6 @@ const BT={
  '아란10':{s:[.14,-.71,-.5,.326,.326,.07,-.744],top:-.55,k:'#cdb691',l:[226,136,48],e:[.13,.13,.13],d(p){p.R(-200,905,'#d6cbbd');const x0=-p.B*.8,L=(t,y,z,f,w)=>p.T(t,y,z,'#33305c',f,w,p.B*1.6,0,x0,'left');L('Arran',-70,190,p.S,700);p.R(18,24,'#33305c',.58);L('Single Malt Scotch Whisky',72,60,p.S,500);p.R(112,116,'#33305c',.58);L('Isle of Arran',210,54,p.S,500);L('Natural Colour',272,54,p.S,500);const x=p.x;x.strokeStyle='#c07a4c';x.lineWidth=7;for(const q of[60,42,24]){x.beginPath();x.arc(p.B*.62,400,q,0,7);x.stroke()}L('10',500,170,p.S,700);L('Years Old',595,44,p.S,500);p.R(660,663,'#33305c',.58);p.L(710,'#8a8296',1.05);p.L(750,'#8a8296',1);p.L(790,'#8a8296',.9)}},
  '제임슨':{s:[.118,-.5,-.22,.27,.27,.05,-.727],top:-.4,k:'#7c1b2c',l:[48,92,24],e:[.03,.24,.1],d(p){p.R(-720,-470,'#17452f');p.R(-690,-500,'#eee3bd',.35);p.O(-420,130,58,'#8f1f30','#eee3bd');p.R(-120,700,'#eee3bd');p.T('JAMESON',30,125,'#173f2c',p.S,700);p.orn(135,'#8f1f30');p.T('EST',135,34,'#173f2c',p.C,600,90,0,-150);p.T('1780',135,34,'#173f2c',p.C,600,90,0,150);p.T('TRIPLE DISTILLED',255,46,'#173f2c',p.C,700);p.L(310,'#8a8258',.8);p.L(345,'#8a8258',.7);p.T('IRISH WHISKEY',415,50,'#8f1f30',p.C,700);p.R(520,650,'#17452f');p.R(526,532,'#c9ab5c');p.R(638,644,'#c9ab5c');p.T('Blended',585,58,'#eee3bd',p.S,500,0,1)}}
 };
-// 100종의 병: 상품 사진에서 잰 윤곽(p: 위에서 아래로 41곳의 반폭, 병 높이의 절반이 1000)과 마개 끝(c), 라벨 구성(d)
 const PHO={
  "산토리 가쿠빈":{"p":"64 132 132 140 113 125 125 129 174 257 314 336 336 340 340 340 340 340 340 340 340 340 340 340 340 340 340 340 340 344 344 344 340 340 340 340 344 344 336 310 166","c":-0.834},
  "글렌드로낙12":{"p":"28 92 92 96 96 92 96 104 112 120 124 120 120 136 168 216 236 248 244 244 244 244 244 244 248 248 248 248 248 248 248 248 248 248 248 248 252 252 248 236 56","c":-0.662,"k":"#5a2822","l":[206,108,28],"e":[0.14,0.13,0.12],"top":-0.488,"d":[["R",-140,220,"#3a2016"],["R",-116,196,"#c99a58",0.44],["R",-98,178,"#3a2016",0.42],["o",58,0.3,78,"#c99a58","#efe6d2"],["R",220,526,"#4a1c1c"],["t","THE",262,36,"#efe6d2","C",600],["t","GLENDRONACH",322,96,"#efe6d2","C",700],["t","ORIGINAL",388,48,"#d8b98a","C",600],["A",12,460,84,"#efe6d2"],["R",526,568,"#4a1c1c"],["R",568,700,"#d8cbb0"],["L",634,"#8a7a5a",1],["R",700,826,"#4a1c1c"],["L",760,"#efe6d2",0.7]]},
@@ -676,15 +1125,13 @@ const PHO={
 };
 for(const[n,q]of Object.entries(PHO)){const b=BT[n]=Object.assign(q,BT[n]),p=q.p.split(' ').map(v=>v/1000),B=p.slice(20,34).sort((a,c)=>a-c)[7],k=p.findIndex((v,i)=>i>5&&v>B*.5&&i/20-1>q.c),e=p.findIndex((v,i)=>i>=k&&v>B*.94);
   b.s=[p[Math.max(3,k-2)],(k-1)/20-1,e/20-1,B,p[37],.05,q.c];b.s.p=p;if(b.sq)SQ.add(SHAPE.length);SHAPE.push(b.s)}
-// 라벨 그리기 도구: R 띠, O 타원, T 글자, A 숙성 연수, L 잔글씨 줄, orn 마름모 장식
 function pen(x,B,P){const S='"Playfair Display",Georgia,serif',C='Cinzel,"Playfair Display",Georgia,serif',F='Pretendard,sans-serif',M=B*1.55;return{x,B,S,C,F,
   R(a,b,c,w){const W=w?B*2.9*w:B*2.9;x.fillStyle=c;x.fillRect(-W/2,a,W,b-a)},
   O(y,rx,ry,c,k){x.fillStyle=c;x.beginPath();x.ellipse(0,y,rx,ry,0,0,7);x.fill();x.strokeStyle=k;x.lineWidth=9;x.stroke()},
-  T(t,y,z,c,f=C,w=600,m=0,it=0,cx=0,al='center'){const V=m||M;/* 1px씩 줄이며 재면 첫 화면이 몇 초 멈춘다. 넘친 비율만큼 한 번에 줄인다 */for(;;){x.font=(it?'italic ':'')+w+' '+z+'px '+f;const q=x.measureText(t).width;if(q<=V||z<=13)break;z=Math.max(13,Math.min(z-1,Math.floor(z*V/q)))}x.fillStyle=c;x.textAlign=al;x.textBaseline='middle';x.fillText(t,cx,y)},
+  T(t,y,z,c,f=C,w=600,m=0,it=0,cx=0,al='center'){const V=m||M;for(;;){x.font=(it?'italic ':'')+w+' '+z+'px '+f;const q=x.measureText(t).width;if(q<=V||z<=13)break;z=Math.max(13,Math.min(z-1,Math.floor(z*V/q)))}x.fillStyle=c;x.textAlign=al;x.textBaseline='middle';x.fillText(t,cx,y)},
   A(n,y,z,c,k=c){this.T(''+n,y,z,k,S,700);const a=x.measureText(''+n).width/2+z*.16;const q=z*.24;x.font='600 '+q+'px '+C;x.fillStyle=c;x.textAlign='right';x.fillText('AGED',-a,y);x.textAlign='left';x.fillText('YEARS',a,y)},
   L(y,c,w=.75){x.fillStyle=c;x.fillRect(-M*w/2,y-4,M*w,7)},
   J:'"Yu Mincho","Hiragino Mincho ProN","Noto Serif KR",serif',
-  // 병이 좁아지는 곳에서도 글자가 눌리지 않게 그 높이의 폭에 맞춘다. 가로 값은 몸통 반폭이 1
   W(y){const i=Math.max(0,Math.min(39.99,(y/1000+1)*20)),k=i|0;return P?(P[k]+(P[k+1]-P[k])*(i-k))*1000:B},
   t(t,y,z,c,f='F',w=600,m=0,it=0,cx=0){const W=this.W(y)||B;x.save();x.scale(B/W,1);this.T(''+t,y,z,c,this[f],w,W*(m||1.5),it,cx*W);x.restore()},
   o(y,rx,ry,c,k,cx=0){x.save();x.translate(cx*B,0);this.O(y,rx*B,ry,c,k);x.restore()},
@@ -704,25 +1151,20 @@ const TEX={};
 function tex(o){
   if(TEX[o.n])return TEX[o.n];const c=document.createElement('canvas');c.width=220;c.height=420;const g=c.getContext('2d'),q=shape(o),[n,,sy,b,f,,cap]=q,col=REG[o.r][1];
   g.translate(110,210);g.scale(200,200);
-  // 술 색: 라이트할수록 옅은 금색, 리치할수록 마호가니
   const t=(Math.max(-5,Math.min(5,o.x))+5)/10,liq=t<.5?mix([244,200,92],[205,116,34],t*2):mix([205,116,34],[122,42,16],t*2-1),dark=mix(liq,[24,8,2],.62),lite=mix(liq,[255,238,196],.45);
   g.save();trace(g,q);g.clip();g.fillStyle='rgba(190,205,210,.3)';g.fillRect(-1,-1,2,2);
   const l=g.createLinearGradient(-b,0,b,0);l.addColorStop(0,rgb(dark));l.addColorStop(.2,rgb(liq));l.addColorStop(.38,rgb(lite));l.addColorStop(.6,rgb(liq));l.addColorStop(1,rgb(dark));g.fillStyle=l;g.fillRect(-1,q[1]+.06,2,2);
   g.fillStyle=rgb(lite,.9);g.fillRect(-1,q[1]+.05,2,.014);
-  // 라벨: 산지 색
   const y0=Math.max(sy+.1,.02),y1=.8,m=(y0+y1)/2;g.fillStyle=col;g.fillRect(-1,y0,2,y1-y0);
   g.fillStyle='rgba(42,18,10,.85)';g.fillRect(-b*.62,m-.075,b*1.24,.05);g.fillRect(-b*.4,m+.03,b*.8,.03);g.fillRect(-1,y0+.035,2,.012);g.fillRect(-1,y1-.047,2,.012);
-  // 둥근 유리의 그늘과 반사
   const d=g.createLinearGradient(-b,0,b,0);d.addColorStop(0,'rgba(0,0,0,.6)');d.addColorStop(.22,'rgba(0,0,0,0)');d.addColorStop(.62,'rgba(0,0,0,.06)');d.addColorStop(1,'rgba(0,0,0,.72)');g.fillStyle=d;g.fillRect(-1,-1,2,2);
   g.fillStyle='rgba(255,255,255,.42)';g.fillRect(-b*.72,sy+.02,b*.1,.9-sy);g.fillRect(-n*.6,-.75,n*.28,q[1]+.7);g.restore();
   trace(g,q);g.lineWidth=.014;g.strokeStyle='rgba(255,236,205,.6)';g.stroke();
-  // 마개
   const k=g.createLinearGradient(-n,0,n,0);k.addColorStop(0,'#1c0d08');k.addColorStop(.35,'#7a4a33');k.addColorStop(1,'#140805');g.fillStyle=k;g.beginPath();g.roundRect(-n*1.25,-1,n*2.5,1+cap,.03);g.fill();g.fillStyle=col;g.fillRect(-n*1.25,cap-.05,n*2.5,.035);
   return TEX[o.n]=c}
 function bottle(g,o,x,y,H,lean,line){
   g.save();g.translate(x,y);g.rotate(lean);g.imageSmoothingQuality='high';g.drawImage(tex(o),-H*.55,-H*1.05,H*1.1,H*2.1);
   if(line){g.scale(H*1.13,H*1.08);trace(g,shape(o));g.lineWidth=1.5/H;g.strokeStyle='#fff';g.stroke()}g.restore()}
-// 입체 병과 인공위성. 스튜디오 조명이 비친 유리·금속을 WebGL로 그린다. 안 되는 기기에서는 평면 그림을 쓴다
 const GLC=document.createElement('canvas'),GL=GLC.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
 const ENV=`precision highp float;
 float sb(float x,float a,float b,float s){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
@@ -769,19 +1211,16 @@ gl_FragColor=vec4(min(c.rgb,1.),c.a)*a;}`,['M','O','D','W','B','A','a','f']);
     const m=(ny+sy)/2;for(let i=0;i<=16;i++){const t=i/16,q=1-t;pt.push([q*q*q*b+3*q*q*t*b+3*q*t*t*n+t*t*t*n,q*q*q*sy+3*q*q*t*m+3*q*t*t*m+t*t*t*ny])}
     pt.push([n,cap+.05],[n*1.14,cap+.04],[n*1.14,cap],[n*1.2,cap],[n*1.2,-.965],[n*1.1,-1],[0,-1]);
     if(q.p){const w=q.p.map((v,i,a)=>i<3||i>37?v:(a[i-1]+2*v+a[i+1])/4),f=w[39];n=w[3]*.9;pt=[[0,.965],[f*.6,.985],[f*.86,1],[f*.95,.985]];for(let i=39;i>0;i--)pt.push([w[i],i/20-1]);pt.push([Math.max(w[0],w[1]*.9),-.99],[w[1]*.8,-1],[0,-1])}
-    // 몸통 단면: 둥근 병 또는 모서리가 둥근 사각 병. 라벨이 늘어나지 않게 둘레 길이로 나눈다
     const S=48,sq=SQ.has(id),raw=[];for(let i=0;i<=720;i++){const t=i/720*Math.PI*2,x=Math.cos(t),z=Math.sin(t),r=sq?(x**4+z**4)**-.25:1;raw.push([x*r,z*r,x,z])}
     const len=[0];for(let i=1;i<=720;i++)len.push(len[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]));const per=len[720],ring=[];for(let j=0,i=0;j<=S;j++){while(i<720&&len[i]<per*j/S-1e-6)i++;const[x,z,cx,cz]=raw[i];let nx=x**3,nz=z**3;const l=Math.hypot(nx,nz);ring.push(sq?[x,z,cx,cz,nx/l,nz/l]:[cx,cz,cx,cz,cx,cz])}
     const v=[],sg=segs(pt);sg.forEach((e,i)=>{const na=av(e.n,sg[i-1]?.n),nb=av(e.n,sg[i+1]?.n),V=(p,m,j)=>{const[x,z,cx,cz,nx,nz]=ring[j],k=Math.max(0,Math.min(1,(p[0]-n*1.2)/(b-n*1.2))),X=cx+(x-cx)*k,Z=cz+(z-cz)*k,NX=cx+(nx-cx)*k,NZ=cz+(nz-cz)*k;v.push(p[0]*X,-p[1],p[0]*Z,m[0]*NX,m[1],m[0]*NZ,-j/S)};
       for(let j=0;j<S;j++){V(e.a,na,j);V(e.b,nb,j);V(e.b,nb,j+1);V(e.a,na,j);V(e.b,nb,j+1);V(e.a,na,j+1)}});
     return{...buf(v),per}},mesh=new Proxy([],{get:(m,i)=>m[i]??=build(SHAPE[i],+i)});
-  // 인공위성: 나아가는 쪽이 +X. 재질 .25 흰 외판, .4 금박 단열재, 1 태양전지, 2 검은 마감, 3 불빛
   const v=[],lathe=(pt,mat,oy=0,oz=0,sy=1,sz=1,S=28)=>{const sg=segs(pt.map(([x,r])=>[r,-x]));sg.forEach((e,i)=>{const na=av(e.n,sg[i-1]?.n),nb=av(e.n,sg[i+1]?.n),V=(p,m,j)=>{const t=j/S*Math.PI*2,c=Math.cos(t),s=Math.sin(t);v.push(-p[1],p[0]*c*sy+oy,p[0]*s*sz+oz,m[1],m[0]*c/sy,m[0]*s/sz,mat)};for(let j=0;j<S;j++){V(e.a,na,j);V(e.b,nb,j);V(e.b,nb,j+1);V(e.a,na,j);V(e.b,nb,j+1);V(e.a,na,j+1)}})};
   const tri=(a,b,c,mat)=>{const u=b.map((q,i)=>q-a[i]),w=c.map((q,i)=>q-a[i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];for(const p of[a,b,c])v.push(...p,...n,mat)},quad=(a,b,c,d,m)=>{tri(a,b,c,m);tri(a,c,d,m)};
   const box=(c,h,mat,a=0)=>{const ca=Math.cos(a),sa=Math.sin(a),P=(i,j,k)=>{const x=c[0]+i*h[0],y=c[1]+j*h[1];return[x*ca-y*sa,x*sa+y*ca,c[2]+k*h[2]]};for(const s of[1,-1]){quad(P(s,-1,-1),P(s,1,-1),P(s,1,1),P(s,-1,1),mat);quad(P(-1,s,-1),P(1,s,-1),P(1,s,1),P(-1,s,1),mat);quad(P(-1,-1,s),P(1,-1,s),P(1,1,s),P(-1,1,s),mat)}};
   const wing=(from,to,w,n)=>{for(const s of[1,-1]){box([0,s*(from+to)/2,0],[.007,(to-from)/2+.03,.007],2);const l=(to-from)/n;for(let i=0;i<n;i++){box([0,s*(from+l*(i+.5)),0],[w,l*.46,.004],1);box([0,s*(from+l*i+l*.02),0],[w+.004,.004,.006],.25)}}};
   const part=f=>{v.length=0;f();return buf(v)};
-  // 관측 위성: 금박 몸체, 접시 안테나, 태양전지 날개. 두 대가 같은 디자인이다
   const sat=
     part(()=>{box([-.03,0,0],[.13,.085,.085],.4);box([.105,0,0],[.012,.09,.09],.25);box([-.165,0,0],[.008,.09,.09],.25);lathe([[.115,.045],[.2,.045],[.2,.036],[.13,.034]],2);box([-.03,0,.09],[.06,.045,.005],2);wing(.14,.62,.095,4);
       const o=v.length;lathe([[0,0],[.012,.05],[.035,.09],[.065,.118]],.25,0,0,1,1,24);lathe([[.0,.006],[.09,.004],[.095,.014],[.1,0]],2);for(let i=o;i<v.length;i+=7)for(const[j,x0,z0]of[[i,.02,.1],[i+3,0,0]]){const x=v[j],z=v[j+2];v[j]=.5*x+.866*z+x0;v[j+2]=.866*x-.5*z+z0}
@@ -790,7 +1229,6 @@ gl_FragColor=vec4(min(c.rgb,1.),c.a)*a;}`,['M','O','D','W','B','A','a','f']);
   return{g,glass,craft,mesh,sat,flag:buf(sv),rope:g.createBuffer(),tex:{}}})();
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
 const SERIF='"Playfair Display",Georgia,serif',CAPS='Cinzel,"Playfair Display",Georgia,serif';
-// 라벨 한 장. 실제 라벨의 구성(산지·이름·숙성 연수·종류)만 따르고 로고나 상표 도안은 넣지 않는다
 function paper(x,o,w){
   const q=[...wording(o),...tone(o)],[top,name,sub,age,t1,t2,bg,ink,acc]=q,h=300,fit=(t,fam,z,W,wt=600)=>{do x.font=`${wt} ${z}px ${fam}`;while(x.measureText(t).width>W&&(z-=1)>9);return z},line=(y,l,c=acc,k=1.5)=>{x.fillStyle=c;x.fillRect(-l/2,y-k/2,l,k)};
   const sp=(v)=>{try{x.letterSpacing=v+'px'}catch{}};
@@ -798,7 +1236,6 @@ function paper(x,o,w){
   const l=x.createLinearGradient(0,-h/2,0,h/2);l.addColorStop(0,'#ffffff22');l.addColorStop(.5,'#ffffff00');l.addColorStop(1,'#00000026');x.fillStyle=l;x.fillRect(-w/2,-h/2,w,h);
   const gold=x.createLinearGradient(-w/2,-h/2,w/2,h/2);[acc,'#fff1c4',acc,'#fff1c4',acc].forEach((c,i)=>gold.addColorStop(i/4,i%2?mixHex(acc,c,.55):c));x.strokeStyle=gold;x.lineWidth=4;x.strokeRect(-w/2+8,-h/2+8,w-16,h-16);x.lineWidth=1.3;x.strokeRect(-w/2+15,-h/2+15,w-30,h-30);
   x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;sp(3);fit(top,CAPS,15,w-60);x.fillText(top,0,-112);sp(0);
-  // 보리 이삭 장식
   x.fillStyle=acc;for(const s of[-1,1])for(let i=0;i<4;i++){x.save();x.translate(s*(7+i*8),-88-(i%2)*3);x.rotate(s*(1.1-i*.05));x.beginPath();x.ellipse(0,0,2.6,6,0,0,7);x.fill();x.restore()}line(-88,5,acc,5);
   const nm=name.split('|');x.fillStyle=ink;let y=nm.length>1?-60:-46;for(const t of nm){const z=fit(t,CAPS,nm.length>1?41:50,w-84,700);x.fillText(t,0,y);y+=z*.98}
   y=nm.length>1?20:0;if(sub){x.fillStyle=ink;{let z=25;do x.font=`italic 500 ${z}px ${SERIF}`;while(x.measureText(sub).width>w-70&&--z>9)}x.fillText(sub,0,y)}
@@ -809,7 +1246,6 @@ const mixHex=(a,b,t)=>{const p=hex(a),q=hex(b);return'#'+p.map((v,i)=>Math.round
 const gltex=(c,mip)=>{const g=GL,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,mip);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);
   if(mip){g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);const e=g.getExtension('EXT_texture_filter_anisotropic');if(e)g.texParameteri(g.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8)}
   else{g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)}return t};
-// 작은 병은 512, 크게 볼 때만 1024로 그려 휴대폰 메모리를 아낀다
 function label3(o,big){
   const R=BT[o.n],id=R&&big?o.n+'+':o.n;if(M3.tex[id])return M3.tex[id];const q=shape(o);if(R){const per=M3.mesh[SHAPE.indexOf(q)].per*q[3],c=document.createElement('canvas'),z=c.width=c.height=big?1024:512;const x=c.getContext('2d'),k=z/1000/per,m=z/1000/(.97-q[6]);
     for(const X of[z*.75,z*.25]){x.save();x.beginPath();x.rect(X-z/4,0,z/2,z);x.clip();x.setTransform(k,0,0,m,X,-q[6]*1000*m);const p=pen(x,q[3]*1000,q.p);if(typeof R.d==='function')R.d(p);else for(const[f,...a]of R.d)p[f](...a);x.restore()}return M3.tex[id]=gltex(c,true)}
@@ -823,24 +1259,20 @@ function draw3(list,w,h,dpr,cam,ships=[]){
   const bind=(b,p)=>{g.bindBuffer(g.ARRAY_BUFFER,b);[[3,0],[3,12],[1,24]].forEach(([n,f],i)=>g.vertexAttribPointer(i,n,g.FLOAT,false,28,f))};let cur=null;
   for(const v of[...list.map(v=>({z:v.p[3],v})),...ships.map(s=>({z:s.q,s}))].sort((a,b)=>a.z-b.z)){
     if(v.s){cur=null;const s=v.s,u=craft.un;g.useProgram(craft.p);g.uniform1f(u.a,s.a);g.uniform3f(u.D,s.q,cam.S,0);g.uniform3fv(u.B,s.hull);g.uniform3fv(u.A,hex('#ffb43d'));
-      // 현수막과 줄
       const[cx,cy]=s.tail,B=[cx+s.back[0]*s.gap,cy-s.back[1]*s.gap];g.uniform4f(u.O,B[0],B[1],w,h);g.uniform3f(u.W,s.t,s.h*.13,6);g.uniform1f(u.f,s.dir);g.uniformMatrix3fv(u.M,false,mv([s.back[0]*s.w,s.back[1]*s.w,0],[s.up[0]*s.h,s.up[1]*s.h,0],[0,0,1]));g.bindTexture(g.TEXTURE_2D,s.tex);bind(M3.flag.B);g.drawArrays(g.TRIANGLES,0,M3.flag.n);
       g.uniform4f(u.O,cx,cy,w,h);g.uniform3f(u.W,0,0,0);g.uniformMatrix3fv(u.M,false,mv([1,0,0],[0,1,0],[0,0,1]));const e=k=>[s.back[0]*s.gap+s.up[0]*s.h*k,s.back[1]*s.gap+s.up[1]*s.h*k,0,0,0,1,5];g.bindBuffer(g.ARRAY_BUFFER,M3.rope);g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,0,0,0,1,5,...e(.46),0,0,0,0,0,1,5,...e(-.46)]),g.DYNAMIC_DRAW);bind(M3.rope);g.drawArrays(g.LINES,0,4);
       g.uniform4f(u.O,s.p[0],s.p[1],w,h);g.uniformMatrix3fv(u.M,false,s.M);bind(M3.sat.B);g.drawArrays(g.TRIANGLES,0,M3.sat.n);continue}
     const o=v.v,u=glass.un;if(cur!==glass){cur=glass;g.useProgram(glass.p);g.uniform4f(u.R,cam.cy,cam.sy,cam.cp,cam.sp);g.uniform4f(u.O,cam.X0,cam.Y0,w,h);g.uniform4f(u.K,cam.D,cam.S,cam.f,cam.zoom)}
     const q=shape(o.o),m=mesh[SHAPE.indexOf(q)],sy=q[2],t=(Math.max(-5,Math.min(5,o.o.x))+5)/10,l=t<.5?mix([255,196,72],[232,122,28],t*2):mix([232,122,28],[156,52,18],t*2-1),R=BT[o.o.n],k=R?R.k:tone(o.o)[3];
-    // 라벨이 늘 앞을 보되, 지도를 돌리면 좌우로 조금씩 돌아 옆면이 보인다
     const yaw=Math.atan2(cam.sy,cam.cy),G=.2*Math.sin(yaw+o.o.x*.5)-yaw;
     g.bindTexture(g.TEXTURE_2D,label3(o.o,o.H*dpr>200));bind(m.B);g.uniform2f(u.G,Math.cos(G),Math.sin(G));g.uniform3fv(u.C,o.c);g.uniform1f(u.H,o.H);g.uniform3fv(u.L,(R?R.l:l).map(k=>k/255));g.uniform3fv(u.E,R?R.e:[.055,.058,.062]);g.uniform3fv(u.A,hex(R?R.k:REG[o.o.r][1]));g.uniform3fv(u.B,hex(k));g.uniform4f(u.Z,R?-.97:-.8,R?-q[6]:-Math.max(sy+.1,.02),-q[6],-(R&&R.top!=null?R.top:q[1]+.03));g.uniform1f(u.a,o.off?.2:1);g.drawArrays(g.TRIANGLES,0,m.n)}
 }
-// 인공위성 두 대. 처음에는 광고가 없어 슬로건과 브랜드명을 단다. 광고를 실을 때는 ad:true와 문구(t), 설명(d)을 넣는다
 const ADS=[
  {t:'Discover Your Whisky Universe.',w:.000051,p:innerWidth<900?.035:.46,hull:[.93,.93,.92],tl:.2,b:'#4da3ff'},
  {t:'위스키 플래닛',w:-.000057,p:innerWidth<900?.72:0,hull:[.93,.93,.92],tl:.2,b:'#4da3ff'}];
 function route(){
   const L=W.slice(0,14),key=L.map(o=>o.n).join();if(C.way&&C.way.key===key)return C.way;
   const B=L.map(o=>[o.x/5,o.y/5,o.z/5]),s=[...B].sort((a,b)=>Math.atan2(a[2],a[0])-Math.atan2(b[2],b[0])),t=[...s.filter((_,i)=>i%2===0),...s.filter((_,i)=>i%2)],n=t.length;
-  // 병마다 안쪽과 바깥쪽을 번갈아 지난다
   const K=t.map(([x,y,z],i)=>{const l=Math.hypot(x,z)||1,k=(i%2?.45:-.45);return[x+x/l*k,y+(i%2?.07:-.05),z+z/l*k]}),N=600;let P=[];
   for(let i=0;i<N;i++){const f=i/N*n,j=Math.floor(f),u=f-j,[a,b,c,d]=[-1,0,1,2].map(q=>K[(j+q+n)%n]);P.push(b.map((v,q)=>.5*(2*v+(c[q]-a[q])*u+(2*a[q]-5*v+4*c[q]-d[q])*u*u+(3*v-a[q]-3*c[q]+d[q])*u*u*u)))}
   const soften=w=>{P=P.map((_,i)=>{const m=[0,0,0];for(let j=-w;j<=w;j++)P[(i+j+N)%N].forEach((v,q)=>m[q]+=v/(2*w+1));return m})};
@@ -848,20 +1280,17 @@ function route(){
   const D=[0];for(let i=1;i<=N;i++){const a=P[i-1],b=P[i%N];D.push(D[i-1]+Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]))}
   return C.way={key,P,D,len:D[N],N}}
 function way(a,off=0){const R=route();let d=((a.p*R.len+a.w*C.st+off)%R.len+R.len)%R.len,lo=0,hi=R.N;while(hi-lo>1){const m=lo+hi>>1;R.D[m]>d?hi=m:lo=m}const f=(d-R.D[lo])/(R.D[hi]-R.D[lo]||1),q=R.P[lo],p=R.P[hi%R.N];return q.map((v,i)=>v+(p[i]-v)*f)}
-// 현수막 글자 크기(px)는 거리와 확대에 상관없이 고정한다.
 const FS=big=>big?13:10;
 function flag(a){
   if(a.k)return a.k;const t=tr(a.t),H=104,x0=a.ad?150:44,c=document.createElement('canvas'),x=c.getContext('2d'),F=(b,n)=>`${b} ${n}px ${FF()}`;x.font=F(600,48);const w=Math.ceil(x.measureText(t).width)+x0+(a.ad?62:44);c.width=w;c.height=H;
   const l=x.createLinearGradient(0,0,0,H);l.addColorStop(0,'#26272b');l.addColorStop(1,'#0c0c0e');x.fillStyle=l;x.beginPath();x.roundRect(2,2,w-4,H-4,14);x.fill();x.lineWidth=2.5;x.strokeStyle='#ffffff70';x.stroke();
   x.textBaseline='middle';if(a.ad){x.fillStyle=a.b;x.beginPath();x.roundRect(26,27,98,50,9);x.fill();x.fillStyle='#120b02';x.font=F(700,34);x.textAlign='center';x.fillText(tr('광고'),75,54)}x.textAlign='left';x.font=F(600,48);x.fillStyle='#f2f2f2';x.fillText(t,x0,55);a.x3=null;return a.k=c}
-// 3D 인공위성의 자리와 방향. 현수막은 늘 읽히도록 화면을 마주 본다
 function ship3(a,i,pr,cam,uh,uy,big,Bs){
   const s=Math.sign(a.w),P=way(a),A=way(a,-.05*s),B=way(a,.05*s),p=pr(...P),z=Math.max(.72,Math.min(1.35,p[2]**1.5))*(big?1.02:.765);
   const V=(x,y,z)=>{const X=x*cam.cy+z*cam.sy,Z=-x*cam.sy+z*cam.cy;return[X,y*cam.cp-Z*cam.sp,y*cam.sp+Z*cam.cp]},nm=v=>{const l=Math.hypot(...v)||1;return v.map(k=>k/l)},X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const T=nm(V((B[0]-A[0])*uh,(B[1]-A[1])*uy,(B[2]-A[2])*uh)),bank=nm([0,1,.45]),R=nm(X(T,bank)),U=X(R,T),len=(big?56:46)*z,dir=T[0]<0?-1:1,turn=Math.min(1,Math.abs(T[0])*1.25),ang=Math.max(-.28,Math.min(.28,Math.atan2(T[1],Math.abs(T[0])+.35))),back=[-dir*Math.cos(ang),-Math.sin(ang)],up=[-dir*Math.sin(ang),Math.cos(ang)];
   const k=flag(a),h=FS(big)/48*k.height,w=k.width/k.height*h*Math.max(.03,turn),gap=24*z*Math.max(.1,turn),tail=[p[0]-T[0]*len*a.tl,p[1]+T[1]*len*a.tl];a.x3=a.x3||gltex(k,false);
   C.fl[i]=[tail[0]+back[0]*(gap+w/2),tail[1]-back[1]*(gap+w/2),w/2,h*.6+Math.abs(back[1])*w/2,-1e9];
-  // 병이나 병 이름과 겹치는 동안에는 흐려진다
   const F=C.fl[i],near=(x,y,W2,H2)=>Bs.some(v=>Math.abs(v.p[0]-x)<W2+Math.max(v.w,34)&&y+H2>v.p[1]-v.R&&y-H2<v.p[1]+v.R+(LG==='en'?22:36)),hush=near(F[0],F[1],F[2],F[3]);a.fd=(a.fd??1)+((hush?.48:1)-(a.fd??1))*.06;
   const L=len+gap+w,m=[p[0]+back[0]*(L/2-len/2),p[1]-back[1]*(L/2-len/2)];C.ads[i]=[m[0],m[1],L/2,Math.max(24,Math.abs(back[1])*L/2+12)];
   const TL=T.map(v=>v*len),UL=U.map(v=>v*len),RL=R.map(v=>v*len);
@@ -870,10 +1299,8 @@ function ship(g,a,i,pr,uh,big){
   const p=pr(...way(a)),q=pr(...way(a,.02*Math.sign(a.w))),vx=q[0]-p[0],vy=q[1]-p[1],dir=vx<0?-1:1,turn=Math.min(1,Math.abs(vx)/(.02*uh*C.zoom*.75)),ang=dir*Math.max(-.3,Math.min(.3,Math.atan2(vy,Math.abs(vx)+.3))),z=Math.max(.85,Math.min(1.2,p[2]))*(big?1.02:.765);
   const k=flag(a),W2=k.width*FS(big)/48/z*turn,H2=k.height*FS(big)/48/z,wob=(x)=>Math.sin(x*.035-C.st*.004)*2.6*Math.min(1,x/50);
   g.save();g.translate(p[0],p[1]);g.rotate(ang);g.scale(z,z);
-  // 줄과 현수막: 글자는 늘 왼쪽에서 오른쪽으로 읽힌다
   const gap=30*Math.max(.35,turn);g.strokeStyle='#fff9';g.lineWidth=1;g.beginPath();g.moveTo(-dir*14*turn,0);g.lineTo(-dir*gap,-H2/2+3);g.moveTo(-dir*14*turn,0);g.lineTo(-dir*gap,H2/2-3);g.stroke();
   const n=Math.max(1,Math.ceil(W2/4)),sw=k.width/n,dw=W2/n;for(let j=0;j<n;j++){const x=dir>0?-gap-W2+j*dw:gap+j*dw,far=dir>0?W2-j*dw:j*dw;g.drawImage(k,j*sw,0,sw,k.height,x,-H2/2+wob(far),dw+.6,H2)}
-  // 인공위성
   g.scale(dir*Math.max(.35,turn),1);g.fillStyle='#26304f';g.strokeStyle='#9aa3b5';g.lineWidth=.8;for(const y of[-34,12]){g.fillRect(-7,y,14,22);g.strokeRect(-7,y,14,22)}g.fillStyle='#c98a35';g.fillRect(-11,-8,20,16);g.fillStyle='#e8e8e4';g.fillRect(9,-9,4,18);g.restore();
   const len=(gap+W2)*z;C.ads[i]=[p[0]-dir*len/2+dir*10*z,p[1]-dir*Math.sin(ang)*len/2,len/2+16*z,24*z]}
 function grid2(g,w,h,x0,y0,st){
@@ -886,45 +1313,35 @@ function sky(now=0){
   const g=el.getContext('2d'),dt=Math.max(0,Math.min(50,now-C.t)),dr=Math.max(0,Math.min(250,now-C.t)),turn=C.idle&&S.d3&&!S.open;C.t=now;g.setTransform(dpr,0,0,dpr,0,0);
   if(turn&&!calm)C.ty+=dr*.0000175;if(!calm&&S.d3)C.st+=dt;
   const e=calm?1:1-Math.exp(-dt*.008);if(S.open)C.pick=S.open;C.sel+=((S.open?1:0)-C.sel)*e;C.yaw+=(C.ty*C.tf-C.yaw)*e;C.pitch+=(C.tp*C.tf-C.pitch)*e;C.f+=(C.tf-C.f)*e;
-  // 떠 있는 메뉴와 상세 창을 뺀 자리에 지도를 맞춘다. 채팅은 지도 위를 덮기만 하고, 여닫아도 지도는 그대로 둔다
   const box0=el.getBoundingClientRect(),sh=$('.sheet'),hud=$('.hud'),foot=$('.foot'),T=hud?hud.getBoundingClientRect().bottom-box0.top:0;let cov=S.d3?box0.bottom-(foot||$('#gnb')).getBoundingClientRect().top:0,side=0;
   if(sh){const b=sh.getBoundingClientRect();if(b.width<w*.6)side=S.open?w-(b.left-box0.left):0;else cov=Math.max(cov,box0.bottom-b.top);if(sh.classList.contains('more')&&C.hold)[cov,side]=C.hold;else C.hold=[cov,side]}const tk=$('.foot .tick');if(tk&&w>=900&&S.d3)cov-=tk.offsetHeight+16;const lf=S.d3&&w>=1100&&!S.open?130:0;C.lf=calm?lf:(C.lf??lf)+(lf-(C.lf??lf))*e;
   if(calm||C.cov<0){C.cov=cov;C.side=side}C.cov+=(cov-C.cov)*e;C.side+=(side-C.side)*e;const vh=h-T-C.cov,vw=w-C.side;
   g.fillStyle='#000';g.fillRect(0,0,w,h);
-  // 가로·깊이 축(uh)과 세로 축(uy)을 따로 늘려 화면을 넓게 쓴다
   const cy=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch),HB=Math.min(vw*.56,vh*.92),H3=Math.min(vw*(vw<900?.5:.46),vh*1.2),V3=vh*(vw<900?.46:.46),uh=H3+(vw*.37-H3)*(1-C.f),uy=V3+(vh*.37-V3)*(1-C.f),SS=Math.max(uh,uy),D=4.2,sel=S.open&&by(S.open),th=S.d3&&sel?-(sel.x*cy+sel.z*sy)/5*uh*.85*C.zoom:0;C.hx+=(th-C.hx)*e;const bx=vw/2+C.lf+C.hx,tv=S.d3?(sel?sel.y/5*cp:C.tv):0;C.uy=uy;C.v+=(tv-C.v)*e;const by0=T+vh*(.5+.02*C.f)-(vw<900?4*C.f:0)+C.v*uy*C.zoom-(vw<900?C.sel*C.f*(LG==='en'?8:24):0);
-  // 평면 지도: (mx, my)는 화면 가운데에 오는 지도 위치. 고른 위스키가 화면 밖이면 그쪽으로 옮긴다
   Object.assign(C,{uh,vw,vh,bx,by:by0});
   if(!S.d3){if(S.open!==C.seen){C.seen=S.open;if(sel&&(Math.abs(sel.x/5-C.mx)*uh*C.zoom>vw*.44||Math.abs(sel.y/5-C.my)*uy*C.zoom>vh*.4))C.go=keep(sel.x/5,sel.y/5,C.zoom)}
     const q=C.go;if(q){C.mx+=(q.x-C.mx)*e;C.my+=(q.y-C.my)*e;C.zoom+=(q.z-C.zoom)*e;if(Math.abs(q.x-C.mx)+Math.abs(q.y-C.my)+Math.abs(q.z-C.zoom)<.004){C.mx=q.x;C.my=q.y;C.zoom=q.z;C.go=null}}}
   const X0=bx-C.mx*uh*C.zoom*(1-C.f),Y0=by0+C.my*uy*C.zoom*(1-C.f);
   const pr=(x,y,z)=>{x*=uh;y*=uy;z*=uh;const X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cp-Z*sp,Q=y*sp+Z*cp,k=(1+C.f*(D/(D-Math.min(2.4,Q/SS*.9))-1))*C.zoom;return[X0+X*k,Y0-Y*k,k,Q]};
-  // 평면 지도는 3D와 확실히 구분되게 밝은 회색 격자 위에 그린다. 격자는 지도와 함께 움직인다
   const lite=C.f<.5,GO=lite?'#0b66d0':'#4da3ff';
   if(!lite)space(g,w,h,cy,sy,cp,sp,uy,now);
   else grid2(g,w,h,X0,Y0,uh*.2*C.zoom);
   g.textAlign='center';g.lineJoin='round';const F=(n,b=400)=>g.font=`${b} ${n}px ${FF()}`;F(13);
   const box=[],free=(x,y,W2)=>!box.some(b=>Math.abs(b[0]-x)<(b[2]+W2)/2+4&&Math.abs(b[1]-y)<17);
   const word=(t,x,y,c='#fff',must,pin)=>{if(x<-20||x>vw+20||y<T-10||y>h+10)return true;const W2=g.measureText(t).width;x=Math.max(W2/2+8,Math.min(vw-W2/2-8,x));if(pin||!S.d3)y=Math.max(T+14,Math.min(h-Math.max(C.cov,30)-6,y));if(!must&&!free(x,y,W2))return false;box.push([x,y,W2]);ink(t,x,y,c);return true};
-  // 굵어 보이지 않게 테두리 대신 옅은 그림자만 쓴다
   const ink=(t,x,y,c)=>{g.save();g.shadowColor=lite?'#eceef1':'#000';g.shadowBlur=3*dpr;g.fillStyle=c;g.fillText(t,x,y);if(lite)g.fillText(t,x,y);g.restore()};
-  // 병 이름: 윗줄 영어(보통 굵기), 아랫줄 고른 언어(얇고 작게)
   const plate=(o,x,y,must)=>{const n=NM[o.n],a=n?n[0]:o.n,b=n&&LG!=='en'&&wn(o.n)!==a?wn(o.n):'',z=o===open?14:vw<600?11:12,z2=o===open?11.5:vw<600?10:10.5;F(z,500);const wa=g.measureText(a).width;F(z2,300);const wb=b?g.measureText(b).width:0,W2=Math.max(wa,wb);if(x<-20||x>vw+20||y<T-10||y>h+10)return true;
     x=Math.max(W2/2+8,Math.min(vw-W2/2-8,x));if(!S.d3)y=Math.max(T+14,Math.min(h-Math.max(C.cov,30)-(b?20:6),y));if(!must&&!(free(x,y,wa)&&(!b||free(x,y+14,wb))))return false;box.push([x,y,wa]);if(b)box.push([x,y+14,wb]);
     F(z,500);ink(a,x,y,lite?'#15171b':'#e4e4e4');if(b){F(z2,lite?400:300);ink(b,x,y+14,lite?'#43474f':'#bdbdbd')}return true};
-  // 축: 화면 밖으로 나가면 이름은 화면 가장자리에 둔다
   const A=1+.9*C.f,ax=[[[-A,0,0],[A,0,0],'라이트','리치'],[[0,-1.02-1.1*C.f,0],[0,1.02+1.1*C.f,0],'섬세','스모키']];if(C.f>.05)ax.push([[0,0,-A],[0,0,A],'달콤','스파이시']);
   const o0=pr(0,0,0),edge=p=>{let t=1;const lim=(o,q,a,b)=>{if(q>b)t=Math.min(t,(b-o)/(q-o));if(q<a)t=Math.min(t,(o-a)/(o-q))};lim(o0[0],p[0],16+C.lf*2.7,vw-16);lim(o0[1],p[1],T+16,T+vh-10);return[o0[0]+(p[0]-o0[0])*t,o0[1]+(p[1]-o0[1])*t]};
   const names=[];ax.forEach(([a,b,m,n],i)=>{const p=pr(...a),q=pr(...b),al=i===2?C.f:1;for(const[e0,t]of[[p,m],[q,n]]){const l=g.createLinearGradient(o0[0],o0[1],e0[0],e0[1]);const rgb=lite?'70,76,88':'255,255,255';l.addColorStop(0,`rgba(${rgb},${(lite?.8:.5)*al})`);l.addColorStop(1,`rgba(${rgb},${(lite?.5:.16)*al})`);g.strokeStyle=l;g.lineWidth=1;g.beginPath();g.moveTo(o0[0],o0[1]);g.lineTo(e0[0],e0[1]);g.stroke();
     if((i<2||C.f>.5)&&Math.hypot(e0[0]-o0[0],e0[1]-o0[1])>50){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),z=S.d3?edge(e0):i?[cl(o0[0],vw*.32,vw*.6),o0[0]>0&&o0[0]<vw?cl(e0[1],T+16,T+vh-10):e0[1]>o0[1]?T+vh-10:T+16]:[o0[1]>T&&o0[1]<T+vh?cl(e0[0],16,vw-16):e0[0]>o0[0]?vw-16:16,cl(o0[1],T+vh*.3,T+vh*.7)];names.push([t,z[0],z[1]+(i===1&&e0[1]>o0[1]?(S.d3?4:18):i||S.d3?-8:5),i||S.d3?0:e0[0]>o0[0]?1:-1])}}
     if(C.f>.3){g.fillStyle=`rgba(255,255,255,${.4*C.f})`;for(let t=-1;t<=1.01;t+=.2){if(Math.abs(t)<.05)continue;const d=pr(i===0?t:0,i===1?t:0,i===2?t:0);g.beginPath();g.arc(d[0],d[1],Math.min(2.2,1.3*d[2]),0,7);g.fill()}}});
   const open=S.open&&by(S.open),kin=open&&open.c>=1?near(open):[],L=W.filter(o=>o.c>=1);
-  // 병 크기는 5단계로 고정한다. 등록이 아무리 많아도 '갤런'보다 커지지 않는다
   const unit=S.d3?21*Math.max(1,Math.min(1.55,HB/235)):20;
   const P=L.map(o=>{const born=!calm&&S.fresh===o.n?Math.max(0,Math.min(1,(now-C.born)/900)):1,p=pr(o.x/5,o.y/5,o.z/5),q=shape(o),H=unit*LV[lv(o)][2]*(o.n===C.pick?1+C.sel*(LV[lv(o)][2]<.8?1.8:1.2):1)*(born<1?born*(1.8-.8*born)+.001:1),w0=H*q[3]*p[2];
     return{o,p,H,born,c:[o.x/5*uh,o.y/5*uy,o.z/5*uh],w:w0,R:H*p[2]*Math.abs(cp)+w0*Math.abs(sp),off:!!(S.reg&&o.r!==S.reg||open&&o!==open&&!kin.includes(o))}}).sort((a,b)=>a.p[3]-b.p[3]);
-  // 보이는 범위에서 등록이 많은 순서로 병이 되고, 나머지는 별로 남는다. 확대하면 다시 고른다
-  // 앞 순위는 이름이 붙은 병, 다음 순위는 이름 없는 작은 병. 확대하면 병보다 간격이 더 벌어진다
   const GLOW=vw<600?3.4:4.5,nName=vw<600?9:vw<1000?14:18,nBot=Math.round(nName*2.2),near1=C.zoom>1?C.zoom**-.6:1;let morph=false;
   P.filter(v=>!v.off&&v.p[0]>-20&&v.p[0]<vw+20&&v.p[1]>T-20&&v.p[1]<T+vh+20).sort((a,b)=>b.o.c-a.o.c).forEach((v,i)=>v.rk=i);
   for(const v of P){const to=v.o===open||kin.includes(v.o)||S.fresh===v.o.n||v.rk<nName?1:v.rk<nBot?.55:0;v.o.b??=to;v.o.b+=(to-v.o.b)*e;if(Math.abs(to-v.o.b)<.01)v.o.b=to;else morph=true;v.b=v.o.b;const k=Math.max(.001,v.b*near1);v.H*=k;v.w=Math.max(5,v.w*k);v.R=Math.max(5,v.R*k)}
@@ -940,16 +1357,12 @@ function sky(now=0){
     if(born<1){g.strokeStyle=lite?GO:'#fff';g.lineWidth=2;g.globalAlpha=1-born;g.beginPath();g.arc(p[0],p[1],R+born*60,0,7);g.stroke()}
     C.hit.push([o,p[0],p[1],off,R,bw])}
   g.globalAlpha=1;if(!M3)fly(false);
-  // 축 이름은 축 끝에 고정한다. 병이나 점을 피해 움직이지 않고, 병 이름이 축 이름을 피한다
   F(13);for(const[t,x,y,side]of names){const l=tr(t),W2=g.measureText(l).width,X=Math.max(W2/2+8,Math.min(vw-W2/2-8,x+side*(W2/2+8)));if(!S.d3||free(X,y,W2)){g.fillStyle=lite?'#dcdee2e0':'#000000a8';g.beginPath();g.roundRect(X-W2/2-4,y-14,W2+8,19,4);g.fill()}word(l,X,y,lite?'#3a3e46':'#c4c4c4',!S.d3,1)}
-  // 큰 병 이름부터 자리를 잡는다
   for(const{o,p,R,off,rk}of[...PB].sort((a,b)=>(b.o===open)-(a.o===open)||(a.rk??999)-(b.rk??999)))if(!off&&(o===open||kin.includes(o)||rk<nName)){F(12,500);const two=LG!=='en'&&NM[o.n]?14:0,lw=g.measureText(NM[o.n]?.[0]||o.n).width*.3,on=(x,y,e=0)=>PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-x)<v.w+e&&Math.abs(v.p[1]-y)<v.R*.95+two/2),lo=p[1]+R+(o===open?30:16),hi=p[1]-R-7-two;if(o===open)plate(o,p[0],lo,1);else if(!PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-p[0])<v.w&&Math.abs(v.p[1]-p[1])<v.R*.95))(!on(p[0],lo-4+two/2,lw)&&plate(o,p[0],lo))||(!on(p[0],hi-4+two/2,lw)&&plate(o,p[0],hi))||rk<4&&plate(o,p[0],lo)}
   if(S.fresh&&now-C.born>900)S.fresh=null;
   if(!calm&&(turn||S.d3||C.go||S.fresh||morph||Math.abs(C.ty*C.tf-C.yaw)+Math.abs(C.tp*C.tf-C.pitch)+Math.abs(C.tf-C.f)+Math.abs(tv-C.v)+Math.abs((S.open?1:0)-C.sel)+Math.abs(th-C.hx)/100+(Math.abs(cov-C.cov)+Math.abs(side-C.side))/100>.002))kick();
 }
-// 지도 메뉴나 로고를 누르면 정면 각도로 돌아간다. 고른 산지는 그대로 두고, 가까운 쪽으로 돌아 여러 바퀴 돌지 않게 한다
 function front(){const T=Math.PI*2,y=-.035;C.ty=y+(S.d3?Math.round((C.yaw-y)/T)*T:0);C.tp=.06;C.tv=0;C.idle=true;if(!S.d3&&C.f<.05)C.go={x:0,y:0,z:1};else{C.zoom=1;C.mx=C.my=0;C.go=null}}
-// 평면 지도 이동: 위스키가 없는 바깥까지 나가지 않게 막고, 확대는 가리킨 자리를 기준으로 한다
 function keep(x,y,z){const a=Math.max(0,1-.3*C.vw/C.uh/z),b=Math.max(0,1-.3*C.vh/C.uy/z);return{x:Math.max(-a,Math.min(a,x)),y:Math.max(-b,Math.min(b,y)),z}}
 function aim(p,z){z=Math.max(1,Math.min(7,z));const k=1/C.zoom-1/z;return keep(C.mx+(p[0]-C.bx)/C.uh*k,C.my+(C.by-p[1])/C.uy*k,z)}
 function put(q){C.mx=q.x;C.my=q.y;C.zoom=q.z;C.go=null}
@@ -961,7 +1374,7 @@ function drawMap(){
   const at=e=>{const b=el.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);on.set(e.pointerId,at(e));if(on.size===1)moved=0;gap=0;C.idle=false;C.go=null};
   el.onpointermove=e=>{const a=on.get(e.pointerId);if(!a)return;const b=at(e);on.set(e.pointerId,b);
-    if(on.size===2){const[p,q]=[...on.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(gap){if(S.d3)C.zoom=Math.max(.7,Math.min(7,C.zoom*d/gap));else{slide(m[0]-mid[0],m[1]-mid[1]);put(aim(m,C.zoom*d/gap))}}gap=d;mid=m;moved=99}
+    if(on.size===2){const[p,q]=[...on.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(gap){if(S.d3)C.zoom=Math.max(.7,Math.min(7,C.zoom*d/gap));else{slide(m[0]-mid[0],m[1]-mid[1]);put(aim(m,C.zoom*d/gap))}}gap=d;mid=m;moved=99}
     else{moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(S.d3&&moved>5){C.ty+=(b[0]-a[0])*.009;C.tp=Math.max(-1,Math.min(1,C.tp+(b[1]-a[1])*.0025));C.tv=Math.max(-.9,Math.min(.9,C.tv+(b[1]-a[1])/C.uy/C.zoom))}else if(!S.d3&&moved>5)slide(b[0]-a[0],b[1]-a[1])}kick()};
   el.onpointerup=el.onpointercancel=e=>{const p=at(e);on.delete(e.pointerId);gap=0;if(!on.size)C.idle=true;if(e.type==='pointerup'&&moved<6){const n=C.hit.filter(v=>!v[3]||S.open).map(v=>[Math.hypot(Math.max(0,Math.abs(v[1]-p[0])-v[5]),Math.max(0,Math.abs(v[2]-p[1])-v[4])),v[0]]).sort((a,b)=>a[0]-b[0])[0];const o=n&&n[0]<18?n[1].n:null,k=C.tap,now=performance.now();C.tap=!S.d3&&!o?[now,...p]:null;if(C.tap&&k&&now-k[0]<350&&Math.hypot(k[1]-p[0],k[2]-p[1])<30){C.tap=null;C.go=aim(p,C.zoom*2);kick()}const ad=S.open?-1:C.ads.findIndex(v=>v&&Math.abs(v[0]-p[0])<v[2]&&Math.abs(v[1]-p[1])<v[3]);if(ad>=0&&!(n&&n[0]===0)){S.ad=ad;render()}else if(o!==S.open||S.ad!=null){S.open=o;S.ad=null;render()}}};
   el.onwheel=e=>{e.preventDefault();const z=C.zoom*Math.exp(-e.deltaY*.001);if(S.d3)C.zoom=Math.max(.7,Math.min(7,z));else put(aim(at(e),z));kick()};
@@ -972,7 +1385,6 @@ const hits=q=>{const k=key(q);if(!k)return'';const l=W.filter(w=>found(w,k)).sli
 function mini(el,pts){
   const w=el.clientWidth,h=el.clientHeight,bx=[];el.setAttribute('viewBox',`0 0 ${w} ${h}`);
   el.innerHTML=dash(w,h)+pts.map(p=>{const[x,y]=pos(p,w,h),tw=[...(p.t||'')].reduce((n,k)=>n+(k>'\u2fff'?12:7.5),0),lx=Math.max(tw/2+4-x,Math.min(0,w-4-tw/2-x)),sd=!p.all&&pts.some(a=>a.all&&Math.hypot(a.x-p.x,a.y-p.y)<2.5);
-    // 이름 자리는 아래, 위, 오른쪽, 왼쪽 순서로 보고 다른 이름·점·위아래 축 이름과 겹치지 않는 첫 자리에 둔다
     const c=[[lx,p.all?33:28],[lx,p.all?-20:-16],[18+tw/2,4],[-18-tw/2,4]];if(sd)c.unshift(c.splice(2,1)[0]);
     const bad=([a,b])=>{const X=x+a,Y=y+b;return X-tw/2<4||X+tw/2>w-4||((Y>h-26||Y<34)&&Math.abs(X-w/2)<tw/2+64)||bx.some(q=>Math.abs(q[0]-X)<(q[2]+tw)/2+6&&Math.abs(q[1]-Y)<17)||pts.some(o=>{if(o===p)return;const[u,v]=pos(o,w,h);return Math.abs(u-X)<tw/2+8&&Math.abs(v-Y+5)<11})};
     const[a,b]=c.find(q=>!bad(q))||c[0];bx.push([x+a,y+b,tw]);
@@ -983,17 +1395,14 @@ const MI={"open_in_new":"M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T20
 const ico=(n,c='')=>`<svg class="mi ${c}" viewBox="0 -960 960 960" aria-hidden="true"><path d="${MI[n]}"/></svg>`;
 const mag=ico('search'),xx=ico('close');
 const lang=()=>`<span class="lg"><button id="lang" aria-haspopup="true" aria-expanded="${!!S.lm}" aria-label="${tr('언어')}: ${LANGS[LG][1]}">${LANGS[LG][0]}</button>${S.lm?`<span class="lm">${Object.entries(LANGS).map(([k,[c,t]])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===LG}"><span>${t}</span><small>${c}</small></button>`).join('')}</span>`:''}</span>`;
-// 노트 화면 아래 안내: 누르는 횟수의 뜻
 const how=(hasA,hasB)=>{const p=S.part,
   tap=p==='fin'?'':`<h2>${tr(p==='aroma'?'향이 진할수록 더 눌러주세요':'맛이 진할수록 더 눌러주세요')}</h2><p class="eg">${tr(p==='aroma'?'위에서 느낀 향을 찾아 누르면 돼요. 피트 향을 예로 들면 이래요.':'위에서 느낀 맛을 찾아 누르면 돼요. 단맛을 예로 들면 이래요.')}</p><ol class="tap">${(p==='aroma'?[['1번 누르기','피트 향이 은은하게 났어요.',1],['2번 누르기','피트 향이 아주 진하게 났어요.',2],['3번 누르기','피트 향은 안 났어요. 선택이 지워져요.',0]]:[['1번 누르기','단맛이 은은하게 느껴졌어요.',1],['2번 누르기','단맛이 아주 진하게 느껴졌어요.',2],['3번 누르기','단맛은 안 느껴졌어요. 선택이 지워져요.',0]]).map(([n,t,k])=>`<li><em data-s="${k}">${tr(p==='aroma'?'피트':'단맛')}${k===2?` <small>${tr('강하게')}</small>`:''}</em><span><b>${tr(n)}</b>${tr(t)}</span></li>`).join('')}</ol>`;
   return tap?`<section class="how">${tap}</section>`:hasA&&hasB?'':`<p class="must">${tr('향과 무게감을 골라야 등록할 수 있어요.')}</p>`};
 const P={aroma:'향',taste:'맛',fin:'피니시'},ASK={aroma:'어떤 향이 났나요?',taste:'어떤 맛이 느껴졌나요?',fin:'피니시는 어땠나요?'};
-// 띄어쓰기와 '년' 표기가 달라도 같은 위스키로 본다
 const nk=t=>key(t).replace(/(\d)(년산?|年|yo|years?(old)?)/g,'$1'),names=w=>[w.n,...(NM[w.n]||[])].map(nk),same=(w,q)=>names(w).includes(nk(q)),rg=w=>tr(w.u?'산지 확인 중':REG[w.r][0]);
 const like=q=>{const k=nk(q);return k.length<2?'':(l=>l.length?`<h2>${tr('혹시 이 위스키인가요?')}</h2><ul class="list">${l.map(w=>`<li><button data-w="${esc(w.n)}"><b>${esc(wn(w.n))}</b><small>${rg(w)}</small></button></li>`).join('')}</ul>`:'')(W.filter(w=>names(w).some(t=>t.includes(k)||k.includes(t))).slice(0,3))},ready=()=>S.nn.trim()&&S.nr&&!W.some(w=>same(w,S.nn));
 const chev=ico('chevron_right','ch');
 const item=(w,end,mine)=>`<li><button data-w="${esc(w.n)}"><span class="nm"><b>${esc(wn(w.n))}</b><small><i class="dot" style="background:${REG[w.r][1]}"></i>${rg(w)}${mine?`<em>${tr('내가 등록함')}</em>`:''}</small></span>${end}${chev}</button></li>`;
-// 목록 정렬과 필터. 맛 조건은 지도의 세 축을 그대로 쓰고, 가운데(±1)에 있는 위스키는 어느 쪽에도 넣지 않는다
 const SO={c:'기록 많은 순',h:'지금 인기순',n:'이름순'},FA=[['y','향','섬세','스모키'],['z','맛','달콤','스파이시'],['x','무게감','라이트','리치']];
 const nof=()=>{S.fl={};S.mf=''},fcount=()=>FA.filter(([k])=>S.fl[k]).length+(S.me&&S.mf?1:0);
 const pick=q=>{const k=key(q),H=Object.entries(HOT).sort((a,b)=>b[1][0]-a[1][0]).map(x=>x[0]),h=w=>H.length-(H.indexOf(w.n)+1||H.length+1);return W.filter(w=>found(w,k)&&(!S.ar||w.r===S.ar&&!w.u)&&FA.every(([a])=>!S.fl[a]||w[a]*S.fl[a]>=1)&&(!S.me||!S.mf||!!my[w.n]===(S.mf==='y'))).sort((a,b)=>S.so==='n'?wn(a.n).localeCompare(wn(b.n),LG,{numeric:true}):(S.so==='h'?h(b)-h(a):0)||b.c-a.c)};
@@ -1006,18 +1415,15 @@ const seg=(k,h,o,v)=>`<div class="fg"><h3>${tr(h)}</h3><div class="seg">${o.map(
 const nshow=()=>{const n=pick(S.q).length;return n?tr('위스키 {n}종 보기',{n}):tr('조건에 맞는 위스키가 없어요.')};
 const filts=()=>`<h2 id="authh">${tr('필터')}</h2>${FA.map(([k,h,a,b])=>seg(k,h,[['','전체'],['-1',a],['1',b]],String(S.fl[k]||''))).join('')}${S.me?seg('m','내 기록',[['','전체'],['n','아직 안 한 것'],['y','기록한 것']],S.mf):''}<div class="fb"><button data-clr="f">${tr('초기화')}</button><button class="go" id="fok">${nshow()}</button></div>`;
 const refil=()=>{$('#rows').innerHTML=rows(S.q);document.querySelectorAll('#auth [data-fk]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fv===(x.dataset.fk==='m'?S.mf:String(S.fl[x.dataset.fk]||''))));const o=$('#fok');if(o){o.textContent=nshow();o.disabled=!pick(S.q).length}};
-// 채팅(예시). 누구나 쓴다. 로그인 전에는 온더락+번호, 로그인하면 별명. 이름은 글을 쓴 때의 것으로 남고, 쓴 글은 이 화면에만 남는다. 메시지는 쓴 사람의 언어 그대로 둔다
 let NICK='느긋한오크통27';const NO=45,meName=()=>S.me?NICK:tr('온더락{n}',{n:NO});
 const CH=[[27,'라프로익 처음 마셨는데 진짜 소독약 향이 나요 ㅋㅋ'],['피트사냥꾼','저도 그랬는데 세 번째부터 좋아졌어요'],[52,'맥캘란12는 왜 의견이 갈려요?'],['sys','글렌피딕12'],[14,'스파이시하게 느낀 분이 꽤 많더라고요'],[31,'Any easy pick from the light side?'],['피트사냥꾼','글렌피딕12부터 드셔보세요'],[63,'角瓶はハイボールがいちばん好きです']],
  LATER=[['sys','발베니12 더블우드'],[19,'오반14 드셔보신 분 노트 좀 더해주세요!'],[52,'탈리스커10이 조니워커 옆인 게 신기하네요'],['sys','라프로익10']];
-// 지금 인기 있는 위스키: 최근 7일 기록 수 순서. 숫자는 예시 [최근 7일 기록, 어제 순위(0은 새로 진입)]
 const HOT={'라프로익10':[48,3],'발베니12 더블우드':[47,1],'산토리 가쿠빈':[41,2],'맥캘란12 셰리오크':[36,8],'글렌드로낙12':[33,4],'아드벡10':[28,5],'탈리스커10':[28,0],'와일드 터키 101':[22,6],'히비키 하모니':[19,9],'글렌피딕12':[19,7],'메이커스 마크':[17,10],'몽키 숄더':[15,11]};
 const hot=n=>{(HOT[n]??=[0,0])[0]++},rank=()=>Object.entries(HOT).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10).map(([n,[,p]],i)=>({n,i:i+1,d:p?p-i-1:null}));
 const mvt=d=>d==null?'<i class="mv new">NEW</i>':d?`<i class="mv ${d>0?'up':'down'}" role="img" aria-label="${tr(d>0?'{n}계단 상승':'{n}계단 하락',{n:Math.abs(d)})}">${ico(d>0?'arrow_drop_up':'arrow_drop_down')}${Math.abs(d)}</i>`:`<i class="mv" role="img" aria-label="${tr('순위 그대로')}">–</i>`;
 const rkrow=v=>`<b>${v.i}</b><span>${esc(wn(v.n))}</span>${mvt(v.d)}`;
 const hots=()=>{const l=rank();return S.top?`<section class="top10" aria-label="${tr('지금 인기 있는 위스키')}"><header><span>${tr('지금 인기 있는 위스키')}<small>${tr('최근 7일 기록 순 · 예시')}</small></span><button class="x" id="rk" aria-expanded="true" aria-label="${tr('순위 접기')}">${ico('keyboard_arrow_down')}</button></header><ol>${l.map(v=>`<li><button data-open="${esc(v.n)}">${rkrow(v)}</button></li>`).join('')}</ol></section>`
   :`<button class="hot" id="rk" aria-expanded="false"><small>${tr('지금 인기 있는 위스키')}</small><span class="roll"><span class="rl">${rkrow(l[S.ni%l.length])}</span></span>${ico('keyboard_arrow_up','ud')}</button>`};
-// 실시간 검색어처럼 3초마다 다음 순위로 넘긴다. 멈추기를 눌렀거나 가리키고 있으면 쉰다
 setInterval(()=>{const h=$('.hot');if(!h||calm||h.matches(':hover,:focus-visible'))return;const l=rank(),o=h.querySelector('.rl:not(.out)');S.ni=(S.ni+1)%l.length;h.querySelectorAll('.out').forEach(e=>e.remove());o.classList.remove('in');o.classList.add('out');o.insertAdjacentHTML('afterend',`<span class="rl in">${rkrow(l[S.ni])}</span>`)},3000);
 const chatOn=()=>S.chat??innerWidth>=900,who=m=>typeof m[0]==='string'?esc(m[0]):m[2]||tr('온더락{n}',{n:m[0]||NO}),sysm=m=>`<b>${esc(wn(m[1]))}</b> ${tr(m[2]?'첫 기록이 추가되었습니다.':'새로운 기록이 추가되었습니다.')}`,line=m=>m[0]==='sys'?`<li class="sys"><button data-open="${esc(m[1])}">${ico('add_location')}<span>${sysm(m)}</span></button></li>`:`<li${m[0]?'':' class="mine"'}><b>${who(m)}</b>${esc(m[1])}</li>`,last=()=>{const m=CH[CH.length-1];return m[0]==='sys'?`<em>${sysm(m)}</em>`:`<b>${who(m)}</b>${esc(m[1])}`};
 const talk=ico('chat_bubble');
@@ -1025,7 +1431,6 @@ const chat=()=>`<section class="chat" aria-label="${tr('채팅')}"><header><span
 const say=m=>{CH.push(m);const l=$('#clog'),t=$('.tick span');if(l){const end=!m[0]||l.scrollHeight-l.scrollTop-l.clientHeight<40;l.insertAdjacentHTML('beforeend',line(m));if(end)l.scrollTop=l.scrollHeight}if(t)t.innerHTML=last()};
 setInterval(()=>{if(LATER.length){const m=LATER.shift();if(m[0]==='sys')hot(m[1]);say(m)}},9000);
 document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=$('#cin'),t=i.value.trim();if(!t)return;i.value=S.cd='';say([0,t,S.me&&NICK]);i.focus()});
-// 처음 온 사람에게 한 번 저절로 열리고, 그 뒤에는 로고 아래 ? 로 다시 연다
 const seen=()=>{S.tip=false;try{localStorage.setItem('wp-guide','1')}catch{}};
 const guide=()=>`<section class="tip" id="tipbox" role="dialog" tabindex="-1" aria-labelledby="tiph"><div class="row"><h2 id="tiph">${tr('함께 만드는 위스키 세계관')}</h2><button class="x" id="tipx" aria-label="${tr('닫기')}">${xx}</button></div>
   <div class="tb"><p>${tr('위스키를 마시고 느낀 맛과 경험을 남겨주세요. 여러 사람의 위스키 기록이 모여 하나의 지도가 돼요.')}</p>
@@ -1033,38 +1438,30 @@ const guide=()=>`<section class="tip" id="tipbox" role="dialog" tabindex="-1" ar
   <h3>${tr('지도는 이렇게 봐요')}</h3><div class="gm">${[['스모키','연기 향'],['섬세','꽃, 과일 향'],['라이트','가벼운 맛'],['리치','묵직한 맛']].map(([a,b])=>`<p><b>${tr(a)}</b>${tr(b)}</p>`).join('')}${['b1','b2','b3'].map(c=>`<svg class="${c}" viewBox="0 0 12 32" aria-hidden="true"><path d="M4 0h4v9q4 2 4 6v15q0 2-2 2H2q-2 0-2-2V15q0-4 4-6Z" fill="currentColor"/></svg>`).join('')}</div>
   <ul>${['병이 클수록 기록이 많은 위스키예요.','가까이 있는 병끼리는 맛이 비슷해요.'].map(t=>`<li>${tr(t)}</li>`).join('')}</ul></div>
   <button class="go" data-tab="add">${tr('내 위스키 경험 기록하기')}</button></section>`;
-// 로그인: 시안에서는 누르면 로그인된 것으로 친다(실제 연동 없음)
 const GG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
 KK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.66l-.95 3.5c-.08.31.27.56.54.38l4.18-2.77c.51.05 1.04.08 1.57.08 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>';
 const auth=()=>`<p class="wm" id="authh" aria-label="WHISKY PLANET">WHISKY PLANE<svg class="lt" viewBox="0 0 84 72" aria-hidden="true"><path d="M0 0H84V15.5H50.5V72H33.500V15.5H0Z"/></svg></p><p class="cnt"><span class="num">${W.reduce((a,w)=>a+w.c,0).toLocaleString('en')}</span><span>${tr('위스키 기록이 모였어요')}</span></p><p class="why">${tr('로그인하면 내 기록을 지도에 올리고 계속 보관할 수 있어요.')}${S.auth==='save'?'<br>'+tr('입력한 내용은 그대로 남아 있어요.'):''}</p><div class="oa"><button data-oa="Google">${GG}${tr('Google로 계속하기')}</button><button data-oa="카카오">${KK}${tr('카카오로 계속하기')}</button></div>`;
-// 별명 규칙: 시안에서는 채팅 예시에 나온 별명만 중복으로 본다
 const nkerr=v=>{const t=v.trim();return !/^[\p{L}\p{N}]{2,12}$/u.test(t)?'2~12자, 글자와 숫자만 쓸 수 있어요.':/^(온더락|ontherocks|オンザロック)/i.test(t)?'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':t!==NICK&&CH.some(m=>m[0]===t)?'이미 다른 사람이 쓰는 별명이에요.':''};
 const rename=()=>`<h2 id="authh">${tr('별명 바꾸기')}</h2><p class="why">${tr('채팅에 이 이름으로 나와요.')}</p><form id="nf" novalidate><input id="nk" autocomplete="off" enterkeyhint="done" aria-label="${tr('새 별명')}" aria-describedby="nh" value="${esc(S.nk)}"><p id="nh" aria-live="polite">${tr('2~12자, 글자와 숫자만 쓸 수 있어요.')}</p><button class="go">${tr('저장하기')}</button></form>`;
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=$('#nk'),er=nkerr(i.value);if(er){$('#nh').textContent=tr(er);$('#nh').className='bad';i.setAttribute('aria-invalid','true');i.focus();return}NICK=i.value.trim();noauth()});
 document.addEventListener('input',e=>{if(e.target.id!=='nk')return;S.nk=e.target.value;$('#nh').textContent=tr('2~12자, 글자와 숫자만 쓸 수 있어요.');$('#nh').className='';e.target.removeAttribute('aria-invalid')});
-// 배너: 인기 1위, 의견이 가장 갈리는 위스키, 광고 자리. 병은 지도와 같은 3D 병을 정면으로 그린다
 const car=()=>{const a=by(rank()[0].n),b=[...W].filter(w=>w!==a).sort((x,y)=>y.s-x.s)[0],sl=(w,k,t)=>`<button class="bn" data-w="${esc(w.n)}"><span><small>${tr(k)}</small><b>${esc(wn(w.n))}</b><em>${tr(t)}</em><i>${tr('내 맛 기록하기')}${chev}</i></span><canvas data-bt="${esc(w.n)}" aria-hidden="true"></canvas></button>`;
   return `<section class="car" aria-label="${tr('추천 배너')}"><div id="car">${sl(a,'지금 인기 1위','마셔보셨나요?')}${sl(b,'의견이 갈려요','당신은 어느 쪽인가요?')}<div class="bn adb"><span><small>${tr('광고')}</small><b>${tr('광고 배너 자리')}</b><em>${tr('광고가 있을 때만 나와요')}</em></span></div></div><div class="dots">${[0,1,2].map(i=>`<button data-bn="${i}" aria-label="${tr('{n}번째 배너',{n:i+1})}" ${i===(S.bn||0)?'aria-current="true"':''}></button>`).join('')}</div></section>`};
 const pour=()=>document.querySelectorAll('[data-bt]').forEach(c=>{const o=by(c.dataset.bt),w=c.clientWidth,h=c.clientHeight,q=Math.min(3,Math.max(2,devicePixelRatio||1));if(!o||!w)return;c.width=w*q;c.height=h*q;const g=c.getContext('2d');
   if(M3){draw3([{o,p:[w/2,h/2,1,0],H:h*.48,c:[0,0,0],off:false}],w,h,q,{cy:1,sy:0,cp:1,sp:0,X0:w/2,Y0:h/2,D:4.2,S:h,f:0,zoom:1});g.drawImage(GLC,0,0,c.width,c.height)}else{g.scale(q,q);bottle(g,o,w/2,h/2,h*.48,0)}});
 const carTo=(i,q)=>{const c=$('#car');if(c)c.scrollTo({left:i*c.clientWidth,behavior:q||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 document.addEventListener('scroll',e=>{const c=e.target;if(c.id!=='car'||!c.clientWidth)return;const i=Math.round(c.scrollLeft/c.clientWidth);if(i===S.bn)return;S.bn=i;document.querySelectorAll('[data-bn]').forEach((d,j)=>j===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'))},true);
-// 5초마다 넘기고, 한 번이라도 직접 만지면 멈춘다
 for(const t of['pointerdown','wheel','focusin'])document.addEventListener(t,e=>{if(e.target.closest?.('.car'))S.held=true},{passive:true});
 setInterval(()=>{const c=$('#car');if(!c||S.held||S.auth||calm||document.hidden||c.matches(':hover'))return;carTo(((S.bn||0)+1)%3)},5000);
-// 위스키 상세: 맛 한 문장 → 또 마실 사람 → 한줄평. 밀어 올리면 자세히 본다
 const RP=[['언제 마셨나요?','예: 비 오는 날 천천히 마시기 좋았어요'],['어떻게 마셨나요?','예: 하이볼로 마시니 훨씬 부드러워요'],['무엇이 떠올랐나요?','예: 캠프파이어 옆에서 사과 먹는 느낌']],badrv=t=>/https?:|www\.|\.(com|net|kr|io)\b|(\d[\s-]?){9,}/i.test(t);
 const TYN=['싱글몰트','블렌디드','버번','테네시 위스키','블렌디드 몰트'];
 const josa=(t,a,b)=>{const c=t.charCodeAt(t.length-1)-0xAC00;return t+(c>=0&&c<11172&&c%28?a:b)};
-// 기록에서 많이 나온 단어 둘과 무게감 평균으로 만든다. 느낀 순서는 묻지 않으므로 쓰지 않는다
 const taste=o=>{const w=o.f.slice(0,2).map(([a])=>tr(a)),b=o.x<=-1?0:o.x>=1?2:1,lo=t=>t.toLowerCase();if(!w.length)return tr(['가벼운 편이에요.','무게감은 중간이에요.','묵직한 편이에요.'][b]);
   if(LG==='en')return `Mostly ${w.map(lo).join(' and ')}, ${['on the light side','medium in weight','on the rich side'][b]}.`;
   if(LG==='ja')return `${w.join('と')}をよく感じる、${['軽めの','中くらいの重さの','重めの'][b]}味わいです。`;
   return `${w.length>1?josa(w[0],'과','와')+' ':''}${josa(w[w.length-1],'이','가')} 많이 느껴지고, ${['가벼운 편이에요.','무게감은 중간이에요.','묵직한 편이에요.'][b]}`};
-// 또 마실 사람 비율과 단어 비율은 예시 값이다. 10명이 모이기 전에는 비율을 보여주지 않는다
 const again=o=>5+hash(o.n+'또')%5,pct=o=>o.f.map(([a],i)=>[a,[74,58,43,31][i]-hash(o.n+a)%9]);
 const DIR=[['x','가볍게 느낌','묵직하게 느낌'],['y','섬세하게 느낌','스모키하게 느낌'],['z','달콤하게 느낌','스파이시하게 느낌']],dirOf=m=>{const d=DIR.map(v=>[m[v[0]],v]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];return d[1][d[0]<0?1:2]};
-// 한줄평 예시 [별명, 내용, 느낀 쪽]. 쓴 사람의 언어 그대로 둔다
 const RV={
  '조니워커 그린':[['불멍좋아','캠프파이어 옆에서 사과 먹는 느낌','스모키하게 느낌'],['퇴근후한잔','하이볼로 마시니 훨씬 부드러워요','가볍게 느낌'],['밤의위스키','첫 모금은 셌는데 끝이 달았어요','스파이시하게 느낌']],
  '조니워커 블루':[['천천히한모금','아껴 마시고 싶은데 자꾸 손이 가요','묵직하게 느낌'],['PeatLover','Smoke first, then dark chocolate.','스모키하게 느낌']],
@@ -1091,8 +1488,6 @@ const detail=(o,on)=>{const m=S.more===o.n,R=revs(o.n),big=o.c>=10,eg=`<small>${
    <section><h3>${tr('이 위스키가 좋았다면')}</h3><div class="next">${near(o).map(w=>`<button data-open="${esc(w.n)}"><i class="dot" style="background:${REG[w.r][1]}"></i>${esc(wn(w.n))}</button>`).join('')}</div></section>
    <p class="mute cnt2">${tr('{n}명이 기록했어요',{n:o.c.toLocaleString()})}</p>`;
   return `<section class="sheet info2 ${m?'more':''}" aria-label="${esc(wn(o.n))}"><button class="grab" id="more" aria-expanded="${m}" aria-label="${tr(m?'간단히 보기':'자세히 보기')}"></button>${head}<div class="bd">${on?lead+(m?full():`<button class="peek" id="peek">${R.length?`<span>${rev(R[0])}</span>`:`<span class="mute">${tr('첫 한줄평을 남겨주세요.')}</span>`}<em>${tr(R.length?'한줄평 {n}개와 자세히 보기':'자세히 보기',{n:R.length})}${ico('keyboard_arrow_up')}</em></button>`):''}</div><button class="go" data-w="${esc(o.n)}">${tr(mine?'내 노트 고치기':'나도 기록하기')}</button></section>`};
-// 발견: 위스키 유튜브, 뉴스, 직접 쓴 글. 2026-12-25에 확인한 실제 영상과 기사다. 누르면 원래 페이지가 새 탭으로 열린다
-// 영상 [번호, 제목(올린 그대로), 채널, 날짜, 길이], 기사 [주소, 우리가 새로 쓴 제목, 매체, 날짜]
 const YT=[['imbqzcZn7dk','전국 157개 이마트·트레이더스 총집계! 2026 인기 위스키 TOP 10','주락이월드 / 14F','2026.12.23','17:03'],
  ['y5tA7n99Yw0','60만원 주고 살만할까? 와일드 터키 16년 리뷰','방구석주책','2026.08.28','14:36'],
  ['SqEL65De3qI','위스키 라벨, 아직도 제대로 못 읽으시나요? 고수들도 99% 헷갈리는 위스키 용어 총정리!!','주락이월드 / 14F','2026.06.21','16:39'],
@@ -1206,9 +1601,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else if(d.p)S.part=d.p;
   else if(b.id==='next'&&S.part!=='fin')S.part=S.part==='aroma'?'taste':'fin';
   else if(b.id==='next'){if(S.nw){W.push(S.nw);S.nw=null;S.q=''}
-    // 지도 위치는 모두의 노트 평균. 고치면 내 몫만 바꾼다
     const w=by(S.w),o=my[S.w],m=S.mine=keepNote();for(const k of['x','y','z'])w[k]=o?w[k]+(m[k]-o[k])/w.c:(w[k]*w.c+m[k])/(w.c+1);S.order=o?0:++w.c;my[S.w]=m;if(!o){hot(S.w);CH.push(['sys',S.w,w.c===1])}
-    if(w.c===1){w.x=m.x;w.y=m.y;w.z=m.z;w.f=[...Object.keys(m.a).slice(0,2).map(k=>[WORDS[k][0],1]),...Object.keys(m.t).slice(0,1).map(k=>[TW[k][0],1])]}S.last=S.w;S.sub='result'}
+    if(w.c===1){w.x=m.x;w.y=m.y;w.z=m.z;w.f=[...Object.keys(m.a).slice(0,2).map(k=>[WORDS[k][0],1]),...Object.keys(m.t).slice(0,1).map(k=>[TW[k][0],1])]}S.sub='result'}
   else if(b.id==='redo'){S.sub='note';S.part='aroma'}
   else if(b.id==='quit')S.sub=S.nw?'neww':null;
   else if(b.id==='tomap'){S.more=null;S.fresh=S.open=S.w;S.tab='map';S.sub=null}
@@ -1217,17 +1611,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else if(b.id==='chat')S.chat=!chatOn();
   else if(b.id==='move'){calm=!calm}
   else if(b.id==='find')S.find=!S.find;
-  else{if(b.closest('.yn'))b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  else return;
   render();if(b.id==='gear')$('#sback')?.focus({preventScroll:true});if(b.id==='sback')$('#gear')?.focus({preventScroll:true});if(b.id==='logout')$('.oa button')?.focus({preventScroll:true});if(b.id==='home')$('#home')?.focus({preventScroll:true});if(b.id==='tip'||b.id==='tipx')$(S.tip?'#tipbox':'#tip')?.focus({preventScroll:true});if(b.id==='lang'||d.l)$('#lang')?.focus({preventScroll:true});if(b.id==='move')$('#move')?.focus({preventScroll:true});if(b.id==='rk')$('#rk')?.focus({preventScroll:true});if(b.id==='chat')(chatOn()&&innerWidth>=900?$('#cin'):$('#chat'))?.focus({preventScroll:true});if(b.id==='find')(S.find?$('#mq'):$('#find')).focus();if(d.new)$('#nn')?.focus({preventScroll:true});const t=d.g&&$(`[data-g="${d.g}"]`)||d.k&&$(`[data-k="${d.k}"]`)||d.b&&$(`[data-b="${d.b}"]`)||d.f&&$(`[data-f="${d.f}"]`)||d.ag&&$(`[data-ag="${d.ag}"]`)||(b.id==='more'||b.id==='peek')&&$('#more')||d.tab&&$(`#gnb [data-tab="${d.tab}"]`);t?.focus({preventScroll:true});if('r' in d)$(`[data-r="${d.r}"]`)?.scrollIntoView({inline:'center',block:'nearest'})});
 render();
-// 산지 카테고리: 손가락은 브라우저가 밀어주고, 마우스는 끌기와 휠로 민다. 끌고 나서 뗀 자리는 누른 것으로 치지 않는다
 let rd=null;
 document.addEventListener('pointerdown',e=>{rd=null;if(e.pointerType==='mouse'&&e.button===0&&e.target.closest('.regs'))rd={x:e.clientX,l:$('.regs').scrollLeft,m:false}});
 document.addEventListener('pointermove',e=>{if(!rd||rd.up)return;const g=$('.regs'),dx=e.clientX-rd.x;if(!g||!(e.buttons&1)){rd=null;return}if(Math.abs(dx)>5)rd.m=true;if(rd.m){g.classList.add('drag');g.scrollLeft=rd.l-dx}});
 document.addEventListener('pointerup',()=>{$('.regs')?.classList.remove('drag');if(rd){const k=rd;k.up=true;setTimeout(()=>{if(rd===k)rd=null},60)}});
 document.addEventListener('click',e=>{const m=rd?.m;rd=null;if(m){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener('wheel',e=>{const g=e.target.closest?.('.regs');if(!g||g.scrollWidth<=g.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();g.scrollLeft+=e.deltaY},{passive:false});
-// 상세 창은 위로 밀면 펼치고 아래로 밀면 접는다. 밀고 나서 뗀 자리는 누른 것으로 치지 않는다
 let sd=null;
 document.addEventListener('pointerdown',e=>{sd=null;const k=e.target.closest('.info2');if(k&&e.button===0&&(!k.classList.contains('more')||e.target.closest('.grab,.hd')))sd={y:e.clientY,x:e.clientX}});
 document.addEventListener('pointerup',e=>{if(!sd||sd.done)return;if(!e.target.closest?.('.info2'))e.stopPropagation();const dy=e.clientY-sd.y,m=S.more===S.open;if(Math.abs(dy)<40||Math.abs(dy)<Math.abs(e.clientX-sd.x)||(m?dy<0:false)){sd=null;return}sd.done=true;setTimeout(()=>{sd=null},60);if(dy<0)S.more=S.open;else if(m)S.more=null;else S.open=null;render()},true);
