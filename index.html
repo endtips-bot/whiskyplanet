@@ -864,12 +864,9 @@ const I18={
 '10명 중 {n}명이 또 마시고 싶대요':['{n} in 10 would drink it again','10人中{n}人がまた飲みたいそうです'],
 '지금까지 {n}명이 기록했어요':['{n} notes so far','これまで{n}人が記録しました'],
 '{n}명이 기록했어요':['{n} notes','{n}人が記録しました'],
-'가볍게 느낌':['found it light','軽く感じた'],
-'묵직하게 느낌':['found it rich','重く感じた'],
-'섬세하게 느낌':['found it delicate','繊細に感じた'],
-'스모키하게 느낌':['found it smoky','スモーキーに感じた'],
-'달콤하게 느낌':['found it sweet','甘く感じた'],
-'스파이시하게 느낌':['found it spicy','スパイシーに感じた'],
+'오늘':['Today','今日'],
+'어제':['Yesterday','昨日'],
+'이틀 전':['2 days ago','2日前'],
 '내 한줄평':['My line','自分のひとこと'],
 '마셔본 사람들의 한줄평':['One-line reviews','飲んだ人のひとこと'],
 '아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.':['No lines yet. Be the first to leave one.','まだひとことがありません。最初のひとことを残してください。'],
@@ -1577,7 +1574,6 @@ const taste=o=>{const w=o.f.slice(0,2).map(([a])=>tr(a)),b=o.x<=-1?0:o.x>=1?2:1,
   if(LG==='ja')return `${w.join('と')}をよく感じる、${['軽めの','中くらいの重さの','重めの'][b]}味わいです。`;
   return `${w.length>1?josa(w[0],'과','와')+' ':''}${josa(w[w.length-1],'이','가')} 많이 느껴지고, ${['가벼운 편이에요.','무게감은 중간이에요.','묵직한 편이에요.'][b]}`};
 const again=o=>Math.round(o.ay/o.aa*10),pct=o=>o.f.map(([a,n])=>[a,Math.round(n/o.c*100)]);
-const DIR=[['x','가볍게 느낌','묵직하게 느낌'],['y','섬세하게 느낌','스모키하게 느낌'],['z','달콤하게 느낌','스파이시하게 느낌']],dirOf=m=>{const d=DIR.map(v=>[m[v[0]],v]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];return d[1][d[0]<0?1:2]};
 const PL={"산토리 가쿠빈":["하이볼 하면 먼저 떠오르는 병","The bottle that says highball","ハイボールといえば、まずこの一本"],
 "글렌드로낙12":["셰리 캐스크가 궁금할 때 좋은 시작","A fine start for sherry cask fans","シェリー樽が気になったら、まずここから"],
 "발베니12 더블우드":["두 가지 오크통을 거쳐 쌓은 맛","Flavor built in two kinds of cask","二種類の樽で重ねた味わい"],
@@ -1678,7 +1674,8 @@ const PL={"산토리 가쿠빈":["하이볼 하면 먼저 떠오르는 병","The
 "싱글톤15":["한 잔 더 편안하게, 더프타운의 15년","Fifteen easy years from Dufftown","ダフタウンの穏やかな15年"],
 "아벨라워 아부나흐":["물을 타지 않은 셰리 캐스크의 힘","Sherry cask power at cask strength","加水しないシェリー樽の力"],
 "틸링 스몰 배치":["럼 캐스크로 마무리한 더블린의 새 물결","Dublin's new wave, finished in rum casks","ラム樽で仕上げたダブリンの新しい波"]};
-const revs=n=>[...(RV[n]||[]),...(PL[n]?[[tr('위스키 플래닛'),PL[n][LG==='en'?1:LG==='ja'?2:0],'',0,1]]:[])],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">${esc(v[1])}</p><p class="by">${v[4]?`<span class="adm">${esc(v[0])}</span>`:esc(v[0])}${v[3]?` <em>${tr('내 한줄평')}</em>`:''}${full&&v[2]?` · ${tr(v[2])}`:''}</p>`;
+const ago=t=>{const d=new Date(t),m=v=>new Date(v.getFullYear(),v.getMonth(),v.getDate()),k=Math.round((m(new Date)-m(d))/864e5);return k<3?tr(['오늘','어제','이틀 전'][Math.max(0,k)]):[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.')};
+const revs=n=>[...(RV[n]||[]),...(PL[n]?[[tr('위스키 플래닛'),PL[n][LG==='en'?1:LG==='ja'?2:0],'',0,1]]:[])],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">${esc(v[1])}</p><p class="by">${v[4]?`<span class="adm">${esc(v[0])}</span>`:esc(v[0])}${full&&v[3]?` <em>${tr('내 한줄평')}</em>`:''}${full&&v[2]?` · ${ago(v[2])}`:''}</p>`;
 const detail=(o,on)=>{const m=on&&S.more===o.n,R=revs(o.n),R1=R.find(v=>v[1]!=null),big=o.c>=10,mine=S.me&&my[o.n];
   const head=`<div class="row hd"><div><h2>${esc(wn(o.n))}</h2><p class="mute">${[...(o.ty!=null&&TYN[o.ty]?[tr(TYN[o.ty])]:[]),rg(o),...(o.s>=2.5?[tr('의견이 갈려요')]:[])].join(' · ')}</p></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div>`;
   const lead=`<h3>${tr('맛 요약')}</h3><p class="lead">${taste(o)}</p>${o.sd?'':`<p class="ag">${o.aa>=10?tr('10명 중 {n}명이 또 마시고 싶대요',{n:`<b>${again(o)}</b>`}):tr('지금까지 {n}명이 기록했어요',{n:`<b>${o.c}</b>`})}</p>`}<ul class="axs">${[['섬세','스모키','y'],['달콤','스파이시','z'],['라이트','리치','x']].map(([a,b,k])=>{const v=50+Math.max(-5,Math.min(5,o[k]))*10;return`<li><span${o[k]<=-1?' class="on"':''}>${tr(a)}</span><u style="--v:${v}%;--l:${Math.min(50,v)}%;--w:${Math.abs(v-50)}%"></u><span${o[k]>=1?' class="on"':''}>${tr(b)}</span></li>`}).join('')}</ul>`;
@@ -1838,7 +1835,7 @@ async function board(){const d=await rpc('board');if(!d||d.err)return false;cons
 async function mine(){for(const k of Object.keys(my))delete my[k];const d=S.me?await rpc('me'):null;if(!d||d.err)return d;
   if(d.nick){NICK=d.nick;for(const v of d.notes){const w=W.find(w=>w.id===v.w);if(w)my[w.n]={x:v.x,y:v.y,z:v.z,a:v.a,t:v.t,b:v.b,f:v.f,ag:v.ag,r:v.r||''}}}return d}
 const soft=()=>{if(S.auth||S.sub==='note'||S.sub==='neww'||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)||document.hidden)return;S.keep=true;render()};
-async function loadRv(n){const w=by(n);if(!w?.id||!w.c)return;const d=await rpc('reviews',{whisky:w.id});if(!Array.isArray(d))return;const old=RV[n]||[];RV[n]=d.map(v=>{const a=[v.nick,v.t,v.d,v.mine?1:0,v.ad?1:0];a.id=v.id;a.r=old.find(o=>o.id===v.id)?.r;return a});if(S.open===n)soft()}
+async function loadRv(n){const w=by(n);if(!w?.id||!w.c)return;const d=await rpc('reviews',{whisky:w.id});if(!Array.isArray(d))return;const old=RV[n]||[];RV[n]=d.map(v=>{const a=[v.nick,v.t,v.at,v.mine?1:0,v.ad?1:0];a.id=v.id;a.r=old.find(o=>o.id===v.id)?.r;return a});if(S.open===n)soft()}
 const msg=v=>{const m=v.k==='sys'?['sys',v.w,v.first]:[v.quit?-1:v.mine?0:v.nick||v.no,v.t||'',v.mine?v.nick:0,v.off?3:0];m.i=v.id;if(v.ad)m.ad=1;if(v.quit)m.q=1;return m};
 async function pulse(){if(pulsing||!DB)return;pulsing=true;try{const d=await rpc('pulse',{after:cur,device:DEV});if(!d||d.err)return;if(d.no)NO=d.no;
   if(d.l.length){const first=!cur;cur=d.l[d.l.length-1].id;if(!first&&d.l.some(v=>v.k==='sys')){await board();for(const v of d.l)if(v.k==='sys')delete RV[v.w];soft()}const l=d.l.filter(v=>v.k!=='sys'||by(v.w)).map(msg);if(first){CH.push(...l);const g=$('#clog');if(g){g.innerHTML=CH.map(line).join('');g.scrollTop=g.scrollHeight}else soft()}else l.forEach(say)}
