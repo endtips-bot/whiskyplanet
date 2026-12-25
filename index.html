@@ -461,22 +461,27 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 .info2 .grab::before{content:"";width:36px;height:4px;border-radius:2px}
 .info2 .hd{flex:none}
 .info2 .hd p{font-size:13px;margin-top:2px}
-.info2 .bd{display:grid;gap:8px;padding:14px 0 16px;min-height:0}
-.info2 .lead{text-wrap:balance;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all}
+.info2 .bd{display:grid;gap:4px;padding:16px 0 0;min-height:0}
+.info2 .lead{text-wrap:balance;font-size:19px;font-weight:600;line-height:1.5;word-break:keep-all}
+.info2 .bd>h3{margin:0 0 2px}
 .info2 .ag{font-size:14px;color:#c8c8c8}
 .info2 .ag small{margin-left:8px;font-size:12px;color:var(--mute)}
 .info2 .ag b{color:var(--go);font-weight:600}
+.peek .say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .info2 .say{font-size:14px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .info2 .by{font-size:13px;color:var(--mute);margin-top:2px}
 .info2 .by em{font-style:normal;color:var(--go)}
-.peek{display:grid;gap:10px;margin-top:6px;padding:12px 14px;border-radius:12px;text-align:left}
-.peek em{display:flex;align-items:center;justify-content:space-between;font-style:normal;font-size:13px;color:var(--go)}
+.peek{flex:none;display:grid;align-content:center;gap:8px;width:100%;min-height:44px;padding:11px 14px;border-radius:12px;text-align:left}
+.peek em{display:flex;align-items:center;justify-content:space-between;gap:6px;font-style:normal;font-size:14px;color:var(--go)}
 .peek em .mi{width:20px;height:20px}
-.info2>.go{flex:none;width:100%}
+.info2 .ft{flex:none;display:grid;gap:10px;padding-top:14px}
+.info2 .ft .go{width:100%}
+.info2.more .ft{padding-top:10px}
 .info2.more{max-height:calc(100% - 164px)}
 .info2.more .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;gap:8px}
 .info2.more .bd::-webkit-scrollbar{display:none}
-.info2 h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 10px}
+.info2 h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--go);margin:0 0 10px}
+.info2 .bd section{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
 .info2 h3 small,.grp h2 small{font-size:12px;font-weight:400;color:var(--mute)}
 .grp h2 small{margin-left:8px}
 .bars,.axs,.revs{display:grid;gap:10px;list-style:none;margin:0;padding:0;font-size:14px}
@@ -484,16 +489,21 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 .bars u,.axs u{position:relative;height:4px;border-radius:2px;text-decoration:none}
 .bars u::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:2px;background:var(--go)}
 .bars i{font-style:normal;text-align:right;color:var(--mute);font-size:13px}
-.axs li{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}
+.axs{grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;margin-top:12px}
+.axs li{display:contents}
+.axs span{color:var(--mute)}
+.axs span.on{color:var(--ink);font-weight:600}
 .axs span:last-child{text-align:right}
-.axs u::before{content:"";position:absolute;left:var(--v);top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go)}
+.axs u::after{content:"";position:absolute;inset:0 auto 0 var(--l);width:var(--w);border-radius:2px;background:var(--go)}
+.axs u::before{content:"";position:absolute;left:var(--v);top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go);z-index:1}
 .revs{gap:0}
-.revs li{padding:12px 0;border-top:1px solid #262626}
+.revs li{padding:12px 0;border-top:1px solid var(--line)}
 .revs li:first-child{border-top:0;padding-top:0}
 .next{display:flex;flex-wrap:wrap;gap:8px}
 .next button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:14px}
 .cnt2{font-size:13px;margin-top:12px}
 @media(min-width:900px){.full .info2.more{max-height:calc(100% - 196px)}}
+@media(max-width:899px) and (max-height:700px){.peek{gap:4px;padding:8px 14px}.peek .say{-webkit-line-clamp:1}.info2 .bd{padding-top:8px}.info2 .lead{font-size:17px;line-height:1.4}.info2 .axs{gap:5px 14px;margin-top:6px}.info2 .ft{gap:8px;padding-top:10px}}
 .chips.st{margin-bottom:10px}
 #rv{display:block;width:100%;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#141414;color:var(--ink);font:400 16px/1.5 var(--f);outline:0}
 #rv:focus{border-color:var(--go)}
@@ -561,10 +571,10 @@ body:not(.full) .tip{max-height:calc(100% - 92px)}
 #clog .ln{display:block;width:100%;min-height:0;padding:0;line-height:inherit;text-align:left;overflow-wrap:anywhere}
 #clog .rep{min-height:36px;margin:4px 0 2px;padding:0 12px;border-radius:8px;background:#303030;font-size:12.6px;color:#e4e4e4}
 #clog .off{color:var(--mute)}
-.revs li{display:flex;align-items:flex-start;gap:10px}
-.revs li>div{flex:1}
-.revs .rr{flex:none;min-width:44px;min-height:44px;margin:-10px -8px -10px 0;font-size:13px;color:var(--mute);text-align:center}
-.revs span.rr{min-height:0;margin:2px 0 0;outline:0}
+.revs li{position:relative}
+.revs .by{padding-right:52px}
+.revs .rr{position:absolute;right:0;bottom:0;display:grid;align-items:center;justify-items:end;min-width:44px;min-height:44px;font-size:13px;color:var(--mute)}
+.revs span.rr{outline:0}
 #toast{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100% - 40px);width:max-content;padding:12px 18px;border-radius:12px;background:#e8e8e8;color:#0a0a0a;font-size:14px;font-weight:500;line-height:1.45;text-align:center;transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 body.busy .go{opacity:.6;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -584,7 +594,6 @@ const I18={
 '전문 보기':['Read the full text (Korean)','全文を見る（韓国語）'],
 '쉽게 줄인 요약이에요.':['This is a short summary.', 'わかりやすくまとめた要約です。'],
 '첫 이야기를 남겨보세요.':['Be the first to say something.', '最初のひとことをどうぞ。'],
-'아직 기록 없음 · 임시 위치':['No notes yet · temporary spot', 'まだ記録なし・仮の位置'],
 '연결이 불안정해요. 잠시 뒤 다시 해주세요.':['The connection is unstable. Please try again shortly.', '接続が不安定です。少し待ってからお試しください。'],
 '욕설, 전화번호, 링크가 든 글은 올릴 수 없어요.':['Posts with abuse, phone numbers or links aren’t allowed.', '暴言、電話番号、リンクを含む投稿はできません。'],
 '이 이름은 쓸 수 없어요.':['This name can’t be used.', 'この名前は使えません。'],
@@ -615,7 +624,6 @@ const I18={
 '궁금한 위스키를 검색해보세요':['Search for a whisky','気になるウイスキーを検索'],
 '위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':['Flavour map of {n} whiskies. Use the arrow keys to rotate, or pick a whisky from search.','ウイスキー{n}種の味の地図。矢印キーで回転、検索からウイスキーを選べます。'],
 '광고':['Ad','広告'],
-'광고 (예시)':['Ad (sample)','広告（サンプル）'],
 '닫기':['Close','閉じる'],
 '광고는 위스키의 위치와 크기에 영향을 주지 않아요.':['Ads never affect a whisky’s position or size.','広告はウイスキーの位置や大きさに影響しません。'],
 '의견이 갈려요':['Opinions differ','意見が分かれています'],
@@ -853,9 +861,6 @@ const I18={
 '무게감은 중간이에요.':['Medium in weight.','中くらいの重さです。'],
 '묵직한 편이에요.':['On the rich side.','重めの味わいです。'],
 '10명 중 {n}명이 또 마시고 싶대요':['{n} in 10 would drink it again','10人中{n}人がまた飲みたいそうです'],
-'위스키 플래닛이 남긴 기본 기록이에요':['A starting note by WHISKY PLANET','WHISKY PLANETによる最初の目安です'],
-'첫 이용자 기록이 등록되면 그 기록으로 바뀌어요':['The first member note will replace it','最初のユーザー記録が入ると置き換わります'],
-'지금 위치':['Current position','現在の位置'],
 '지금까지 {n}명이 기록했어요':['{n} notes so far','これまで{n}人が記録しました'],
 '{n}명이 기록했어요':['{n} notes','{n}人が記録しました'],
 '가볍게 느낌':['found it light','軽く感じた'],
@@ -866,9 +871,11 @@ const I18={
 '스파이시하게 느낌':['found it spicy','スパイシーに感じた'],
 '내 한줄평':['My line','自分のひとこと'],
 '마셔본 사람들의 한줄평':['One-line reviews','飲んだ人のひとこと'],
-'첫 한줄평을 남겨주세요.':['Be the first to leave a line.','最初のひとことを残してください。'],
 '아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.':['No lines yet. Be the first to leave one.','まだひとことがありません。最初のひとことを残してください。'],
 '한줄평 {n}개와 자세히 보기':['Reviews ({n}) and details','ひとこと{n}件と詳しい情報'],
+'맛 요약':['Taste summary','味のまとめ'],
+'한쪽으로 치우치지 않은 맛이에요.':['Evenly balanced.','バランスの取れた味わいです。'],
+'한줄평과 자세히 보기':['Reviews and details','ひとことと詳しい情報'],
 '자세히 보기':['See details','詳しく見る'],
 '간단히 보기':['Show less','簡単に見る'],
 '나도 기록하기':['Add my note','私も記録する'],
@@ -1546,7 +1553,7 @@ const delw=()=>`<h2 id="authh">${tr('이 기록을 지울까요?')}</h2><p class
 const bye=()=>{const n=Object.keys(my).length;return S.bs?`<h2 id="authh">${tr('정말 탈퇴할까요?')}</h2><p class="why">${n?tr(S.bk==='k'?'기록은 익명으로 지도에 남아요.':'기록을 모두 지워요.')+'<br>':''}${tr('탈퇴하면 되돌릴 수 없어요.')}</p><div class="fb">${cancel()}<button class="go" id="byeok">${tr('탈퇴하기')}</button></div>`
   :`<h2 id="authh">${tr('회원 탈퇴')}</h2><p class="why">${tr('로그인 정보, 별명, 내 위스키맵은 바로 지워져요.')}${n?'<br>'+tr('남긴 기록 {n}개는 어떻게 할까요?',{n}):''}</p>${n?`<div class="byo">${[['k','지도에 익명으로 남기기','누구의 기록인지 알 수 없게 하고, 한줄평은 지워요. 나중에 고치거나 지울 수 없어요.'],['d','모두 지우기','평균 위치와 등록 인원에서도 빠져요.']].map(([k,t,x])=>`<button data-bk="${k}" aria-pressed="${S.bk===k}">${tr(t)}<small>${tr(x)}</small></button>`).join('')}</div>`:''}<div class="fb">${cancel()}<button class="go" id="byen" ${!n||S.bk?'':'disabled'}>${tr('다음')}</button></div>`};
 let tt=0;const toast=t=>{const e=$('#toast');e.textContent=tr(t);e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
-const nkerr=v=>{const t=v.trim();return !/^[\p{L}\p{N}]{2,12}$/u.test(t)?'2~12자, 글자와 숫자만 쓸 수 있어요.':/^(온더락|ontherocks|オンザロック)/i.test(t)?'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':''},NKE={form:'2~12자, 글자와 숫자만 쓸 수 있어요.',rocks:'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.',taken:'이미 다른 사람이 쓰는 별명이에요.',bad:'이 이름은 쓸 수 없어요.'};
+const nkerr=v=>{const t=v.trim();return !/^[\p{L}\p{N}]{2,12}$/u.test(t)?'2~12자, 글자와 숫자만 쓸 수 있어요.':/^(온더락|ontherocks|オンザロック)/i.test(t)?'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.':/위스키플래닛|whiskyplanet/i.test(t)?'이 이름은 쓸 수 없어요.':''},NKE={form:'2~12자, 글자와 숫자만 쓸 수 있어요.',rocks:'온더락은 로그인하지 않은 사람의 이름이라 쓸 수 없어요.',taken:'이미 다른 사람이 쓰는 별명이에요.',bad:'이 이름은 쓸 수 없어요.'};
 const rename=()=>`<h2 id="authh">${tr('별명 바꾸기')}</h2><p class="why">${tr('채팅에 이 이름으로 나와요.')}</p><form id="nf" novalidate><input id="nk" autocomplete="off" enterkeyhint="done" aria-label="${tr('새 별명')}" aria-describedby="nh" value="${esc(S.nk)}"><p id="nh" aria-live="polite">${tr('2~12자, 글자와 숫자만 쓸 수 있어요.')}</p><button class="go">${tr('저장하기')}</button></form>`;
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=$('#nk'),no=t=>{$('#nh').textContent=tr(t);$('#nh').className='bad';i.setAttribute('aria-invalid','true');i.focus()},er=nkerr(i.value);if(er){no(er);return}rpc('rename_me',{nick:i.value}).then(r=>{if(r?.err){NKE[r.err]?no(NKE[r.err]):oops(r);return}NICK=r.nick;for(const k of Object.keys(RV))delete RV[k];noauth()})});
 document.addEventListener('input',e=>{if(e.target.id!=='nk')return;S.nk=e.target.value;$('#nh').textContent=tr('2~12자, 글자와 숫자만 쓸 수 있어요.');$('#nh').className='';e.target.removeAttribute('aria-invalid')});
@@ -1561,22 +1568,123 @@ setInterval(()=>{const c=$('#car');if(!c||S.held||S.auth||calm||document.hidden|
 const RP=[['언제 마셨나요?','예: 비 오는 날 천천히 마시기 좋았어요'],['어떻게 마셨나요?','예: 하이볼로 마시니 훨씬 부드러워요'],['무엇이 떠올랐나요?','예: 캠프파이어 옆에서 사과 먹는 느낌']],badrv=t=>/https?:|www\.|\.(com|net|kr|io)\b|(\d[\s-]?){9,}/i.test(t);
 const TYN=['싱글몰트','블렌디드','버번','테네시 위스키','블렌디드 몰트'];
 const josa=(t,a,b)=>{const c=t.charCodeAt(t.length-1)-0xAC00;return t+(c>=0&&c<11172&&c%28?a:b)};
-const taste=o=>{const w=o.f.slice(0,2).map(([a])=>tr(a)),b=o.x<=-1?0:o.x>=1?2:1,lo=t=>t.toLowerCase();if(!w.length)return tr(['가벼운 편이에요.','무게감은 중간이에요.','묵직한 편이에요.'][b]);
+const LEAN={x:[['가벼운','가볍고','light','軽めの','軽めで'],['묵직한','묵직하고','rich','重めの','重めで']],y:[['섬세한','섬세하고','delicate','繊細な','繊細で'],['스모키한','스모키하고','smoky','スモーキーな','スモーキーで']],z:[['달콤한','달콤하고','sweet','甘めの','甘めで'],['스파이시한','스파이시하고','spicy','スパイシーな','スパイシーで']]};
+const lean=o=>{const l=['x','y','z'].filter(k=>Math.abs(o[k])>=1).sort((a,b)=>Math.abs(o[b])-Math.abs(o[a])).slice(0,2).map(k=>LEAN[k][o[k]>0?1:0]);if(!l.length)return tr('한쪽으로 치우치지 않은 맛이에요.');
+  return LG==='en'?`On the ${l.map(v=>v[2]).join(', ')} side.`:LG==='ja'?`${l[1]?l[0][4]+l[1][3]:l[0][3]}味わいです。`:`${l[1]?l[0][1]+' '+l[1][0]:l[0][0]} 편이에요.`};
+const taste=o=>{const w=o.f.slice(0,2).map(([a])=>tr(a)),b=o.x<=-1?0:o.x>=1?2:1,lo=t=>t.toLowerCase();if(!w.length)return lean(o);
   if(LG==='en')return `Mostly ${w.map(lo).join(' and ')}, ${['on the light side','medium in weight','on the rich side'][b]}.`;
   if(LG==='ja')return `${w.join('と')}をよく感じる、${['軽めの','中くらいの重さの','重めの'][b]}味わいです。`;
   return `${w.length>1?josa(w[0],'과','와')+' ':''}${josa(w[w.length-1],'이','가')} 많이 느껴지고, ${['가벼운 편이에요.','무게감은 중간이에요.','묵직한 편이에요.'][b]}`};
 const again=o=>Math.round(o.ay/o.aa*10),pct=o=>o.f.map(([a,n])=>[a,Math.round(n/o.c*100)]);
 const DIR=[['x','가볍게 느낌','묵직하게 느낌'],['y','섬세하게 느낌','스모키하게 느낌'],['z','달콤하게 느낌','스파이시하게 느낌']],dirOf=m=>{const d=DIR.map(v=>[m[v[0]],v]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];return d[1][d[0]<0?1:2]};
-const revs=n=>RV[n]||[],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">“${esc(v[1])}”</p><p class="by">${esc(v[0])}${v[3]?` <em>${tr('내 한줄평')}</em>`:''}${full?` · ${tr(v[2])}`:''}</p>`;
+const PL={"산토리 가쿠빈":["하이볼 하면 먼저 떠오르는 병","The bottle that says highball","ハイボールといえば、まずこの一本"],
+"글렌드로낙12":["셰리 캐스크가 궁금할 때 좋은 시작","A fine start for sherry cask fans","シェリー樽が気になったら、まずここから"],
+"발베니12 더블우드":["두 가지 오크통을 거쳐 쌓은 맛","Flavor built in two kinds of cask","二種類の樽で重ねた味わい"],
+"조니워커 그린":["몰트 위스키만 섞어 만든 조니워커","The Johnnie Walker made only of malts","モルトだけで造るジョニーウォーカー"],
+"조니워커 블루":["특별한 날 선물로 먼저 떠오르는 병","A first thought for special gifts","特別な日の贈り物に選びたい一本"],
+"커티삭 프로히비션":["칵테일로도 힘 있는 도수 50도","50% ABV that stands up in cocktails","カクテルでも負けないアルコール50度"],
+"와일드 터키 101":["이름 그대로 101프루프의 힘","101 proof, just as the name says","名前のとおり101プルーフの力強さ"],
+"조니워커 블랙":["블렌디드 위스키의 기준 같은 병","A benchmark for blended Scotch","ブレンデッドの基準になる一本"],
+"글렌피딕15":["솔레라 방식으로 이어온 꿀 같은 맛","Honeyed notes from a solera vat","ソレラ方式が生む蜂蜜のような味"],
+"벤리악12":["세 가지 캐스크가 겹치는 과일 향","Fruit layered from three casks","三種類の樽が重なる果実の香り"],
+"글렌리벳12":["싱글몰트 첫 잔으로 고르기 좋은 병","An easy pick for a first single malt","初めてのシングルモルトに選びやすい一本"],
+"로얄 살루트21":["도자기 병에 담긴 21년의 시간","Twenty-one years in a porcelain flagon","陶器のボトルに詰まった21年"],
+"짐빔 화이트":["탄산수와 레몬만 있으면 충분해요","All it needs is soda and lemon","ソーダとレモンがあれば十分"],
+"몽키 숄더":["칵테일 바에서 자주 만나는 몰트","A malt you often meet in cocktail bars","カクテルバーでよく出会うモルト"],
+"메이커스 마크":["빨간 왁스 아래 부드러운 밀 버번","A soft wheated bourbon under red wax","赤い封蝋の下のやわらかな小麦バーボン"],
+"버팔로 트레이스":["버번이 처음이라면 여기서부터","New to bourbon? Start here","バーボンが初めてなら、ここから"],
+"네이키드 몰트":["셰리 캐스크로 마무리한 블렌디드 몰트","A blended malt finished in sherry casks","シェリー樽で仕上げたブレンデッドモルト"],
+"히비키 하모니":["이름처럼 조화로운 일본 블렌디드","Japanese blending, true to its name","名前のとおり調和のとれた一本"],
+"글렌피딕12":["서양배 향으로 기억되는 기본 한 병","The classic remembered for its pear note","洋梨の香りで覚えられる定番"],
+"맥캘란12 셰리오크":["말린 과일과 향신료, 셰리 오크의 정석","Dried fruit and spice, textbook sherry oak","ドライフルーツとスパイス、シェリーオークの王道"],
+"잭 다니엘스":["단풍나무 숯으로 거른 테네시 위스키","Tennessee whiskey mellowed over maple charcoal","サトウカエデの炭で濾したテネシー"],
+"산토리 올드":["동그란 검은 병, 식사와 함께 한 잔","The round black bottle, made for meals","丸く黒いボトル、食事と一緒に"],
+"부나하벤12":["피트가 거의 없는 아일라의 다른 얼굴","Another side of Islay, barely peated","ほとんどピートのない、もう一つのアイラ"],
+"벤로막10":["스페이사이드에서 만나는 옅은 연기","A light wisp of smoke in Speyside","スペイサイドで出会うほのかな煙"],
+"듀어스12":["한 번 더 숙성해 다듬은 블렌디드","A blend rested once more in oak","もう一度熟成させて整えたブレンデッド"],
+"발렌타인21":["천천히 이야기 나누는 밤에 어울려요","Made for long, slow conversations","ゆっくり語り合う夜に似合う"],
+"에반 윌리엄스 블랙":["부담 없이 꺼내기 좋은 데일리 버번","An everyday bourbon to pour freely","気軽に開けられる毎日のバーボン"],
+"글렌그란트12":["사과와 꽃이 떠오르는 맑은 스페이사이드","A clear Speyside of apple and blossom","りんごと花を思わせる澄んだスペイサイド"],
+"아드벡10":["연기와 레몬, 피트 입문의 큰 관문","Smoke and lemon, the big gate into peat","煙とレモン、ピート入門の大きな門"],
+"우드포드 리저브":["올드 패션드로 만들면 더 빛나는 버번","A bourbon that shines in an Old Fashioned","オールドファッションドで輝くバーボン"],
+"글렌그란트 아보랄리스":["식전주로 곁들이기 좋은 산뜻한 한 잔","Good as an easy pour before dinner","食前の一杯にもちょうどいい"],
+"라가불린16":["모닥불 앞에 오래 앉아 있는 기분","Like sitting long by a campfire","焚き火の前に長く座っている気分"],
+"와일드 터키 레어 브리드":["물을 거의 타지 않은 배럴 프루프 버번","A barrel proof bourbon, barely tamed","ほぼそのまま詰めたバレルプルーフ"],
+"탈리스커10":["바닷바람과 후추가 떠오르는 섬 위스키","An island malt of sea air and pepper","潮風と胡椒を思わせる島のモルト"],
+"제임슨":["세 번 증류해 편안한 아이리시","Easygoing Irish, distilled three times","三回蒸留の親しみやすいアイリッシュ"],
+"조니워커 레드":["얼음과 탄산을 채워 시원하게","Fill the glass with ice and soda","氷とソーダを満たして爽やかに"],
+"달위니15":["꿀과 헤더 꽃, 추운 날에 생각나요","Honey and heather for a cold day","蜂蜜とヘザー、寒い日に思い出す"],
+"맥캘란12 더블 캐스크":["두 가지 셰리 오크가 만드는 바닐라와 꿀","Vanilla and honey from two sherry oaks","二つのシェリーオークが生むバニラと蜂蜜"],
+"로얄 브라클라12":["왕실 이름을 처음 받은 증류소의 한 병","From the first distillery to earn \"Royal\"","初めてロイヤルの名を許された蒸留所"],
+"발베니14 캐리비안 캐스크":["럼 캐스크에서 온 달콤한 열대 느낌","Tropical sweetness from rum casks","ラム樽がくれる南国の甘さ"],
+"아드벡 위 비스티":["5년의 젊은 아드벡, 거침없는 피트","Five-year-old Ardbeg, peat unleashed","5年の若いアードベッグ、遠慮のないピート"],
+"러셀 리저브 싱글 배럴":["한 통에서만 담아 병마다 조금씩 달라요","One barrel at a time, each a little different","一樽ごとに詰めて、少しずつ違う味"],
+"발렌타인17":["오래 사랑받은 부드러운 블렌디드","A smooth blend loved for decades","長く愛されてきたなめらかなブレンデッド"],
+"아드벡 우거다일":["피트에 셰리 캐스크의 단맛을 더한 아드벡","Ardbeg peat with sherry cask sweetness","ピートにシェリー樽の甘みを重ねた一本"],
+"보모어12":["연기와 과일이 나란히, 아일라의 균형","Smoke beside fruit, Islay in balance","煙と果実が並ぶ、アイラのバランス"],
+"포 로지스 싱글 배럴":["장미 네 송이, 꽃과 과일 향의 버번","Four roses, a floral and fruity bourbon","四輪のバラ、花と果実のバーボン"],
+"글렌리벳15":["프렌치 오크가 더한 크림 같은 견과 향","Creamy nuttiness from French oak","フレンチオークが添えるクリーミーなナッツ"],
+"글렌파클라스12":["가족이 지켜온 증류소의 셰리 스타일","Sherried style from a family distillery","家族が守る蒸留所のシェリースタイル"],
+"오켄토션12":["세 번 증류하는 로우랜드의 산뜻함","Lowland freshness, distilled three times","三回蒸留、ローランドの軽やかさ"],
+"야마자키12":["복숭아와 미즈나라 향, 일본 몰트의 얼굴","Peach and mizunara, the face of Japanese malt","桃とミズナラ、日本のモルトの顔"],
+"글렌피딕18":["구운 사과와 오크, 차분한 한 잔","Baked apple and oak, a calm pour","焼きりんごとオーク、落ち着いた一杯"],
+"부쉬밀 블랙 부쉬":["셰리 캐스크 향이 진한 아이리시","An Irish rich in sherry cask notes","シェリー樽の香り豊かなアイリッシュ"],
+"아란10":["아란섬의 맑은 사과와 시트러스","Clear apple and citrus from Arran","アラン島の澄んだりんごと柑橘"],
+"글렌파클라스15":["건포도와 과일 케이크가 떠올라요","Brings raisins and fruitcake to mind","レーズンとフルーツケーキを思わせる"],
+"킬호만 사닉":["셰리 캐스크를 만난 아일라 농장의 피트","Islay farm peat meets sherry casks","シェリー樽に出会ったアイラの農場ピート"],
+"달모어15":["세 가지 셰리 캐스크의 초콜릿과 오렌지","Chocolate and orange from three sherry casks","三種のシェリー樽が生むチョコとオレンジ"],
+"글렌알라키15":["진한 색만큼 또렷한 셰리의 존재감","Sherry as bold as its deep color","濃い色のとおり、はっきりしたシェリー感"],
+"러셀 리저브10":["10년을 채운 편안한 켄터키 버번","A relaxed Kentucky bourbon at ten years","10年を重ねた穏やかなケンタッキー"],
+"달모어12":["은빛 사슴 병 속 오렌지와 초콜릿","Orange and chocolate behind the silver stag","銀の牡鹿の奥にオレンジとチョコ"],
+"잭 다니엘스 싱글배럴 배럴 스트렝스":["잭 다니엘스의 가장 진한 목소리","Jack Daniel's at full volume","ジャックダニエルの力強い本音"],
+"아벨라워12":["두 가지 캐스크로 쌓은 과일과 향신료","Fruit and spice from two casks","二種類の樽で重ねた果実とスパイス"],
+"글렌모렌지 라산타":["셰리 캐스크로 마무리한 글렌모렌지","Glenmorangie finished in sherry casks","シェリー樽で仕上げたグレンモーレンジィ"],
+"글렌모렌지 오리지널":["오렌지와 바닐라, 화사한 하이랜드","Orange and vanilla, a bright Highland","オレンジとバニラ、華やかなハイランド"],
+"에드라두어10":["작은 증류소가 만드는 개성 있는 셰리","Sherried character from a tiny distillery","小さな蒸留所が造る個性派シェリー"],
+"요이치 싱글몰트":["홋카이도 바닷가의 석탄 불 증류","Coal-fired stills by the Hokkaido sea","北海道の海辺、石炭直火蒸留の一本"],
+"아란 셰리 캐스크":["셰리 캐스크를 진하게 담은 아란","Arran, steeped in sherry casks","シェリー樽をたっぷりまとったアラン"],
+"아란 쿼터 캐스크":["작은 통이 빠르게 입힌 바닐라와 오크","Small casks, quick vanilla and oak","小さな樽が素早くまとわせるバニラとオーク"],
+"보모어15":["셰리 캐스크로 마무리한 어두운 단맛과 연기","Dark sweetness and smoke, sherry finished","シェリー樽で仕上げた深い甘みと煙"],
+"제임슨 블랙 배럴":["한 번 더 태운 통에서 온 토피와 견과","Toffee and nuts from double-charred barrels","二度焦がした樽がくれるトフィーとナッツ"],
+"오반14":["바다와 언덕 사이, 어느 쪽에도 기울지 않는 맛","Between sea and hills, leaning to neither","海と丘のあいだ、どちらにも寄らない味"],
+"라프로익10":["약 냄새 같은 피트, 좋아하거나 놀라거나","Medicinal peat you love or gasp at","薬品のようなピート、好きになるか驚くか"],
+"싱글톤12":["부드럽게 넘어가 첫 병으로 편해요","Smooth and friendly as a first bottle","なめらかで、最初の一本に安心"],
+"암룻 퓨전":["인도 보리와 스코틀랜드 피트의 만남","Indian barley meets Scottish peat","インドの大麦とスコットランドのピートの出会い"],
+"산토리 치타":["바람처럼 가벼운 일본 그레인 위스키","A Japanese grain as light as a breeze","風のように軽い日本のグレーン"],
+"글렌파클라스 105":["물 몇 방울로 천천히 열어보세요","Open it slowly with a few drops of water","数滴の水でゆっくり開いてみて"],
+"글렌모렌지 시그넷":["초콜릿 몰트가 만드는 에스프레소 향","Espresso notes from chocolate malt","チョコレートモルトが生むエスプレッソの香り"],
+"부쉬밀10":["세 번 증류한 산뜻한 아이리시 몰트","A fresh Irish malt, distilled three times","三回蒸留の爽やかなアイリッシュモルト"],
+"레드브레스트12":["아이리시 단식 증류의 매력을 한 병에","The charm of Irish pot still in one bottle","アイリッシュポットスチルの魅力を一本に"],
+"하이랜드 파크12":["헤더 꿀에 옅은 연기를 두른 섬 몰트","Heather honey wrapped in gentle smoke","ヘザーハニーに淡い煙をまとう島のモルト"],
+"탈리스커 스톰":["폭풍 치는 바다처럼 짭짤하고 강하게","Salty and strong, like a stormy sea","嵐の海のように塩気と力強さ"],
+"글렌알라키12":["초콜릿과 건포도, 디저트 같은 한 잔","Chocolate and raisin, a dessert in a glass","チョコとレーズン、デザートのような一杯"],
+"이글 레어10":["10년 숙성으로 차분해진 켄터키 버번","Kentucky bourbon settled by ten years","10年の熟成で落ち着いたケンタッキー"],
+"카발란 솔리스트 비노 바리끄":["와인 캐스크와 대만의 더위가 만든 개성","Wine casks and the heat of Taiwan","ワイン樽と台湾の暑さが生んだ個性"],
+"닛카 프롬 더 배럴":["작고 네모난 병에 꽉 찬 도수 51.4도","51.4% packed in a small square bottle","小さな四角いボトルに詰まった51.4度"],
+"기원 호랑이":["한국에서 만든 싱글몰트, 셰리 캐스크 편","Korean single malt, the sherry cask chapter","韓国生まれのシングルモルト、シェリー樽編"],
+"글렌드로낙15":["셰리 캐스크의 깊이를 천천히 즐기는 병","Sherry depth to enjoy slowly","シェリー樽の深みをゆっくり楽しむ一本"],
+"글렌리벳18":["잘 익은 과일과 오크의 여유","Ripe fruit and oak, unhurried","熟した果実とオークのゆとり"],
+"탐듀12":["셰리 캐스크만 고집하는 증류소","A distillery devoted to sherry casks","シェリー樽だけにこだわる蒸留所"],
+"시바스 리갈18":["식사 뒤에 천천히, 다크 초콜릿과 함께","After dinner, slowly, with dark chocolate","食後にゆっくり、ダークチョコと一緒に"],
+"쿨일라12":["맑은 연기와 레몬, 해산물과 잘 맞아요","Clean smoke and lemon, great with seafood","澄んだ煙とレモン、海の幸とよく合う"],
+"발베니16 프렌치 오크":["프렌치 오크가 더한 꽃과 향신료","Flowers and spice from French oak","フレンチオークが添える花とスパイス"],
+"라가불린8":["16년보다 젊고 솔직한 라가불린","Younger and franker than the 16","16年より若く素直なラガヴーリン"],
+"믹터스 스몰 배치":["캐러멜과 바닐라가 편안한 소량 생산 버번","Small batch comfort of caramel and vanilla","キャラメルとバニラが心地よい少量生産"],
+"오켄토션 쓰리우드":["세 가지 통을 거친 로우랜드 몰트","A Lowland malt through three casks","三種類の樽を経たローランドモルト"],
+"토버모리12":["알록달록한 항구 마을, 멀섬의 몰트","A malt from Mull's colorful harbor town","色とりどりの港町、マル島のモルト"],
+"벤리악10":["과수원 과일이 먼저 떠오르는 스페이사이드","A Speyside that opens in an orchard","果樹園を思わせるスペイサイド"],
+"카발란 클래식":["열대 과일 향으로 만나는 대만 몰트","Taiwanese malt with tropical fruit","トロピカルフルーツ香る台湾モルト"],
+"싱글톤15":["한 잔 더 편안하게, 더프타운의 15년","Fifteen easy years from Dufftown","ダフタウンの穏やかな15年"],
+"아벨라워 아부나흐":["물을 타지 않은 셰리 캐스크의 힘","Sherry cask power at cask strength","加水しないシェリー樽の力"],
+"틸링 스몰 배치":["럼 캐스크로 마무리한 더블린의 새 물결","Dublin's new wave, finished in rum casks","ラム樽で仕上げたダブリンの新しい波"]};
+const revs=n=>[...(RV[n]||[]),...(PL[n]?[[tr('위스키 플래닛'),PL[n][LG==='en'?1:LG==='ja'?2:0],'',0,1]]:[])],rev=(v,full)=>v[1]==null?`<p class="by">${tr('신고가 많아 숨긴 글이에요.')}</p>`:`<p class="say">${esc(v[1])}</p><p class="by">${esc(v[0])}${v[3]?` <em>${tr('내 한줄평')}</em>`:''}${full&&v[2]?` · ${tr(v[2])}`:''}</p>`;
 const detail=(o,on)=>{const m=on&&S.more===o.n,R=revs(o.n),R1=R.find(v=>v[1]!=null),big=o.c>=10,mine=S.me&&my[o.n];
-  const head=`<div class="row hd"><div><h2>${esc(wn(o.n))}</h2><p class="mute">${[...(o.ty!=null&&TYN[o.ty]?[tr(TYN[o.ty])]:[]),rg(o),...(o.s>=2.5?[tr('의견이 갈려요')]:[]),...(on?[]:[tr('아직 기록 없음 · 임시 위치')])].join(' · ')}</p></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div>`;
-  const lead=`<p class="lead">${taste(o)}</p><p class="ag">${o.aa>=10?tr('10명 중 {n}명이 또 마시고 싶대요',{n:`<b>${again(o)}</b>`}):o.sd?tr('위스키 플래닛이 남긴 기본 기록이에요'):tr('지금까지 {n}명이 기록했어요',{n:`<b>${o.c}</b>`})}</p>`;
-  const full=()=>`${o.f.length?`<section><h3>${tr('많이 느낀 향과 맛')}</h3>${big?`<ul class="bars">${pct(o).map(([a,p])=>`<li><span>${tr(a)}</span><u style="--v:${p}%"></u><i>${p}%</i></li>`).join('')}</ul>`:`<div class="tags">${o.f.map(([a])=>`<span>${tr(a)}</span>`).join('')}</div>`}</section>`:''}
-   <section><h3>${tr(o.sd?'지금 위치':'모두의 평균')}</h3><ul class="axs">${[['섬세','스모키','y'],['달콤','스파이시','z'],['라이트','리치','x']].map(([a,b,k])=>`<li><span>${tr(a)}</span><u style="--v:${50+Math.max(-5,Math.min(5,o[k]))*10}%"></u><span>${tr(b)}</span></li>`).join('')}</ul></section>
-   <section><h3>${tr('마셔본 사람들의 한줄평')}</h3>${R.length?`<ul class="revs">${R.map(v=>`<li><div>${rev(v,1)}</div>${v[3]||v[1]==null?'':v.r?`<span class="rr">${tr('신고함')}</span>`:`<button class="rr" data-rr="${RV[o.n].indexOf(v)}" aria-label="${tr('{n}의 한줄평 신고하기',{n:esc(v[0])})}">${tr('신고')}</button>`}</li>`).join('')}</ul>`:`<p class="mute">${tr('아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.')}</p>`}</section>
+  const head=`<div class="row hd"><div><h2>${esc(wn(o.n))}</h2><p class="mute">${[...(o.ty!=null&&TYN[o.ty]?[tr(TYN[o.ty])]:[]),rg(o),...(o.s>=2.5?[tr('의견이 갈려요')]:[])].join(' · ')}</p></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div>`;
+  const lead=`<h3>${tr('맛 요약')}</h3><p class="lead">${taste(o)}</p>${o.sd?'':`<p class="ag">${o.aa>=10?tr('10명 중 {n}명이 또 마시고 싶대요',{n:`<b>${again(o)}</b>`}):tr('지금까지 {n}명이 기록했어요',{n:`<b>${o.c}</b>`})}</p>`}<ul class="axs">${[['섬세','스모키','y'],['달콤','스파이시','z'],['라이트','리치','x']].map(([a,b,k])=>{const v=50+Math.max(-5,Math.min(5,o[k]))*10;return`<li><span${o[k]<=-1?' class="on"':''}>${tr(a)}</span><u style="--v:${v}%;--l:${Math.min(50,v)}%;--w:${Math.abs(v-50)}%"></u><span${o[k]>=1?' class="on"':''}>${tr(b)}</span></li>`}).join('')}</ul>`;
+  const full=()=>`<section><h3>${tr('마셔본 사람들의 한줄평')}${R.length?`<small>${R.length}</small>`:''}</h3>${R.length?`<ul class="revs">${R.map(v=>`<li><div>${rev(v,1)}</div>${v[3]||v[4]||v[1]==null?'':v.r?`<span class="rr">${tr('신고함')}</span>`:`<button class="rr" data-rr="${RV[o.n].indexOf(v)}" aria-label="${tr('{n}의 한줄평 신고하기',{n:esc(v[0])})}">${tr('신고')}</button>`}</li>`).join('')}</ul>`:`<p class="mute">${tr('아직 한줄평이 없어요. 첫 한줄평을 남겨주세요.')}</p>`}</section>${o.f.length?`<section><h3>${tr('많이 느낀 향과 맛')}</h3>${big?`<ul class="bars">${pct(o).map(([a,p])=>`<li><span>${tr(a)}</span><u style="--v:${p}%"></u><i>${p}%</i></li>`).join('')}</ul>`:`<div class="tags">${o.f.map(([a])=>`<span>${tr(a)}</span>`).join('')}</div>`}</section>`:''}
    ${near(o).length?`<section><h3>${tr('이 위스키가 좋았다면')}</h3><div class="next">${near(o).map(w=>`<button data-open="${esc(w.n)}"><i class="dot" style="background:${REG[w.r][1]}"></i>${esc(wn(w.n))}</button>`).join('')}</div></section>`:''}
-   <p class="mute cnt2">${o.sd?tr('첫 이용자 기록이 등록되면 그 기록으로 바뀌어요'):tr('{n}명이 기록했어요',{n:o.c.toLocaleString()})}</p>`;
-  return `<section class="sheet info2 ${m?'more':''}" aria-label="${esc(wn(o.n))}">${on?`<button class="grab" id="more" aria-expanded="${m}" aria-label="${tr(m?'간단히 보기':'자세히 보기')}"></button>`:''}${head}<div class="bd">${on?lead+(m?full():`<button class="peek" id="peek">${R1?`<span>${rev(R1)}</span>`:`<span class="mute">${tr('첫 한줄평을 남겨주세요.')}</span>`}<em>${tr(R1?'한줄평 {n}개와 자세히 보기':'자세히 보기',{n:R.length})}${ico('keyboard_arrow_up')}</em></button>`):''}</div><button class="go" data-w="${esc(o.n)}">${tr(mine?'내 노트 고치기':'나도 기록하기')}</button></section>`};
+   ${o.sd?'':`<p class="mute cnt2">${tr('{n}명이 기록했어요',{n:o.c.toLocaleString()})}</p>`}`;
+  return `<section class="sheet info2 ${m?'more':''}" aria-label="${esc(wn(o.n))}">${on?`<button class="grab" id="more" aria-expanded="${m}" aria-label="${tr(m?'간단히 보기':'자세히 보기')}"></button>`:''}${head}<div class="bd">${on?lead+(m?full():''):''}</div><div class="ft">${on&&!m?`<button class="peek" id="peek">${R1?`<span>${rev(R1)}</span>`:''}<em>${tr(R.length>1?'한줄평 {n}개와 자세히 보기':'한줄평과 자세히 보기',{n:R.length})}${ico('keyboard_arrow_up')}</em></button>`:''}<button class="go" data-w="${esc(o.n)}">${tr(mine?'내 노트 고치기':'나도 기록하기')}</button></div></section>`};
 const YT=[['imbqzcZn7dk','전국 157개 이마트·트레이더스 총집계! 2026 인기 위스키 TOP 10','주락이월드 / 14F','2026.12.23','17:03'],
  ['y5tA7n99Yw0','60만원 주고 살만할까? 와일드 터키 16년 리뷰','방구석주책','2026.08.28','14:36'],
  ['SqEL65De3qI','위스키 라벨, 아직도 제대로 못 읽으시나요? 고수들도 99% 헷갈리는 위스키 용어 총정리!!','주락이월드 / 14F','2026.06.21','16:39'],
@@ -1613,7 +1721,7 @@ const V={
   ${regs}${full?mrow+'</div>':''}
   <div class="sky"><canvas id="sky" tabindex="0" role="img" aria-label="${tr(full?'위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.',{n:W.length})}"></canvas>${full?'':mrow+cap}</div>${full?(o||S.ad!=null?'':`<div class="foot"${chatOn()&&innerWidth<900?' inert':''}>${chatOn()&&innerWidth>=900?'':`<button class="tick" ${chatOn()?'':'id="chat" '}aria-expanded="false" aria-label="${tr('채팅')}">${talk}<span>${last()}</span></button>`}${mv}</div>`):''}${full&&chatOn()&&!(innerWidth<900&&(o||S.ad!=null))?chat():''}
   ${S.tip&&!o&&S.ad==null&&!S.find?guide():''}
-  ${full&&!o&&S.ad!=null?!ADS[S.ad].ad?`<section class="sheet" aria-label="${tr('위스키 플래닛')}"><div class="row"><h2>${tr('위스키 플래닛')}</h2><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${tr('당신만의 위스키 세계를 발견하세요.')}</p><p class="mute">${tr('세상의 모든 위스키와 당신의 취향을 연결하다.')}</p></section>`:`<section class="sheet" aria-label="${tr('광고')}"><div class="row"><div><p class="mute">${tr('광고 (예시)')}</p><h2>${esc(tr(ADS[S.ad].t))}</h2></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${esc(tr(ADS[S.ad].d))}</p><p class="mute">${tr('광고는 위스키의 위치와 크기에 영향을 주지 않아요.')}</p></section>`:''}
+  ${full&&!o&&S.ad!=null?!ADS[S.ad].ad?`<section class="sheet" aria-label="${tr('위스키 플래닛')}"><div class="row"><h2>${tr('위스키 플래닛')}</h2><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${tr('당신만의 위스키 세계를 발견하세요.')}</p><p class="mute">${tr('세상의 모든 위스키와 당신의 취향을 연결하다.')}</p></section>`:`<section class="sheet" aria-label="${tr('광고')}"><div class="row"><div><p class="mute">${tr('광고')}</p><h2>${esc(tr(ADS[S.ad].t))}</h2></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${esc(tr(ADS[S.ad].d))}</p><p class="mute">${tr('광고는 위스키의 위치와 크기에 영향을 주지 않아요.')}</p></section>`:''}
   ${o?detail(o,on):''}`},
  add(){return `<div class="scr"><header class="hero"><h1>${tr('같은 위스키,<br>당신은 어떻게 느꼈나요?')}</h1><p>${tr('내 기록 하나가 모두의 위스키 지도를 움직여요.')}</p></header><div class="pad">${car()}<h2 class="pickh">${tr('마신 위스키를 골라주세요')}</h2><div class="seek"><input id="q" type="search" aria-label="${tr('위스키 이름')}" placeholder="${tr('위스키 이름 찾기')}" value="${esc(S.q)}" autocomplete="off">${mag}</div><div class="pads">${[['','전체'],...Object.entries(REG).map(([k,v])=>[k,v[0]])].map(([k,t])=>`<button data-ar="${k}" aria-pressed="${(S.ar||'')===k}">${tr(t)}</button>`).join('')}<button class="plus" data-new="1">${ico('add')}${tr('직접 추가')}</button></div><div id="rows">${rows(S.q)}</div></div></div>`},
  neww(){return `<div class="top"><button class="back" id="nback">${ico('chevron_left')}${tr('목록으로')}</button><h1>${tr('목록에 없는 위스키 추가')}</h1></div><div class="scr"><div class="pad"><div class="grp"><h2><label for="nn">${tr('위스키 이름')}</label></h2><input id="nn" maxlength="40" autocomplete="off" placeholder="${tr('예: 스프링뱅크10')}" value="${esc(S.nn)}"><p class="mute" style="margin-top:8px">${tr('숙성 연수가 있으면 이름 뒤에 함께 적어주세요.')}</p></div><div class="grp" id="like" aria-live="polite">${like(S.nn)}</div><div class="grp"><h2>${tr('산지')}</h2><div class="chips">${[...Object.entries(REG).map(([k,v])=>[k,v[0]]),['none','잘 모르겠어요']].map(([k,t])=>`<button data-g="${k}" data-s="${S.nr===k?1:0}" aria-pressed="${S.nr===k}">${tr(t)}</button>`).join('')}</div></div><p class="mute">${tr('노트를 쓰면 바로 지도에 올라가요.')}</p></div></div><div class="dock"><button class="go" id="nnext" ${ready()?'':'disabled'}>${tr('맛 노트 쓰기')}</button></div>`},
