@@ -160,7 +160,7 @@ nav [data-tab=add]{color:var(--go);font-weight:600}nav svg{stroke-width:1.6}
 .lm{position:absolute;right:0;top:50px;z-index:6;display:grid;width:158px;padding:4px;background:#1b1b1b;border-radius:12px;box-shadow:0 8px 30px #000}
 .lm button{display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;text-align:left}.lm small{font-size:12px;color:var(--mute)}.lm [aria-pressed=true]{background:#3a3a3a}
 .lm button:lang(ja){font-family:"Pretendard JP","Yu Gothic",sans-serif}
-.login{padding:0 4px;font-size:14px;color:var(--ink);white-space:nowrap}.nick{padding:0 12px;border:1px solid var(--line);border-radius:22px;font-size:14px;white-space:nowrap}
+.nick{padding:0 12px;border:1px solid var(--line);border-radius:22px;font-size:14px;white-space:nowrap}
 .acts{gap:8px}.logo small{font-size:12px}
 .hud:has(.lm){z-index:5}.top{position:relative;z-index:2}
 html:lang(ja){--f:"Pretendard JP","Pretendard","Yu Gothic",sans-serif}html:lang(ja) :is(p,h1,h2){word-break:normal;line-break:strict;word-break:auto-phrase}
@@ -190,7 +190,7 @@ html:lang(ja){--f:"Pretendard JP","Pretendard","Yu Gothic",sans-serif}html:lang(
 @media(min-width:900px){.full .tip{left:32px;top:84px}}
 @media(max-width:600px){:lang(en) .pads button{font-size:13px;padding:0 8px}:is(:lang(en),:lang(ja)) .pads{column-gap:6px}}
 .logo #home{position:relative;display:block;min-height:0;letter-spacing:inherit;line-height:inherit;white-space:nowrap}.logo #home::before{content:"";position:absolute;inset:-12px -6px -6px}
-.sky>.cap{left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(#0000,#000d 55%);pointer-events:none}
+.sky>.cap{left:0;right:0;bottom:0;padding:0 20px 10px;color:#3a3e46;font-size:12px;pointer-events:none}
 /* 검색 결과는 검색창과 같은 폭으로, 채팅창보다 위에 둔다 */
 #hits{scrollbar-width:thin;scrollbar-color:#4a4a4a #0000}.hud:has(.find){z-index:5}@media(min-width:900px){.full #hits{left:32px;right:32px}}
 /* 검색창 글자는 카테고리와 같은 14px. 휴대폰에서는 입력한 글자만 16px로 둔다(더 작으면 아이폰이 화면을 저절로 확대한다) */
@@ -206,7 +206,9 @@ svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}.back{display:inlin
 #clog .sys button{display:flex;align-items:flex-start;gap:7px;width:100%;min-height:0;padding:7px 10px;border-radius:9px;background:#0b1f3a80;color:#b5dbff;font-size:12px;line-height:1.5;text-align:left}#clog .sys b{display:block;color:#fff;font-size:12px;font-weight:600;margin:0;white-space:normal}#clog .sys svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--go)}.tick em{font-style:normal;color:#b5dbff}.tick em b{color:#fff;font-size:12.6px;font-weight:600;margin:0}
 .chat form button:focus-visible{outline-offset:-7px;border-radius:14px}
 /* 지금 인기 있는 위스키 */
-.need{position:relative;align-items:center}.hot{position:relative;flex:1;min-width:0;display:grid;gap:3px;min-height:50px;padding-right:32px;text-align:left}.hot small{font-size:12px;font-weight:400;color:var(--go)}.hot .ud{position:absolute;right:4px;bottom:3px;width:20px;height:20px;color:var(--mute)}
+.need{position:relative;align-items:center}.hot{position:relative;flex:1;min-width:0;display:grid;gap:3px;min-height:50px;padding-right:32px;text-align:left}.hot small{font-size:12px;font-weight:400;color:var(--go)}.hot .ud{position:absolute;right:4px;bottom:5px;width:20px;height:20px;color:var(--mute)}
+/* 멈추기 버튼은 순위 줄(높이 26px)의 가운데에 맞춘다 */
+.need #move{align-self:end;height:44px;min-height:0;margin-bottom:-7px}
 .roll{position:relative;display:block;height:26px;overflow:hidden}.rl{position:absolute;inset:0;display:flex;align-items:center;gap:10px}.rl.in{animation:rin .45s ease both}.rl.out{animation:rout .45s ease both}@keyframes rin{from{transform:translateY(100%);opacity:0}}@keyframes rout{to{transform:translateY(-100%);opacity:0}}
 .hot b,.top10 b{display:block;flex:none;min-width:20px;font:400 15px/1.3 var(--n);color:var(--ink)}.hot span span,.top10 li span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;font-weight:500}
 .mv{flex:none;display:inline-flex;align-items:center;font-style:normal;font-size:12px;color:var(--mute)}.mv svg{width:18px;height:18px;margin-right:-2px}.mv.up,.mv.new{color:#ff8f70}.mv.down{color:var(--go)}.mv.new{font-size:10.5px;font-weight:600}
@@ -216,7 +218,13 @@ svg.mi,nav svg.mi,.newb svg.mi{fill:currentColor;stroke:none}.back{display:inlin
 .flatneed .top10{left:16px;right:16px;bottom:12px}
 /* 슬로건과 이용방법 */
 .logo small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.logo .slo{white-space:nowrap}.logo #tip{display:inline-flex;align-items:center;gap:5px;width:auto;height:22px;margin:0;border-radius:0;background:none;color:var(--ink);font:500 12px/1 var(--f);white-space:nowrap}.logo #tip i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#2a2a2a}.logo #tip svg{margin:0}.logo #tip:hover,.logo #tip[aria-expanded=true]{background:none;color:var(--go)}.logo #tip[aria-expanded=true] i{background:var(--go);color:#03101f}
-@media(max-width:600px){.logo small{flex-direction:column;align-items:flex-start}}
+/* 상단: 로고가 먼저 보이게 버튼의 상자를 없애고, 좁은 화면은 첫 줄 로고와 버튼, 둘째 줄 슬로건과 이용방법으로 나눈다 */
+.acts .ic,.acts #lang{background:none;border:0;min-width:44px;min-height:44px}.acts .ic:hover,.acts #lang:hover,.acts [aria-expanded=true]{color:var(--go)}
+@media(max-width:899px){.bar,.full .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:max(6px,env(safe-area-inset-top,0px)) 8px 0 20px}.logo{display:contents}.logo #home,.full .logo #home{font:400 clamp(15px,4.4vw,18px)/1.25 var(--n);letter-spacing:.02em;justify-self:start}
+.logo small{grid-column:1/-1;grid-row:2;justify-content:space-between;flex-wrap:nowrap;margin:-3px 12px 4px 0}.acts,.full .acts{gap:0}
+.full .acts .dim{position:absolute;right:20px;top:calc(100% + 4px);padding:3px}.full .acts .dim button{min-width:46px;min-height:38px;font-size:13px;color:#fff;position:relative}.full .acts .dim button::before{content:"";position:absolute;inset:-6px 0}.full .acts .dim [aria-pressed=true]{display:block}.sky>.dim{right:20px}.sky>.dim button{min-width:46px;font-size:13px}}
+/* 3D/평면: 보이는 크기는 작게, 누르는 영역은 위아래로 넓게 */
+.dim,.full .acts .dim{padding:2px;border-radius:8px}.dim button,.sky>.dim button,.full .acts .dim button{min-width:38px;min-height:28px;padding:0 8px;font-size:12px;border-radius:6px;position:relative}.dim button::before,.full .acts .dim button::before{content:"";position:absolute;inset:-8px 0}
 body:not(.full) .tip{max-height:calc(100% - 92px)}
 @media(min-width:900px){.full .tip{max-height:calc(100% - 108px)}}
 @media(min-width:900px) and (max-height:760px){.full .tip{max-height:calc(100% - 96px)}.tb h3{margin:14px 0 7px}.tb ol{gap:9px}.gm{height:116px}.tb ul{margin-top:10px;gap:2px}}
@@ -268,7 +276,7 @@ const I18={
 '주 메뉴':['Main menu','メインメニュー'],'언어':['Language','言語'],
 
 '전체':['All','すべて'],'스페이사이드':['Speyside','スペイサイド'],'하이랜드':['Highland','ハイランド'],'아일라':['Islay','アイラ'],'그 외 스카치':['Other Scotch','その他スコッチ'],'버번':['Bourbon','バーボン'],'일본':['Japan','日本'],'한국·기타':['Korea & more','韓国・その他'],
-'평면':['2D','2D'],'등록이 많을수록 큰 병':['More notes, bigger bottle','登録が多いほど大きなボトル'],'예시 데이터':['Sample data','サンプルデータ'],'움직이기':['Play','動かす'],'멈추기':['Pause','止める'],
+'평면':['2D','2D'],'많이 기록될수록 병이 커져요':['More notes, bigger bottle','記録が増えるほどボトルが大きくなります'],'예시 데이터':['Sample data','サンプルデータ'],'움직이기':['Play','動かす'],'멈추기':['Pause','止める'],
 '다음 위스키':['Next whisky','次のウイスキー'],'위스키 찾기':['Find a whisky','ウイスキーを探す'],'로그인':['Log in','ログイン'],'궁금한 위스키를 검색해보세요':['Search for a whisky','気になるウイスキーを検索'],
 '위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':['Flavour map of {n} whiskies. Use the arrow keys to rotate, or pick a whisky from search.','ウイスキー{n}種の味の地図。矢印キーで回転、検索からウイスキーを選べます。'],
 '광고':['AD','広告'],'광고 (예시)':['Ad (sample)','広告（サンプル）'],'닫기':['Close','閉じる'],'광고는 위스키의 위치와 크기에 영향을 주지 않아요.':['Ads never affect a whisky’s position or size.','広告はウイスキーの位置や大きさに影響しません。'],
@@ -825,40 +833,47 @@ function ship(g,a,i,pr,uh,big){
   // 인공위성
   g.scale(dir*Math.max(.35,turn),1);g.fillStyle='#26304f';g.strokeStyle='#9aa3b5';g.lineWidth=.8;for(const y of[-34,12]){g.fillRect(-7,y,14,22);g.strokeRect(-7,y,14,22)}g.fillStyle='#c98a35';g.fillRect(-11,-8,20,16);g.fillStyle='#e8e8e4';g.fillRect(9,-9,4,18);g.restore();
   const len=(gap+W2)*z;C.ads[i]=[p[0]-dir*len/2+dir*10*z,p[1]-dir*Math.sin(ang)*len/2,len/2+16*z,24*z]}
+function grid2(g,w,h,x0,y0,st){
+  while(st>64)st/=2;while(st<24)st*=2;g.save();g.fillStyle='#dcdee2';g.fillRect(0,0,w,h);g.lineWidth=1;
+  for(const[k,c]of[[1,'#cfd2d7'],[4,'#bcc0c7']]){const d=st*k;g.strokeStyle=c;g.beginPath();for(let x=((x0%d)+d)%d;x<w;x+=d){const X=Math.round(x)+.5;g.moveTo(X,0);g.lineTo(X,h)}for(let y=((y0%d)+d)%d;y<h;y+=d){const Y=Math.round(y)+.5;g.moveTo(0,Y);g.lineTo(w,Y)}g.stroke()}
+  g.restore()}
 function sky(now=0){
   cancelAnimationFrame(C.raf);C.raf=0;const el=$('#sky');if(!el)return;const w=el.clientWidth,h=el.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
   if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){el.width=Math.round(w*dpr);el.height=Math.round(h*dpr)}
   const g=el.getContext('2d'),dt=Math.max(0,Math.min(50,now-C.t)),dr=Math.max(0,Math.min(250,now-C.t)),turn=C.idle&&S.d3&&!S.open;C.t=now;g.setTransform(dpr,0,0,dpr,0,0);
   if(turn&&!calm)C.ty+=dr*.0000175;if(!calm&&S.d3)C.st+=dt;
   const e=calm?1:1-Math.exp(-dt*.008);if(S.open)C.pick=S.open;C.sel+=((S.open?1:0)-C.sel)*e;C.yaw+=(C.ty*C.tf-C.yaw)*e;C.pitch+=(C.tp*C.tf-C.pitch)*e;C.f+=(C.tf-C.f)*e;
-  // 떠 있는 메뉴와 상세 창을 뺀 자리에 지도를 맞춘다
+  // 떠 있는 메뉴와 상세 창을 뺀 자리에 지도를 맞춘다. 채팅은 지도 위를 덮기만 하고, 여닫아도 지도는 그대로 둔다
   const box0=el.getBoundingClientRect(),sh=$('.sheet'),hud=$('.hud'),foot=$('.foot'),T=hud?hud.getBoundingClientRect().bottom-box0.top:0;let cov=S.d3?box0.bottom-(foot||$('#gnb')).getBoundingClientRect().top:0,side=0;
-  if(sh){const b=sh.getBoundingClientRect();if(b.width<w*.6)side=S.open?w-(b.left-box0.left):0;else cov=Math.max(cov,box0.bottom-b.top)}const cb=$('.chat')?.getBoundingClientRect();if(cb&&w<900)cov=Math.max(cov,box0.bottom-cb.top);const lf=cb&&w>=1100&&!S.open?130:0;C.lf=calm?lf:(C.lf??lf)+(lf-(C.lf??lf))*e;
+  if(sh){const b=sh.getBoundingClientRect();if(b.width<w*.6)side=S.open?w-(b.left-box0.left):0;else cov=Math.max(cov,box0.bottom-b.top)}const tk=$('.foot .tick');if(tk&&w>=900&&S.d3)cov-=tk.offsetHeight+16;const lf=S.d3&&w>=1100&&!S.open?130:0;C.lf=calm?lf:(C.lf??lf)+(lf-(C.lf??lf))*e;
   if(calm||C.cov<0){C.cov=cov;C.side=side}C.cov+=(cov-C.cov)*e;C.side+=(side-C.side)*e;const vh=h-T-C.cov,vw=w-C.side;
   g.fillStyle='#000';g.fillRect(0,0,w,h);
   // 가로·깊이 축(uh)과 세로 축(uy)을 따로 늘려 화면을 넓게 쓴다
-  const cy=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch),HB=Math.min(vw*.56,vh*.92),H3=Math.min(vw*(vw<900?.5:.46),vh*1.2),V3=vh*(vw<900?.46:.46),uh=H3+(vw*.41-H3)*(1-C.f),uy=V3+(vh*.37-V3)*(1-C.f),SS=Math.max(uh,uy),D=4.2,sel=S.open&&by(S.open),th=S.d3&&sel?-(sel.x*cy+sel.z*sy)/5*uh*.85*C.zoom:0;C.hx+=(th-C.hx)*e;const bx=vw/2+C.lf+C.hx,tv=S.d3?(sel?sel.y/5*cp:C.tv):0;C.uy=uy;C.v+=(tv-C.v)*e;const by0=T+vh*(.5+.02*C.f)-(vw<900?4*C.f:0)+C.v*uy*C.zoom-(vw<900?C.sel*C.f*(LG==='en'?8:24):0);
+  const cy=Math.cos(C.yaw),sy=Math.sin(C.yaw),cp=Math.cos(C.pitch),sp=Math.sin(C.pitch),HB=Math.min(vw*.56,vh*.92),H3=Math.min(vw*(vw<900?.5:.46),vh*1.2),V3=vh*(vw<900?.46:.46),uh=H3+(vw*.37-H3)*(1-C.f),uy=V3+(vh*.37-V3)*(1-C.f),SS=Math.max(uh,uy),D=4.2,sel=S.open&&by(S.open),th=S.d3&&sel?-(sel.x*cy+sel.z*sy)/5*uh*.85*C.zoom:0;C.hx+=(th-C.hx)*e;const bx=vw/2+C.lf+C.hx,tv=S.d3?(sel?sel.y/5*cp:C.tv):0;C.uy=uy;C.v+=(tv-C.v)*e;const by0=T+vh*(.5+.02*C.f)-(vw<900?4*C.f:0)+C.v*uy*C.zoom-(vw<900?C.sel*C.f*(LG==='en'?8:24):0);
   // 평면 지도: (mx, my)는 화면 가운데에 오는 지도 위치. 고른 위스키가 화면 밖이면 그쪽으로 옮긴다
   Object.assign(C,{uh,vw,vh,bx,by:by0});
   if(!S.d3){if(S.open!==C.seen){C.seen=S.open;if(sel&&(Math.abs(sel.x/5-C.mx)*uh*C.zoom>vw*.44||Math.abs(sel.y/5-C.my)*uy*C.zoom>vh*.4))C.go=keep(sel.x/5,sel.y/5,C.zoom)}
     const q=C.go;if(q){C.mx+=(q.x-C.mx)*e;C.my+=(q.y-C.my)*e;C.zoom+=(q.z-C.zoom)*e;if(Math.abs(q.x-C.mx)+Math.abs(q.y-C.my)+Math.abs(q.z-C.zoom)<.004){C.mx=q.x;C.my=q.y;C.zoom=q.z;C.go=null}}}
   const X0=bx-C.mx*uh*C.zoom*(1-C.f),Y0=by0+C.my*uy*C.zoom*(1-C.f);
   const pr=(x,y,z)=>{x*=uh;y*=uy;z*=uh;const X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cp-Z*sp,Q=y*sp+Z*cp,k=(1+C.f*(D/(D-Math.min(2.4,Q/SS*.9))-1))*C.zoom;return[X0+X*k,Y0-Y*k,k,Q]};
-  space(g,w,h,cy,sy,cp,sp,uy,now);
+  // 평면 지도는 3D와 확실히 구분되게 밝은 회색 격자 위에 그린다. 격자는 지도와 함께 움직인다
+  const lite=C.f<.5,GO=lite?'#0b66d0':'#4da3ff';
+  if(!lite)space(g,w,h,cy,sy,cp,sp,uy,now);
+  else grid2(g,w,h,X0,Y0,uh*.2*C.zoom);
   g.textAlign='center';g.lineJoin='round';const F=(n,b=400)=>g.font=`${b} ${n}px ${FF()}`;F(13);
   const box=[],free=(x,y,W2)=>!box.some(b=>Math.abs(b[0]-x)<(b[2]+W2)/2+4&&Math.abs(b[1]-y)<17);
   const word=(t,x,y,c='#fff',must,pin)=>{if(x<-20||x>vw+20||y<T-10||y>h+10)return true;const W2=g.measureText(t).width;x=Math.max(W2/2+8,Math.min(vw-W2/2-8,x));if(pin||!S.d3)y=Math.max(T+14,Math.min(h-Math.max(C.cov,30)-6,y));if(!must&&!free(x,y,W2))return false;box.push([x,y,W2]);ink(t,x,y,c);return true};
   // 굵어 보이지 않게 테두리 대신 옅은 그림자만 쓴다
-  const ink=(t,x,y,c)=>{g.save();g.shadowColor='#000';g.shadowBlur=3*dpr;g.fillStyle=c;g.fillText(t,x,y);g.restore()};
+  const ink=(t,x,y,c)=>{g.save();g.shadowColor=lite?'#eceef1':'#000';g.shadowBlur=3*dpr;g.fillStyle=c;g.fillText(t,x,y);if(lite)g.fillText(t,x,y);g.restore()};
   // 병 이름: 윗줄 영어(보통 굵기), 아랫줄 고른 언어(얇고 작게)
   const plate=(o,x,y,must)=>{const n=NM[o.n],a=n?n[0]:o.n,b=n&&LG!=='en'&&wn(o.n)!==a?wn(o.n):'',z=o===open?14:vw<600?11:12,z2=o===open?11.5:vw<600?10:10.5;F(z,500);const wa=g.measureText(a).width;F(z2,300);const wb=b?g.measureText(b).width:0,W2=Math.max(wa,wb);if(x<-20||x>vw+20||y<T-10||y>h+10)return true;
     x=Math.max(W2/2+8,Math.min(vw-W2/2-8,x));if(!S.d3)y=Math.max(T+14,Math.min(h-Math.max(C.cov,30)-(b?20:6),y));if(!must&&!(free(x,y,wa)&&(!b||free(x,y+14,wb))))return false;box.push([x,y,wa]);if(b)box.push([x,y+14,wb]);
-    F(z,500);ink(a,x,y,'#e4e4e4');if(b){F(z2,300);ink(b,x,y+14,'#bdbdbd')}return true};
+    F(z,500);ink(a,x,y,lite?'#15171b':'#e4e4e4');if(b){F(z2,lite?400:300);ink(b,x,y+14,lite?'#43474f':'#bdbdbd')}return true};
   // 축: 화면 밖으로 나가면 이름은 화면 가장자리에 둔다
   const A=1+.9*C.f,ax=[[[-A,0,0],[A,0,0],'라이트','리치'],[[0,-1.02-1.1*C.f,0],[0,1.02+1.1*C.f,0],'섬세','스모키']];if(C.f>.05)ax.push([[0,0,-A],[0,0,A],'달콤','스파이시']);
-  const o0=pr(0,0,0),edge=p=>{let t=1;const lim=(o,q,a,b)=>{if(q>b)t=Math.min(t,(b-o)/(q-o));if(q<a)t=Math.min(t,(o-a)/(o-q))};lim(o0[0],p[0],16+C.lf*2.5,vw-16);lim(o0[1],p[1],T+16,T+vh-10);return[o0[0]+(p[0]-o0[0])*t,o0[1]+(p[1]-o0[1])*t]};
-  const names=[];ax.forEach(([a,b,m,n],i)=>{const p=pr(...a),q=pr(...b),al=i===2?C.f:1;for(const[e0,t]of[[p,m],[q,n]]){const l=g.createLinearGradient(o0[0],o0[1],e0[0],e0[1]);l.addColorStop(0,`rgba(255,255,255,${.5*al})`);l.addColorStop(1,`rgba(255,255,255,${.16*al})`);g.strokeStyle=l;g.lineWidth=1;g.beginPath();g.moveTo(o0[0],o0[1]);g.lineTo(e0[0],e0[1]);g.stroke();
-    if((i<2||C.f>.5)&&Math.hypot(e0[0]-o0[0],e0[1]-o0[1])>50){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),z=S.d3?edge(e0):i?[cl(o0[0],vw*.32,vw*.6),o0[0]>0&&o0[0]<vw?cl(e0[1],T+16,T+vh-10):e0[1]>o0[1]?T+vh-10:T+16]:[o0[1]>T&&o0[1]<T+vh?cl(e0[0],16,vw-16):e0[0]>o0[0]?vw-16:16,cl(o0[1],T+vh*.3,T+vh*.7)];names.push([t,z[0],z[1]+(i===1&&e0[1]>o0[1]?4:-8)])}}
+  const o0=pr(0,0,0),edge=p=>{let t=1;const lim=(o,q,a,b)=>{if(q>b)t=Math.min(t,(b-o)/(q-o));if(q<a)t=Math.min(t,(o-a)/(o-q))};lim(o0[0],p[0],16+C.lf*2.7,vw-16);lim(o0[1],p[1],T+16,T+vh-10);return[o0[0]+(p[0]-o0[0])*t,o0[1]+(p[1]-o0[1])*t]};
+  const names=[];ax.forEach(([a,b,m,n],i)=>{const p=pr(...a),q=pr(...b),al=i===2?C.f:1;for(const[e0,t]of[[p,m],[q,n]]){const l=g.createLinearGradient(o0[0],o0[1],e0[0],e0[1]);const rgb=lite?'70,76,88':'255,255,255';l.addColorStop(0,`rgba(${rgb},${(lite?.8:.5)*al})`);l.addColorStop(1,`rgba(${rgb},${(lite?.5:.16)*al})`);g.strokeStyle=l;g.lineWidth=1;g.beginPath();g.moveTo(o0[0],o0[1]);g.lineTo(e0[0],e0[1]);g.stroke();
+    if((i<2||C.f>.5)&&Math.hypot(e0[0]-o0[0],e0[1]-o0[1])>50){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),z=S.d3?edge(e0):i?[cl(o0[0],vw*.32,vw*.6),o0[0]>0&&o0[0]<vw?cl(e0[1],T+16,T+vh-10):e0[1]>o0[1]?T+vh-10:T+16]:[o0[1]>T&&o0[1]<T+vh?cl(e0[0],16,vw-16):e0[0]>o0[0]?vw-16:16,cl(o0[1],T+vh*.3,T+vh*.7)];names.push([t,z[0],z[1]+(i===1&&e0[1]>o0[1]?(S.d3?4:18):i||S.d3?-8:5),i||S.d3?0:e0[0]>o0[0]?1:-1])}}
     if(C.f>.3){g.fillStyle=`rgba(255,255,255,${.4*C.f})`;for(let t=-1;t<=1.01;t+=.2){if(Math.abs(t)<.05)continue;const d=pr(i===0?t:0,i===1?t:0,i===2?t:0);g.beginPath();g.arc(d[0],d[1],Math.min(2.2,1.3*d[2]),0,7);g.fill()}}});
   const open=S.open&&by(S.open),kin=open&&open.c>=1?near(open):[],L=W.filter(o=>o.c>=1);
   // 병 크기는 5단계로 고정한다. 등록이 아무리 많아도 '갤런'보다 커지지 않는다
@@ -871,22 +886,21 @@ function sky(now=0){
   P.filter(v=>!v.off&&v.p[0]>-20&&v.p[0]<vw+20&&v.p[1]>T-20&&v.p[1]<T+vh+20).sort((a,b)=>b.o.c-a.o.c).forEach((v,i)=>v.rk=i);
   for(const v of P){const to=v.o===open||kin.includes(v.o)||S.fresh===v.o.n||v.rk<nName?1:v.rk<nBot?.55:0;v.o.b??=to;v.o.b+=(to-v.o.b)*e;if(Math.abs(to-v.o.b)<.01)v.o.b=to;else morph=true;v.b=v.o.b;const k=Math.max(.001,v.b*near1);v.H*=k;v.w=Math.max(5,v.w*k);v.R=Math.max(5,v.R*k)}
   const PB=P.filter(v=>v.b>.03);
-  for(const{o,p,b,off}of P)if(b<.5){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[o.r][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill();g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,7);g.fill();if(S.me&&my[o.n]){g.strokeStyle='#4da3ff';g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
-  if(kin.length){const a=P.find(v=>v.o===open).p;g.strokeStyle='#4da3ff';g.lineWidth=1.8;g.lineCap='round';g.setLineDash([4,8]);g.shadowColor='#4da3ff';g.shadowBlur=8;for(const k of kin){const b=P.find(v=>v.o===k).p;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([]);g.shadowBlur=0;g.lineCap='butt'}
-  if(open&&open.c>=1){const v=P.find(v=>v.o===open),y=v.p[1]+v.H*v.p[2]*cp,A=v.w*2.1,B2=A*Math.max(.2,Math.abs(sp));g.save();g.shadowColor='#4da3ff';g.shadowBlur=18;g.strokeStyle='#b5dbff';g.lineWidth=2;g.beginPath();g.ellipse(v.p[0],y,A,B2,0,0,7);g.stroke();g.restore()}
+  for(const{o,p,b,off}of P)if(b<.5){const r=(1.5+.5*lv(o))*Math.max(.8,Math.min(1.8,p[2])),c=REG[o.r][1];g.save();g.translate(p[0],p[1]);g.globalAlpha=(1-b*2)*(off?.18:1);const l=g.createRadialGradient(0,0,0,0,0,r*GLOW);l.addColorStop(0,c+'cc');l.addColorStop(.3,c+'44');l.addColorStop(1,c+'00');if(!lite){g.fillStyle=l;g.beginPath();g.arc(0,0,r*GLOW,0,7);g.fill()}g.fillStyle=c;g.beginPath();g.arc(0,0,lite?r+1:r,0,7);g.fill();if(lite){g.strokeStyle='#3a3e46';g.lineWidth=1;g.stroke()}if(S.me&&my[o.n]){g.strokeStyle=GO;g.lineWidth=1.5;g.beginPath();g.arc(0,0,r+5,0,7);g.stroke()}g.restore()}
+  if(kin.length){const a=P.find(v=>v.o===open).p;g.strokeStyle=GO;g.lineWidth=1.8;g.lineCap='round';g.setLineDash([4,8]);g.shadowColor=GO;g.shadowBlur=lite?0:8;for(const k of kin){const b=P.find(v=>v.o===k).p;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.setLineDash([]);g.shadowBlur=0;g.lineCap='butt'}
+  if(open&&open.c>=1){const v=P.find(v=>v.o===open),y=v.p[1]+v.H*v.p[2]*cp,A=v.w*2.1,B2=A*Math.max(.2,Math.abs(sp));g.save();g.shadowColor=GO;g.shadowBlur=lite?4:18;g.strokeStyle=lite?GO:'#b5dbff';g.lineWidth=2;g.beginPath();g.ellipse(v.p[0],y,A,B2,0,0,7);g.stroke();g.restore()}
   C.ads=[];C.fl=[];const fly=back=>{if(C.f>.6)ADS.forEach((a,i)=>{if(back){g.globalAlpha=open?.25:Math.min(1,(C.f-.6)*3);ship(g,a,i,pr,uh,vw>800);g.globalAlpha=1}})};const cam={cy,sy,cp,sp,X0,Y0,D,S:SS,f:C.f,zoom:C.zoom};if(!M3)fly(true);
   if(M3){draw3(PB,w,h,dpr,cam,C.f>.6?ADS.map((a,i)=>ship3(a,i,pr,cam,uh,uy,vw>800,PB)):[]);g.drawImage(GLC,0,0,w,h)}
   C.hit=[];
   for(const{o,p,R,w:bw,off,born,H}of P){g.globalAlpha=off?.22:1;
     if(!M3&&o.b>.03)bottle(g,o,p[0],p[1],H*p[2],0,'');
-    if(born<1){g.strokeStyle='#fff';g.lineWidth=2;g.globalAlpha=1-born;g.beginPath();g.arc(p[0],p[1],R+born*60,0,7);g.stroke()}
+    if(born<1){g.strokeStyle=lite?GO:'#fff';g.lineWidth=2;g.globalAlpha=1-born;g.beginPath();g.arc(p[0],p[1],R+born*60,0,7);g.stroke()}
     C.hit.push([o,p[0],p[1],off,R,bw])}
   g.globalAlpha=1;if(!M3)fly(false);
-  // 평면 지도의 축 이름은 늘 보인다. 병과 겹치면 위아래로 비켜 서고, 병 이름보다 먼저 자리를 잡는다
-  if(!S.d3){F(13);for(const[t,x,y]of names){const l=tr(t),W2=g.measureText(l).width,X=Math.max(W2/2+8,Math.min(vw-W2/2-8,x)),hit=d=>P.some(v=>{const b=v.b>.03;return Math.abs(v.p[0]-X)<(b?v.w/2:5)+W2/2+3&&Math.abs(v.p[1]-(y+d-4))<(b?v.R:5)+9}),d=[0,26,-18,40,-32,54,-46].find(d=>!hit(d))??0;word(l,x,y+d,'#a8a8a8',1,1)}}
+  // 축 이름은 축 끝에 고정한다. 병이나 점을 피해 움직이지 않고, 병 이름이 축 이름을 피한다
+  F(13);for(const[t,x,y,side]of names){const l=tr(t),W2=g.measureText(l).width,X=Math.max(W2/2+8,Math.min(vw-W2/2-8,x+side*(W2/2+8)));if(!S.d3||free(X,y,W2)){g.fillStyle=lite?'#dcdee2e0':'#000000a8';g.beginPath();g.roundRect(X-W2/2-4,y-14,W2+8,19,4);g.fill()}word(l,X,y,lite?'#3a3e46':'#c4c4c4',!S.d3,1)}
   // 큰 병 이름부터 자리를 잡는다
   for(const{o,p,R,off,rk}of[...PB].sort((a,b)=>(b.o===open)-(a.o===open)||(a.rk??999)-(b.rk??999)))if(!off&&(o===open||kin.includes(o)||rk<nName)){F(12,500);const two=LG!=='en'&&NM[o.n]?14:0,lw=g.measureText(NM[o.n]?.[0]||o.n).width*.3,on=(x,y,e=0)=>PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-x)<v.w+e&&Math.abs(v.p[1]-y)<v.R*.95+two/2),lo=p[1]+R+(o===open?30:16),hi=p[1]-R-7-two;if(o===open)plate(o,p[0],lo,1);else if(!PB.some(v=>v.o!==o&&v.p[3]>p[3]&&Math.abs(v.p[0]-p[0])<v.w&&Math.abs(v.p[1]-p[1])<v.R*.95))(!on(p[0],lo-4+two/2,lw)&&plate(o,p[0],lo))||(!on(p[0],hi-4+two/2,lw)&&plate(o,p[0],hi))||rk<4&&plate(o,p[0],lo)}
-  F(13);if(S.d3)for(const[t,x,y]of names)if(!C.ads.some(v=>v&&Math.abs(v[0]-x)<v[2]+10&&Math.abs(v[1]-y)<v[3])&&!PB.some(v=>Math.abs(v.p[0]-Math.min(vw-28,x))<v.w+18&&Math.abs(v.p[1]-y)<v.R+4))word(tr(t),x,y,'#a8a8a8',0,1);
   if(S.fresh&&now-C.born>900)S.fresh=null;
   if(!calm&&(turn||S.d3||C.go||S.fresh||morph||Math.abs(C.ty*C.tf-C.yaw)+Math.abs(C.tp*C.tf-C.pitch)+Math.abs(C.tf-C.f)+Math.abs(tv-C.v)+Math.abs((S.open?1:0)-C.sel)+Math.abs(th-C.hx)/100+(Math.abs(cov-C.cov)+Math.abs(side-C.side))/100>.002))kick();
 }
@@ -999,14 +1013,14 @@ const V={
  map(){const o=S.open&&by(S.open),on=o&&o.c>=1,nx=o&&LV[lv(o)+1];
   const full=S.d3,regs=`<div class="regs"><button data-r="" aria-pressed="${!S.reg}">${tr('전체')}</button>${Object.entries(REG).map(([k,[t,c]])=>`<button data-r="${k}" aria-pressed="${S.reg===k}"><i class="dot" style="background:${c}"></i>${tr(t)}</button>`).join('')}</div>`,
   dim=`<div class="dim"><button data-d="3" aria-pressed="${S.d3}">3D</button><button data-d="2" aria-pressed="${!S.d3}">${tr('평면')}</button></div>`,
-  cap=`<div class="cap"><span>${tr('등록이 많을수록 큰 병')}</span><span>${tr('예시 데이터')}</span></div>`,
+  cap=`<div class="cap"><span>${tr('많이 기록될수록 병이 커져요')}</span><span>${tr('예시 데이터')}</span></div>`,
   ml=tr(calm?'움직이기':'멈추기'),
   mv=`<button id="move" aria-label="${ml}" title="${ml}">${ico(calm?'play_arrow-fill':'pause-fill')}</button>`,
   more=o?'':`<div class="need ${full?'':'flatneed'}">${hots()}${full?mv:''}</div>`;
-  return `${full?'<div class="hud">':''}<header class="bar"><span class="logo"><button id="home" aria-label="WHISKY PLANET · ${tr('지도 처음 각도로')}">WHISKY PLANE<svg class="lt" viewBox="0 0 84 72" aria-hidden="true"><path d="M0 0H84V15.5H50.5V72H33.500V15.5H0Z"/></svg></button><small><span class="slo">${tr('당신만의 위스키 세계를 발견하세요.')}</span><button id="tip" aria-expanded="${!!S.tip}">${tr('이용방법')}<i>${ico('question_mark')}</i></button></small></span><span class="acts">${full?`<button class="ic" id="find" aria-label="${tr('위스키 찾기')}" aria-expanded="${!!S.find}">${mag}</button>`:`${S.me?'':`<button class="login" id="login">${tr('로그인')}</button>`}`}${lang()}${full?dim:''}</span></header>
+  return `${full?'<div class="hud">':''}<header class="bar"><span class="logo"><button id="home" aria-label="WHISKY PLANET · ${tr('지도 처음 각도로')}">WHISKY PLANE<svg class="lt" viewBox="0 0 84 72" aria-hidden="true"><path d="M0 0H84V15.5H50.5V72H33.500V15.5H0Z"/></svg></button><small><span class="slo">${tr('당신만의 위스키 세계를 발견하세요.')}</span><button id="tip" aria-expanded="${!!S.tip}">${tr('이용방법')}<i>${ico('question_mark')}</i></button></small></span><span class="acts">${full?`<button class="ic" id="find" aria-label="${tr('위스키 찾기')}" aria-expanded="${!!S.find}">${mag}</button>`:''}${lang()}${full?dim:''}</span></header>
   ${!full||S.find?`<div class="find">${mag}<input id="mq" type="search" aria-label="${tr('위스키 찾기')}" placeholder="${tr('궁금한 위스키를 검색해보세요')}" autocomplete="off"><div id="hits"></div></div>`:''}
   ${regs}${full?'</div>':''}
-  <div class="sky"><canvas id="sky" tabindex="0" role="img" aria-label="${tr(full?'위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.',{n:W.filter(w=>w.c>=1).length})}"></canvas>${full?'':dim+cap}</div>${full?(o||S.ad!=null?'':`<div class="foot">${chatOn()?'':`<button class="tick" id="chat" aria-expanded="false" aria-label="${tr('채팅')}">${talk}<span>${last()}</span></button>`}${chatOn()&&innerWidth<900?'':more}</div>`):more}${full&&chatOn()&&!(innerWidth<900&&(o||S.ad!=null))?chat():''}
+  <div class="sky"><canvas id="sky" tabindex="0" role="img" aria-label="${tr(full?'위스키 {n}종의 맛 지도. 화살표 키로 돌리고, 검색에서 위스키를 고를 수 있어요.':'위스키 {n}종의 맛 지도. 화살표 키로 옮기고, 더하기와 빼기 키로 확대하거나 줄일 수 있어요.',{n:W.filter(w=>w.c>=1).length})}"></canvas>${full?'':dim+cap}</div>${full?(o||S.ad!=null?'':`<div class="foot"${chatOn()&&innerWidth<900?' inert':''}>${chatOn()&&innerWidth>=900?'':`<button class="tick" ${chatOn()?'':'id="chat" '}aria-expanded="false" aria-label="${tr('채팅')}">${talk}<span>${last()}</span></button>`}${more}</div>`):more}${full&&chatOn()&&!(innerWidth<900&&(o||S.ad!=null))?chat():''}
   ${S.tip&&!o&&S.ad==null&&!S.find?guide():''}
   ${full&&!o&&S.ad!=null?!ADS[S.ad].ad?`<section class="sheet" aria-label="${tr('위스키 플래닛')}"><div class="row"><h2>${tr('위스키 플래닛')}</h2><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${tr('당신만의 위스키 세계를 발견하세요.')}</p><p class="mute">${tr('세상의 모든 위스키와 당신의 취향을 연결하다.')}</p></section>`:`<section class="sheet" aria-label="${tr('광고')}"><div class="row"><div><p class="mute">${tr('광고 (예시)')}</p><h2>${esc(tr(ADS[S.ad].t))}</h2></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div><p>${esc(tr(ADS[S.ad].d))}</p><p class="mute">${tr('광고는 위스키의 위치와 크기에 영향을 주지 않아요.')}</p></section>`:''}
   ${o?`<section class="sheet" aria-label="${esc(wn(o.n))}"><div class="row"><div><h2>${esc(wn(o.n))}</h2><p class="mute">${[rg(o),...(on?[tr(o.c===1?'첫 노트의 위치':o.c<20?'모두의 평균 위치 (초기)':'모두의 평균 위치'),...(o.s>=2.5?[tr('의견이 갈려요')]:[])]:[tr('{n}명 더 모이면 지도에 올라가요',{n:5-o.c})])].join(' · ')}</p></div><button class="x" id="close" aria-label="${tr('닫기')}">${xx}</button></div>${on?`<div class="stat"><p><span class="num">${o.c.toLocaleString()}</span><span>${tr('명이 등록')}</span></p><u class="pg" style="--v:${nx?(o.c-LV[lv(o)][0])/(nx[0]-LV[lv(o)][0])*100:100}%"></u><p class="cap2"><span>${tr('병 크기')} <b>${tr(LV[lv(o)][1])}</b></span><span>${nx?tr('{t}까지 {n}명',{t:tr(nx[1]),n:(nx[0]-o.c).toLocaleString()}):tr('가장 큰 병이에요')}</span></p></div><div class="tags" role="list" aria-label="${tr('많이 느낀 향과 맛')}">${o.f.map(([a])=>`<span role="listitem">${tr(a)}</span>`).join('')}</div><p class="mute">${tr('가까운 맛')}: ${near(o).map(w=>esc(wn(w.n))).join(', ')}</p>`:''}<button class="go" data-w="${esc(o.n)}">${tr(S.me&&my[o.n]?'내 노트 고치기':'나도 등록하기')}</button></section>`:''}`},
@@ -1044,9 +1058,9 @@ function render(){
   if(S.keep&&$('.scr'))$('.scr').scrollTop=top;S.keep=false;
 }
 document.addEventListener('input',e=>{if(e.target.id==='cin')S.cd=e.target.value;if(e.target.id==='nn'){S.nn=e.target.value;$('#like').innerHTML=like(S.nn);$('#nnext').disabled=!ready()}if(e.target.id==='q'){S.q=e.target.value;S.ar=null;nof();pads();$('#rows').innerHTML=rows(S.q)}if(e.target.id==='mq')$('#hits').innerHTML=hits(e.target.value)});
-const noauth=()=>{const f={save:'#next',nick:'#nick',sort:'#sortb',filter:'#filtb'}[S.auth]||'#login';S.auth=null;S.keep=true;render();$(f)?.focus({preventScroll:true})},ask=v=>{S.auth=v;S.keep=true;render();$('#auth .box').focus({preventScroll:true})};
+const noauth=()=>{const f={save:'#next',nick:'#nick',sort:'#sortb',filter:'#filtb'}[S.auth];S.auth=null;S.keep=true;render();if(f)$(f)?.focus({preventScroll:true})},ask=v=>{S.auth=v;S.keep=true;render();$('#auth .box').focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.auth){noauth();return}if(e.key==='Escape'&&S.lm){S.lm=false;render();$('#lang')?.focus()}else if(e.key==='Escape'&&S.tip&&$('#tipbox')){seen();render();$('#tip')?.focus()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.auth&&(e.target.id==='auth'||b?.id==='authx')){noauth();return}if(!b){const t=S.tip&&!e.target.closest('.tip');if(t)seen();if(S.lm&&!e.target.closest('.lg')){S.lm=false;render()}else if(t)render();return}const d=b.dataset;if(b.id==='nick'){S.nk=NICK;ask('nick');$('#nk').select();return}if(b.closest('#nf'))return;if(b.id==='login'||b.id==='next'&&S.part==='fin'&&!S.me){ask(b.id==='login'?'open':'save');return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.auth&&(e.target.id==='auth'||b?.id==='authx')){noauth();return}if(!b){const t=S.tip&&!e.target.closest('.tip');if(t)seen();if(S.lm&&!e.target.closest('.lg')){S.lm=false;render()}else if(t)render();return}const d=b.dataset;if(b.id==='nick'){S.nk=NICK;ask('nick');$('#nk').select();return}if(b.closest('#nf'))return;if(b.id==='next'&&S.part==='fin'&&!S.me){ask('save');return}
   if(b.id==='sortb'||b.id==='filtb'){ask(b.id==='sortb'?'sort':'filter');return}
   if(d.so){S.so=d.so;noauth();return}
   if(b.id==='fok'){noauth();return}
