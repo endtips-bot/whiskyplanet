@@ -1738,7 +1738,28 @@ const V={
  my(){if(!S.me)return `<header class="info"><h1>MY</h1></header><div class="scr"><div class="pad in">${auth().replace(' id="authh"','')}</div></div>`;const l=Object.keys(my);return `<header class="info"><span class="who"><i class="av">${ico('person')}</i><h1>${esc(NICK)}</h1></span><button class="ic" id="gear" aria-label="${tr('설정')}">${ico('settings')}</button></header><div class="scr"><div class="pad"><section class="meter"><p><span class="num">${l.length}</span><span>${tr('종 등록')}</span></p><u class="pg knob" style="--v:${l.length/W.length*100}%"></u><p class="cap2"><span>${tr('내가 등록한 위스키')}</span><span>${tr('지도의 위스키 {n}종',{n:W.length})}</span></p></section><section><h2 class="sec">${tr('내 위스키맵')}</h2><svg class="mini" id="mini" role="img" aria-label="${tr('내가 찍은 점')}"></svg></section><section><h2 class="sec">${tr('내가 등록한 위스키')}</h2>${l.length?`<ul class="list">${l.map(n=>item(by(n),`<span class="ed">${tr('고치기')}</span>`)).join('')}</ul>`:`<div class="none"><p class="mute">${tr('아직 기록이 없어요. 첫 위스키를 기록해보세요.')}</p><button class="go" data-tab="add">${tr('내 위스키 경험 기록하기')}</button></div>`}</section></div></div>`}
 };
 const NAV=[['map','지도','public'],['add','기록','add'],['disc','발견','auto_awesome'],['my','MY','person']];
-function start(w){Object.assign(S,{tab:'add',sub:'note',w,part:'aroma',mine:null,open:null});setNote(S.me?my[w]:undefined)}
+function start(w){const k=S.dw===w;Object.assign(S,{tab:'add',sub:'note',w,part:'aroma',mine:null,open:null,dw:w});if(!k)setNote(S.me?my[w]:undefined)}
+let nav=false,going=false;
+const HS={add:'note',disc:'discover',my:'my'};
+const spot=()=>{const o=S.tab==='map'&&S.open&&by(S.open),b=S.sub==='note'?'w-'+S.part:S.sub==='neww'?'new':S.sub==='result'?'res':S.sub==='set'?'set':o&&o.id?'o-'+o.id:S.tab;return S.auth?b+'!':b};
+const link=k=>{k=k.replace('!','');const h=HS[k]||(k==='set'?'my':/^(w-|new|res)/.test(k)?'note':k.startsWith('o-')?'whisky-'+k.slice(2):'');return location.pathname+location.search+(h?'#'+h:'')};
+const unlink=()=>{const h=location.hash.slice(1),m=/^whisky-(\d+)$/.exec(h);return m?'o-'+m[1]:Object.keys(HS).find(k=>HS[k]===h)||'map'};
+const hop=n=>{going=true;history.go(n)};
+function sync(rep){if(!nav||going)return;const k=spot(),s=history.state.s,t=s.length-1;if(s[t]===k)return;
+  let i=s.lastIndexOf(k);if(i>=0){hop(i-t);return}
+  if(k==='res'){i=s.findIndex(v=>/^(w-|new)/.test(v));if(i>=0&&i<t){hop(i-t);return}if(i===t)rep=true}
+  history[rep?'replaceState':'pushState']({s:[...s.slice(0,rep?t:t+1),k]},'',link(k))}
+function goto(k){k=k.replace('!','');Object.assign(S,{sub:null,open:null,more:null,top:false,ad:null,find:false,lm:false});
+  if(k.startsWith('o-')){const w=W.find(w=>w.id===+k.slice(2));S.tab='map';if(w){S.open=w.n;if(S.reg&&w.r!==S.reg)S.reg=null}}
+  else if(k==='set'){S.tab='my';if(S.me)S.sub='set'}
+  else if(k==='map'||HS[k])S.tab=k;
+  else{S.tab='add';if(k==='new'){if(S.nn)S.sub='neww'}else if(k==='res'){if(S.mine&&by(S.w))S.sub='result'}else if(S.dw){S.sub='note';S.part=k.slice(2)}}
+  const on=nav;nav=false;render();nav=on;sync(true)}
+function land(keep){const s=history.state?.s,k=s?s[s.length-1]:unlink(),still=S.tab==='map'&&!S.sub&&!S.open&&!S.auth;if(!s)history.replaceState({s:['map']},'',link('map'));nav=true;
+  if(!keep&&still&&k!=='map'){S.tip=false;const w=!s;if(w){nav=false;goto(k);nav=true;sync()}else goto(k)}}
+addEventListener('popstate',e=>{if(!nav)return;if(going){going=false;if(e.state?.s){sync();return}}
+  if(!e.state?.s)history.replaceState({s:[unlink()]},'');const k=history.state.s.at(-1);
+  if(S.auth){noauth();if(S.auth||spot()===k)return}goto(k)});
 const pads=()=>document.querySelectorAll('[data-ar]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ar===(S.ar||'')));
 function render(){
   document.documentElement.lang=LG;document.title=tr('위스키 플래닛');$('#gnb').setAttribute('aria-label',tr('주 메뉴'));
@@ -1754,7 +1775,7 @@ function render(){
   if(k==='map'){drawMap();if(S.open&&ready0&&!RV[S.open]){RV[S.open]=[];loadRv(S.open)}}
   if(k==='add'){carTo(S.bn||0,1);pour()}
   const m=$('#mini');if(m){if(k==='result'){const w=by(S.w);mini(m,[...(w.c>1?[{x:w.x,y:w.y,all:1,t:tr('모두의 평균')}]:[]),{...S.mine,t:tr('나')}])}if(k==='my')mini(m,Object.entries(my).map(([t,p])=>({...p,t:wn(t)})))}
-  if(S.keep&&$('.scr'))$('.scr').scrollTop=top;S.keep=false;
+  if(S.keep&&$('.scr'))$('.scr').scrollTop=top;S.keep=false;sync();
 }
 document.addEventListener('input',e=>{if(e.target.id==='cin')S.cd=e.target.value;if(e.target.id==='rv'){const v=e.target.value.replace(/\n/g,' ');if(v!==e.target.value)e.target.value=v;S.rv=v;const h=$('#rvh');h.lastChild.textContent=v.length+'/60';if(S.re){S.re=false;h.className='';h.firstChild.textContent=tr('위스키 상세에 별명과 함께 보여요.')}}if(e.target.id==='nn'){S.nn=e.target.value;$('#like').innerHTML=like(S.nn);$('#nnext').disabled=!ready()}if(e.target.id==='q'){S.q=e.target.value;S.ar=null;nof();pads();$('#rows').innerHTML=rows(S.q)}if(e.target.id==='mq')$('#hits').innerHTML=hits(e.target.value)});
 const noauth=()=>{if(S.auth==='agree'&&S.joining){S.joining=false;rpc('leave_planet',{keep:false}).then(signout).then(()=>{S.auth=null;S.keep=true;render()});return}const a=S.auth,dc=a==='doc'&&`[data-doc="${S.doc}"]`;if(dc&&S.db){ask(S.db);$('#auth '+dc)?.focus({preventScroll:true});return}const f=dc||{save:'#next',agree:S.sv?'#next':'.oa button',nick:'#nick',sort:'#sortb',filter:'#filtb',del:'#del',bye:'#bye'}[a];S.auth=null;S.keep=true;render();if(f)$(f)?.focus({preventScroll:true})},ask=v=>{$('#toast').classList.remove('on');S.auth=v;S.keep=true;render();$('#auth .box').focus({preventScroll:true})};
@@ -1786,7 +1807,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   if('ar' in d){S.ar=d.ar||null;pads();$('#rows').innerHTML=rows(S.q);b.scrollIntoView({inline:'center',block:'nearest'});return}
   if(b.id==='tip'){S.tip=!tip;if(S.tip)S.find=false}
   else if(b.id==='tipx');
-  else if(b.id==='logout'){signout().then(()=>{S.sub=null;render();$('.oa button')?.focus({preventScroll:true})});return}
+  else if(b.id==='logout'){signout().then(()=>{S.sub=S.dw=null;render();$('.oa button')?.focus({preventScroll:true})});return}
   else if(b.id==='gear')S.sub='set';
   else if(b.id==='sback')S.sub=null;
   else if(b.id==='lang')S.lm=!S.lm;
@@ -1809,7 +1830,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(S.au
   else if(d.p)S.part=d.p;
   else if(b.id==='next'&&S.part!=='fin')S.part=S.part==='aroma'?'taste':'fin';
   else if(b.id==='next'){save();return}
-  else if(b.id==='redo'){S.sub='note';S.part='aroma'}
+  else if(b.id==='redo'){S.dw=S.w;S.sub='note';S.part='aroma'}
   else if(b.id==='quit')S.sub=S.nw?'neww':null;
   else if(b.id==='tomap'){S.more=null;S.fresh=S.open=S.w;S.tab='map';S.sub=null}
   else if(b.id==='close'){S.more=null;S.open=null;S.ad=null}
@@ -1851,14 +1872,14 @@ const save=once(async()=>{const nw=S.nw,w=by(S.w);if(!nw&&!w?.id){oops({err:'net
   if(r?.err==='bad'){S.re=true;S.keep=true;render();$('#rv')?.focus();return}
   if(r?.err==='login'){await signout();ask('save');oops(r);return}
   if(oops(r))return;await board();await mine();const t=W.find(v=>v.id===r.id);if(!t){oops({err:'net'});return}
-  delete RV[t.n];S.w=t.n;S.mine=my[t.n]||keepNote();S.order=r.order;S.nw=null;S.q='';S.sub='result';render();pulse()});
+  delete RV[t.n];S.w=t.n;S.mine=my[t.n]||keepNote();S.order=r.order;S.dw=S.nw=null;S.q='';S.sub='result';render();pulse()});
 const join=once(async()=>{const r=await rpc('join_planet');if(oops(r))return;await mine();S.auth=null;render();return true});
-const erase=once(async()=>{const n=S.w,r=await rpc('delete_note',{whisky:by(n).id});if(oops(r))return;await board();await mine();delete RV[n];Object.assign(S,{auth:null,sub:null,tab:'my',nw:null});render();toast('기록을 지웠어요.');$('#gnb [data-tab=my]')?.focus({preventScroll:true})});
-const leave=once(async()=>{const r=await rpc('leave_planet',{keep:S.bk==='k'});if(oops(r))return;for(const m of CH)if(m[0]===0&&m[2])m.q=1;await signout();await board();Object.assign(S,{auth:null,sub:null,tab:'map',open:null,ad:null,top:false});front();render();toast('탈퇴했어요. 그동안 고마웠어요.');$('#home')?.focus({preventScroll:true})});
+const erase=once(async()=>{const n=S.w,r=await rpc('delete_note',{whisky:by(n).id});if(oops(r))return;await board();await mine();delete RV[n];Object.assign(S,{auth:null,sub:null,tab:'my',nw:null,dw:null});render();toast('기록을 지웠어요.');$('#gnb [data-tab=my]')?.focus({preventScroll:true})});
+const leave=once(async()=>{const r=await rpc('leave_planet',{keep:S.bk==='k'});if(oops(r))return;for(const m of CH)if(m[0]===0&&m[2])m.q=1;await signout();await board();Object.assign(S,{auth:null,sub:null,tab:'map',open:null,ad:null,top:false,dw:null});front();render();toast('탈퇴했어요. 그동안 고마웠어요.');$('#home')?.focus({preventScroll:true})});
 async function boot(){const u=new URL(location),back=u.searchParams.has('code')||u.searchParams.has('error'),fail=u.searchParams.has('error');
   const ses=DB?(await DB.auth.getSession()).data.session:null;if(back){for(const k of['code','error','error_code','error_description','state'])u.searchParams.delete(k);u.hash='';history.replaceState(null,'',u)}
-  if(!await board()){oops({err:'net'});render();return}
-  if(ses)S.me=ses.user.app_metadata.provider==='kakao'?'카카오':'Google';const d=await mine(),had=unpend();S.sv=had;if(had||back)S.tip=false;
+  if(!await board()){oops({err:'net'});land(back);render();return}
+  if(ses)S.me=ses.user.app_metadata.provider==='kakao'?'카카오':'Google';const d=await mine(),had=unpend();S.sv=had;if(had||back)S.tip=false;land(had||back);
   if(ses&&d&&!d.err&&!d.nick){S.ok={};S.joining=true;S.tip=false;ask('agree')}else{if(d?.err)oops(d);if(back&&!had&&S.me)S.tab='my';render();if(fail||back&&!ses)oops({err:'auth'});else if(had&&S.me)save()}
   await pulse()}
 render();boot();
